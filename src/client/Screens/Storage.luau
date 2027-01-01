@@ -2,7 +2,6 @@
 -- Storage and inbox: identical copies are stacked, and everything destructive asks first.
 
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
-local Catalogs = require(Shared.Catalogs)
 local Config = require(Shared.Config)
 local Locale = require(Shared.Locale)
 local Ui = require(script.Parent.Parent.Ui.Ui)
@@ -36,8 +35,11 @@ return function(app: any, body: Frame, window: any)
 		remember()
 		redraw()
 	end)
-	local bar = Ui.box(body, UDim2.new(1, 0, 0, 50), UDim2.fromOffset(0, used))
-	local left, right = Parts.split(body, window, used + 54, 0.58)
+	-- Owners of the wide storage get a second row of buttons where the window is narrow.
+	local owner = state.parts.entitlements ~= nil and state.parts.entitlements.P04 == true
+	local barHeight = if owner and window.portrait then 102 else 50
+	local left, right = Parts.split(body, window, used, 0.58)
+	local bar = Ui.box(left, UDim2.new(1, 0, 0, barHeight))
 	local sheet = Parts.sheet(right, 0)
 	local count = Ui.text(bar, "", UDim2.fromOffset(112, 44), UDim2.fromOffset(6, 2), { px = 16, bold = true })
 
@@ -60,7 +62,7 @@ return function(app: any, body: Frame, window: any)
 		bundles = state.parts.inbox or {}
 	end
 
-	local grid = Ui.grid(left, UDim2.fromScale(1, 1), nil, Vector2.new(104, 128), 6, function()
+	local grid = Ui.grid(left, UDim2.new(1, 0, 1, -barHeight - 4), UDim2.fromOffset(0, barHeight + 4), Vector2.new(104, 128), 6, function()
 		return Cards.item(function(card: any)
 			if picking and card.stack then
 				if Parts.usable(app)(card.stack.item) then
@@ -100,6 +102,7 @@ return function(app: any, body: Frame, window: any)
 			end
 		end
 		if tab == "inbox" then
+			Ui.show(count, true)
 			Ui.setText(count, Locale.t("Storage.Bundles", { n = #bundles }))
 			Ui.text(bar, Locale.t(if #bundles >= Config.Economy.InboxBlockBundles then "Storage.InboxFull" else "Storage.InboxInfo"), UDim2.new(1, -130, 0, 44), UDim2.fromOffset(122, 2), { px = 13, color = Theme.Muted, body = true })
 			return
@@ -110,6 +113,7 @@ return function(app: any, body: Frame, window: any)
 		end
 		local limits = state.parts.limits
 		Ui.setText(count, Locale.t("Storage.Count", { n = state.itemCount - placedCount, max = if limits then limits.capacity else 20 }))
+		Ui.show(count, not picking)
 		if picking then
 			local uids, dust = {}, 0
 			for _, stack in stacks do
@@ -181,10 +185,10 @@ return function(app: any, body: Frame, window: any)
 			end,
 		}).Name = "Sort"
 		-- Three saved orders for warehouse owners: a tap uses one, and the star stores the current order.
-		if state.parts.entitlements and state.parts.entitlements.P04 then
+		if owner then
 			for preset = 1, 3 do
 				local saved = state.parts.equipped["preset" .. preset]
-				Ui.button(bar, tostring(preset), UDim2.fromOffset(48, 48), UDim2.new(1, -170 - (3 - preset) * 52, 0, 0), {
+				Ui.button(bar, tostring(preset), UDim2.fromOffset(48, 48), if window.portrait then UDim2.new(1, -2 - (3 - preset) * 52, 0, 52) else UDim2.new(1, -170 - (3 - preset) * 52, 0, 0), {
 					anchor = Vector2.new(1, 0),
 					px = 16,
 					style = if saved == order then "good" else "plain",
@@ -322,7 +326,7 @@ return function(app: any, body: Frame, window: any)
 				end
 			end
 			Parts.note(sheet, 1, Locale.t(if picking then "Storage.PickInfo" else "Storage.Choose"), nil, 60)
-			if Catalogs.producer("F01") and #stacks == 0 then
+			if #stacks == 0 then
 				Parts.note(sheet, 2, Locale.t("Place.Nothing"), nil, 44)
 			end
 		else
@@ -336,7 +340,11 @@ return function(app: any, body: Frame, window: any)
 		end
 	end
 	return {
-		refresh = redraw,
+		refresh = Parts.opening(redraw, grid, function(): { any }
+			return if tab == "items" then stacks :: { any } else bundles
+		end, function(): string?
+			return chosen
+		end),
 		close = function()
 			grid:close()
 		end,

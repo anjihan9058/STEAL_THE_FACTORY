@@ -398,7 +398,11 @@ return function(app: any, body: Frame, window: any)
 		Parts.note(sheet, 1, Locale.t(if #entries == 0 then "Research.Empty" else "Research." .. tab .. "Help"), nil, 90)
 	end
 	return {
-		refresh = redraw,
+		refresh = Parts.opening(redraw, grid, function(): { any }
+			return entries
+		end, function(): string?
+			return chosen
+		end),
 		close = function()
 			grid:close()
 		end,

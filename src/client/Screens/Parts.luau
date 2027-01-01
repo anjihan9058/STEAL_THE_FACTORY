@@ -59,6 +59,24 @@ function Parts.sheet(parent: Frame, bottom: number): ScrollingFrame
 	return list
 end
 
+-- A redraw that, the first time only, also scrolls the grid to the card the window was opened on.
+function Parts.opening(redraw: () -> (), grid: Ui.Grid, entries: () -> { any }, chosen: () -> string?): () -> ()
+	local first = true
+	return function()
+		redraw()
+		if first then
+			first = false
+			local wanted = chosen()
+			for index, entry in entries() do
+				if wanted and (entry == wanted or (type(entry) == "table" and (entry.id == wanted or entry.key == wanted))) then
+					grid:reveal(index)
+					return
+				end
+			end
+		end
+	end
+end
+
 function Parts.note(parent: Instance, order: number, text: string, color: Color3?, height: number?): TextLabel
 	return Ui.text(parent, text, UDim2.new(1, -8, 0, height or 34), nil, { px = 14, body = true, color = color or Theme.Muted, order = order, valign = "top" })
 end

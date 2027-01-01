@@ -141,7 +141,7 @@ local function build(self: any)
 	Ui.Glyph.draw("coin", Theme.Brass, { Size = UDim2.fromOffset(18, 18), Position = UDim2.fromOffset(7, 8), Parent = purse })
 	local coins = Ui.text(purse, "", UDim2.fromOffset(70, 24), UDim2.fromOffset(29, 5), { px = 15, bold = true })
 	Ui.Glyph.draw("dust", Theme.Violet, { Size = UDim2.fromOffset(16, 16), Position = UDim2.fromOffset(104, 9), Parent = purse })
-	local dust = Ui.text(purse, "", UDim2.fromOffset(44, 24), UDim2.fromOffset(123, 5), { px = 15, bold = true })
+	local dust = Ui.text(purse, "", UDim2.fromOffset(48, 24), UDim2.fromOffset(121, 5), { px = 14, bold = true })
 	Ui.button(header, "", UDim2.fromOffset(48, 48), UDim2.new(1, -6, 0, 3), {
 		glyph = "close",
 		glyphSize = 18,

@@ -26,7 +26,7 @@ return function(app: any, body: Frame, _window: any)
 			title = Ui.text(panel, Locale.t("Upgrade." .. id), UDim2.new(1, -248, 0, 24), UDim2.fromOffset(78, 10), { px = 17, bold = true }),
 			info = Ui.text(panel, "", UDim2.new(1, -248, 0, 36), UDim2.fromOffset(78, 36), { px = 14, color = Theme.Muted, body = true, valign = "top" }),
 		}
-		entry.button = Ui.button(panel, "", UDim2.fromOffset(150, 56), UDim2.new(1, -12, 0, 13), {
+		entry.button = Ui.button(panel, " ", UDim2.fromOffset(150, 56), UDim2.new(1, -12, 0, 13), {
 			style = "primary",
 			glyph = "coin",
 			anchor = Vector2.new(1, 0),

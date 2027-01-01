@@ -1,1 +1,755 @@
 Key,Source,Context,Example,ko,en
+Action.Attack,Bat,,,배트,Bat
+Action.Jump,Jump,,,점프,Jump
+Action.NoWeapon,No weapon,,,무기 없음,No weapon
+Action.Tool,Ray,,,광선,Ray
+Aid.Foam,5 losses in a row: a foam gun for you,,,5판 연속 놓쳐서 폼건을 드려요,5 losses in a row: a foam gun for you
+Aid.Shield,3 losses in a row: a shield next round,,,3판 연속 놓쳐서 다음 판에 보호막 하나를 드려요,3 losses in a row: a shield next round
+Arena.Champion,Champion: {name},,,우승 {name},Champion: {name}
+Arena.Cost,Cost {n}/{max},,,비용 {n}/{max},Cost {n}/{max}
+Arena.Help,Build a team of 5 cards and it fights on its own. Stars and mutations don't change strength,,,생산자 5장으로 팀을 만들면 자동으로 싸워요. 별과 변이는 전투력에 영향을 주지 않아요,Build a team of 5 cards and it fights on its own. Stars and mutations don't change strength
+Arena.Join,Join,,,참가하기,Join
+Arena.Joined,You're in. You can keep playing,,,참가했어요. 쟁탈은 계속할 수 있어요,You're in. You can keep playing
+Arena.Leave,Leave,,,참가 취소,Leave
+Arena.Left,You left the arena,,,참가를 취소했어요,You left the arena
+Arena.NextIn,Starts in {time},,,{time} 뒤 시작,Starts in {time}
+Arena.NoResult,No battles yet,,,아직 끝난 경기가 없어요,No battles yet
+Arena.Place.champion,Arena champion! +{dust}D,,,아레나 우승! +{dust}D,Arena champion! +{dust}D
+Arena.Place.other,Arena played +{dust}D,,,아레나 참가 +{dust}D,Arena played +{dust}D
+Arena.Place.runnerUp,Arena runner-up +{dust}D,,,아레나 준우승 +{dust}D,Arena runner-up +{dust}D
+Arena.Place.semi,Arena top 4 +{dust}D,,,아레나 4강 +{dust}D,Arena top 4 +{dust}D
+Arena.Results,Results,,,결과·관전,Results
+Arena.Rewards,{used}/{max} rewards today. You can still play after that,,,오늘 보상 {used}/{max}번. 그 뒤에도 참가할 수 있어요,{used}/{max} rewards today. You can still play after that
+Arena.Round1,Top 8,,,8강,Top 8
+Arena.Round2,Top 4,,,4강,Top 4
+Arena.Round3,Final,,,결승,Final
+Arena.StartsIn,Joined · starts in {time},,,참가 완료 · {time} 뒤 시작,Joined · starts in {time}
+Arena.Stats,HP {hp} · ATK {attack} · ×{count},,,체력 {hp} · 공격 {attack} · {count}명,HP {hp} · ATK {attack} · ×{count}
+Arena.Team,Team,,,편성,Team
+Arena.Training,Training {name},,,훈련용 {name},Training {name}
+Arena.UseTraining,Use training team,,,훈련 편성 쓰기,Use training team
+Arena.Won,{name} wins,,,{name} 승리,{name} wins
+Board.Arena,Arena,,,아레나,Arena
+Board.Event,Events,,,이벤트,Events
+Board.Income,My income,,,내 수익,My income
+Board.Odds,Prize odds,,,경품 확률,Prize odds
+Board.People,{humans} people · {bots} bots,,,사람 {humans}명 · 로봇 {bots}대,{humans} people · {bots} bots
+Board.Prize,Prize,,,다음 경품,Prize
+Boss.Core,Core open! Double damage for {s}s,,,코어가 열렸어요! {s}초 동안 피해 2배,Core open! Double damage for {s}s
+Boss.Lost,The crane held out. See you next time,,,크레인이 버텼어요. 다음에 다시 만나요,The crane held out. See you next time
+Boss.Name,The Crane That Caught a Whale,,,고래를 가둔 크레인,The Crane That Caught a Whale
+Boss.Won,You freed the whale!,,,고래를 구했어요!,You freed the whale!
+Caption.arrive,Arrived,,,도착했어요,Arrived
+Caption.cell,Cell filled,,,한 칸 채워지는 소리,Cell filled
+Caption.coin,Coins,,,코인 소리,Coins
+Caption.connect,Connected,,,연결되는 소리,Connected
+Caption.impact,Impact,,,부딪히는 소리,Impact
+Caption.lost,Lever lost,,,점령을 잃은 소리,Lever lost
+Caption.ratchet,Lever clicking,,,레버 돌아가는 소리,Lever clicking
+Caption.recovery,Recovery started,,,회수전 시작음,Recovery started
+Caption.travel,Prize moving,,,경품이 움직여요,Prize moving
+Caption.warning,Warning,,,경고음,Warning
+Capture.Hold,Hold 1s to connect,,,1초 눌러 연결,Hold 1s to connect
+Capture.Remain,Hold for {s}s,,,{s}초 더 버텨요,Hold for {s}s
+Code.already_done,You already filled 10 cells,,,이미 10칸을 채웠어요,You already filled 10 cells
+Code.already_owned,You already own it,,,이미 가지고 있어요,You already own it
+Code.already_owner,You already have it,,,이미 내가 잡고 있어요,You already have it
+Code.already_used,Already used,,,이미 사용했어요,Already used
+Code.arena_copies,Up to 2 of the same card,,,같은 카드는 2장까지예요,Up to 2 of the same card
+Code.arena_cost,The team costs too much,,,팀 비용이 너무 커요,The team costs too much
+Code.arena_not_owned,You don't own one of these cards,,,가지고 있지 않은 카드가 있어요,You don't own one of these cards
+Code.arena_off,The arena is paused,,,아레나를 잠시 쉬고 있어요,The arena is paused
+Code.arena_size,Pick 5 cards,,,생산자 5장을 골라야 해요,Pick 5 cards
+Code.arena_unknown,One card can't be used,,,쓸 수 없는 카드가 있어요,One card can't be used
+Code.bad_choice,You can't pick that weapon,,,그 무기는 고를 수 없어요,You can't pick that weapon
+Code.bad_op,You can't do that right now,,,지금은 할 수 없어요,You can't do that right now
+Code.bad_setting,That setting can't change,,,바꿀 수 없는 설정이에요,That setting can't change
+Code.bat_only,Only the bat works at an outpost,,,거점에서는 배트만 쓸 수 있어요,Only the bat works at an outpost
+Code.cancelled,The connection was lost.,,,연결이 끊겼어요.,The connection was lost.
+Code.cannot_act,You can't act right now,,,지금은 움직일 수 없어요,You can't act right now
+Code.capturing,You are holding the lever,,,레버를 잡는 중이에요,You are holding the lever
+Code.cooldown,Wait a moment,,,조금만 기다려 주세요,Wait a moment
+Code.corrupt,We are checking your save.,,,기록을 확인하고 있어요.,We are checking your save.
+Code.daily_limit,You reached today's limit,,,오늘 한도를 모두 썼어요,You reached today's limit
+Code.duplicate_item,You picked the same one twice,,,같은 생산자를 두 번 골랐어요,You picked the same one twice
+Code.in_combat,Wait 5s after a fight to go home,,,싸운 뒤 5초가 지나야 돌아갈 수 있어요,Wait 5s after a fight to go home
+Code.inbox_crowded,Clear your inbox first,,,수령함을 먼저 정리해 주세요,Clear your inbox first
+Code.item_held,It is in a trade,,,거래 중인 생산자예요,It is in a trade
+Code.item_locked,Remove the favorite first,,,즐겨찾기를 풀어야 해요,Remove the favorite first
+Code.item_missing,That producer is gone,,,그 생산자를 찾을 수 없어요,That producer is gone
+Code.item_placed,It is placed. Move it to storage first,,,배치한 생산자예요. 먼저 창고로 옮기세요,It is placed. Move it to storage first
+Code.last_producer,Keep your last producer,,,마지막 생산자는 남겨야 해요,Keep your last producer
+Code.leased,Another server is still saving. Please try again soon.,,,다른 서버에서 저장을 마치는 중이에요. 잠시 뒤 다시 들어와 주세요.,Another server is still saving. Please try again soon.
+Code.loading,Still loading,,,아직 불러오는 중이에요,Still loading
+Code.locked,Still protected,,,아직 보호 중이에요,Still protected
+Code.maintenance,Maintenance is coming soon,,,곧 점검이라 새로 시작할 수 없어요,Maintenance is coming soon
+Code.max_stars,Already 5★,,,이미 5성이에요,Already 5★
+Code.maxed,Maxed,,,최고 단계,Maxed
+Code.mismatched,They must be the same producer and star,,,같은 생산자와 같은 별이어야 해요,They must be the same producer and star
+Code.need_collection,Find more producers first,,,도감을 더 채워야 해요,Find more producers first
+Code.need_three,Pick them in threes,,,3개씩 골라야 해요,Pick them in threes
+Code.newer_schema,Please join a newer server.,,,새 버전 서버로 다시 들어와 주세요.,Please join a newer server.
+Code.no_answer,No answer. Please try again soon,,,응답이 없어요. 잠시 뒤 다시 해 보세요,No answer. Please try again soon
+Code.no_choice,No weapon to choose,,,고를 수 있는 무기가 없어요,No weapon to choose
+Code.no_contest,No contest right now,,,지금은 쟁탈 시간이 아니에요,No contest right now
+Code.no_hold,You were not holding a lever,,,누르고 있던 레버가 없어요,You were not holding a lever
+Code.no_match,That match is gone,,,그 경기를 찾을 수 없어요,That match is gone
+Code.no_migration,We are checking your save.,,,기록을 확인하고 있어요.,We are checking your save.
+Code.no_raid,There is no boss,,,보스가 없어요,There is no boss
+Code.no_target,No target,,,대상이 없어요,No target
+Code.no_ticket,You have no ticket,,,이용권이 없어요,You have no ticket
+Code.no_weapon,No weapon. Take the lever to get one,,,무기가 없어요. 레버를 잡으면 받을 수 있어요,No weapon. Take the lever to get one
+Code.node_closed,The outpost is resting,,,거점이 쉬는 중이에요,The outpost is resting
+Code.node_owner,Leave the outpost before taking the lever,,,거점을 잡고 있어서 레버를 잡을 수 없어요,Leave the outpost before taking the lever
+Code.not_allowed,You can't join this recovery,,,이번 회수전에는 참여할 수 없어요,You can't join this recovery
+Code.not_craftable,This can't be made here,,,만들 수 없는 생산자예요,This can't be made here
+Code.not_eligible,You can't join this round,,,이번 판에는 참여할 수 없어요,You can't join this round
+Code.not_enough_coins,Not enough coins,,,코인이 부족해요,Not enough coins
+Code.not_enough_dust,Not enough dust,,,연구가루가 부족해요,Not enough dust
+Code.not_enough_shards,Not enough shards,,,조각이 부족해요,Not enough shards
+Code.not_for_coins,Coins can't buy this,,,코인으로 살 수 없어요,Coins can't buy this
+Code.not_in_round,You can join from the next round,,,다음 판부터 참여할 수 있어요,You can join from the next round
+Code.not_owned,You don't own this yet,,,아직 가지고 있지 않아요,You don't own this yet
+Code.nothing_selected,Pick at least one,,,하나 이상 고르세요,Pick at least one
+Code.old_round,That round is over,,,이미 끝난 판이에요,That round is over
+Code.only_higher,Pick a higher mutation,,,지금보다 높은 변이만 고를 수 있어요,Pick a higher mutation
+Code.only_one_star,Only 1★ copies work here,,,1성만 재료로 쓸 수 있어요,Only 1★ copies work here
+Code.out_of_reach,Move a little closer,,,조금 더 가까이 가세요,Move a little closer
+Code.parade_three,Pick 3 producers,,,생산자 3종을 고르세요,Pick 3 producers
+Code.raid_peace,No fighting each other during the boss,,,보스전에서는 서로 공격하지 않아요,No fighting each other during the boss
+Code.read_only,Buying and crafting are paused,,,지금은 구매와 제작을 쉬고 있어요,Buying and crafting are paused
+Code.released,You let go,,,손을 뗐어요,You let go
+Code.rock_empty,The rock is still growing,,,바위가 아직 자라는 중이에요,The rock is still growing
+Code.round_over,This round is over,,,이 판은 끝났어요,This round is over
+Code.safe_zone,No fighting in the safe zone,,,안전한 곳에서는 공격할 수 없어요,No fighting in the safe zone
+Code.save_failed,Could not save. Nothing was lost,,,저장하지 못했어요. 이용권은 사라지지 않아요,Could not save. Nothing was lost
+Code.saving_paused,Reconnecting your save,,,저장을 다시 연결하는 중이에요,Reconnecting your save
+Code.session_closed,Your session has ended,,,접속이 끝났어요,Your session has ended
+Code.show_later,Use it after the contest,,,쟁탈이 끝난 뒤에 쓸 수 있어요,Use it after the contest
+Code.slot_empty,That slot is empty,,,빈 자리예요,That slot is empty
+Code.slot_locked,That slot is locked,,,아직 열지 않은 자리예요,That slot is locked
+Code.stale,Your storage changed. Please pick again,,,창고가 바뀌었어요. 다시 골라 주세요,Your storage changed. Please pick again
+Code.statue_order,Build lower steps first,,,아래 단부터 차례로,Build lower steps first
+Code.storage_full,Storage is full,,,창고가 가득 찼어요,Storage is full
+Code.store_error,We could not open your save.,,,기록을 불러오지 못했어요.,We could not open your save.
+Code.store_unavailable,Purchase unavailable,,,현재 구매할 수 없어요,Purchase unavailable
+Code.trade_busy,Another trade is open,,,이미 다른 거래가 열려 있어요,Another trade is open
+Code.trade_changed,Something changed. Check again,,,내용이 바뀌었어요. 다시 확인하세요,Something changed. Check again
+Code.trade_collection,Find 8 producers to trade,,,도감 8종을 채우면 거래할 수 있어요,Find 8 producers to trade
+Code.trade_gone,That trade is over,,,이미 끝난 거래예요,That trade is over
+Code.trade_items,That can't be traded,,,거래할 수 없는 생산자예요,That can't be traded
+Code.trade_off,Trading is closed,,,지금은 거래가 닫혀 있어요,Trading is closed
+Code.trade_opt_in,Turn on trade requests first,,,거래 요청 받기를 먼저 켜세요,Turn on trade requests first
+Code.trade_playtime,Play for 60 minutes to trade,,,60분 활동하면 거래할 수 있어요,Play for 60 minutes to trade
+Code.trade_policy,Trading isn't available for this account,,,이 계정은 거래를 쓸 수 없어요,Trading isn't available for this account
+Code.trade_review,Look a little longer first,,,조금 더 살펴본 뒤 누르세요,Look a little longer first
+Code.trade_settling,The trade is finishing,,,거래를 마무리하는 중이에요,The trade is finishing
+Code.trade_target_off,They are not trading,,,상대가 거래를 받지 않아요,They are not trading
+Code.unknown,You can't do that right now,,,지금은 할 수 없어요,You can't do that right now
+Code.unknown_cosmetic,That style doesn't exist,,,찾을 수 없는 꾸미기예요,That style doesn't exist
+Code.unknown_node,That place doesn't exist,,,찾을 수 없는 장소예요,That place doesn't exist
+Code.wrong_materials,Wrong materials,,,재료가 맞지 않아요,Wrong materials
+Common.Cancel,Cancel,,,취소,Cancel
+Common.No,No,,,아니요,No
+Common.Off,Off,,,꺼짐,Off
+Common.Ok,OK,,,확인,OK
+Common.On,On,,,켜짐,On
+Common.Yes,Yes,,,예,Yes
+Compare.Bound,Trading,,,거래,Trading
+Compare.Drop,Income goes down {rate},,,수익이 {rate} 줄어요,Income goes down {rate}
+Compare.Empty,Free slot,,,빈 자리,Free slot
+Compare.Favorite,Favorite,,,즐겨찾기,Favorite
+Compare.Gain,Income goes up {rate},,,수익이 {rate} 늘어요,Income goes up {rate}
+Compare.Income,Income,,,수익,Income
+Compare.Mutation,Mutation,,,변이,Mutation
+Compare.NoRecipe,Not used in special recipes,,,특수 조합에는 쓰이지 않아요,Not used in special recipes
+Compare.Recipe,Used for {names} · {have} free 1★,,,{names} 재료 · 쓸 수 있는 1성 {have}개,Used for {names} · {have} free 1★
+Compare.Stars,Stars,,,별,Stars
+Credits.None,No outside assets are in use,,,지금 사용 중인 외부 에셋이 없어요,No outside assets are in use
+Credits.Outside,Outside assets,,,외부 에셋,Outside assets
+Credits.Own,"The rules, producer models, map, icons and sounds were made for this game",,,"게임 규칙, 생산자 모델, 지도, 아이콘, 효과음은 이 게임을 위해 직접 만들었어요","The rules, producer models, map, icons and sounds were made for this game"
+Credits.Roblox,Fonts and materials are provided by Roblox,,,글꼴과 재질은 Roblox 기본 제공 항목이에요,Fonts and materials are provided by Roblox
+Credits.Sounds,Sounds,,,소리,Sounds
+Credits.SoundsOwn,"Ten effects, synthesized for this game. There is no music",,,효과음 10개를 직접 합성했어요. 배경 음악은 없어요,"Ten effects, synthesized for this game. There is no music"
+Crown.Bounty,Crown bounty +{amount}D,,,왕관 현상금 +{amount}D,Crown bounty +{amount}D
+Crown.Title,You wear the crown! A bounty comes with it,,,왕관을 썼어요! 이긴 만큼 현상금이 붙어요,You wear the crown! A bounty comes with it
+Dex.Crafted,Crafted,,,제작,Crafted
+Dex.Done,Done,,,완료,Done
+Dex.Family,Arena unit,,,아레나 부대,Arena unit
+Dex.FromCentral,Center {p},,,중앙 {p},Center {p}
+Dex.FromCoins,Coins {price}C,,,코인 제작 {price}C,Coins {price}C
+Dex.FromEconomy,Economy {p},,,경제 거점 {p},Economy {p}
+Dex.FromRecipe,Only from a special recipe,,,특수 조합으로만 만들어요,Only from a special recipe
+Dex.Got,Found,,,획득,Found
+Dex.Help,Tap a card to see where it comes from,,,카드를 누르면 얻는 곳과 기록을 볼 수 있어요,Tap a card to see where it comes from
+Dex.Mutations,Mutations found,,,발견한 변이,Mutations found
+Dex.NotYet,Not yet,,,아직,Not yet
+Dex.OpenRecipe,Open recipe,,,조합 보기,Open recipe
+Dex.OpenShards,Make from shards,,,조각으로 제작,Make from shards
+Dex.Placed,Placed,,,배치,Placed
+Dex.Progress,My book,,,내 도감,My book
+Dex.Stars,Stars found,,,발견한 별,Stars found
+Dex.Traded,Traded,,,거래,Traded
+Dex.base,Base 60,,,기본 60,Base 60
+Dex.odds,Odds,,,확률,Odds
+Dex.special,Special 7,,,특수 7,Special 7
+Dex.variants,Variants,,,별·변이,Variants
+Economy.Capped,Your coins are full. Spend some to earn more,,,코인이 가득 찼어요. 쓰면 다시 쌓여요,Your coins are full. Spend some to earn more
+Economy.NearCap,Your coins are almost full,,,코인이 곧 가득 차요,Your coins are almost full
+Event.boss,World Boss,,,월드 보스,World Boss
+Event.chaos,Chaos,,,혼돈,Chaos
+Event.coinRain,Coin Rain,,,돈 비,Coin Rain
+Event.everyone,Everyone Wins,,,모두 획득,Everyone Wins
+Event.jackpot,Jackpot,,,잭팟,Jackpot
+Event.rainbow,Rainbow Prize,,,무지개 경품,Rainbow Prize
+EventInfo.boss,Free the whale together,,,힘을 합쳐 고래를 구하세요,Free the whale together
+EventInfo.chaos,Special weapons keep changing,,,특수 무기가 계속 바뀌어요,Special weapons keep changing
+EventInfo.coinRain,Pick up your 20 coins,,,내 코인 20개를 주우세요,Pick up your 20 coins
+EventInfo.everyone,Everyone who fills 10 cells wins,,,10칸을 채운 모두가 받아요,Everyone who fills 10 cells wins
+EventInfo.jackpot,Three prizes in one round,,,경품 3개를 한 번에 걸어요,Three prizes in one round
+EventInfo.rainbow,The next prize is Rainbow,,,다음 경품은 무지개예요,The next prize is Rainbow
+Family.A,Animal,,,동물,Animal
+Family.D,Beast,,,거수,Beast
+Family.M,Machine,,,기계,Machine
+Family.O,Nature,,,자연,Nature
+Family.R,Robot,,,로봇,Robot
+Family.W,Whale,,,고래,Whale
+FamilyInfo.A,Five fast runners. Strong against Nature.,,,다섯 마리가 빠르게 달려가요. 자연에 강해요.,Five fast runners. Strong against Nature.
+FamilyInfo.D,Hits nearby enemies too.,,,주변의 적까지 함께 때려요.,Hits nearby enemies too.
+FamilyInfo.M,A sturdy long-range gun. Strong against Beast and Whale.,,,멀리서 쏘는 튼튼한 포대예요. 거수와 고래에 강해요.,A sturdy long-range gun. Strong against Beast and Whale.
+FamilyInfo.O,Hits hard from farthest away. Strong against Robot.,,,가장 먼 곳에서 크게 때려요. 로봇에 강해요.,Hits hard from farthest away. Strong against Robot.
+FamilyInfo.R,Fights as a pair. Strong against Machine.,,,둘이 짝을 지어 싸워요. 기계에 강해요.,Fights as a pair. Strong against Machine.
+FamilyInfo.W,Starts with a shield.,,,보호막을 두르고 시작해요.,Starts with a shield.
+Feed.Gained,Got {what},,,{what} 획득,Got {what}
+Feed.PracticeAgain,Nice! The gift is given only once,,,연습 성공! 선물은 한 번만 받을 수 있어요,Nice! The gift is given only once
+Feed.PracticePlaced,You got a Log Beaver. It is already placed,,,통나무 비버를 받아 바로 배치했어요,You got a Log Beaver. It is already placed
+Feed.PracticeStored,You got a Log Beaver. It is in storage,,,통나무 비버를 받아 보관했어요,You got a Log Beaver. It is in storage
+Feed.Season,Season reward: {name},,,시즌 보상: {name},Season reward: {name}
+Goal.daily.mine,Mine {n} rocks,,,바위 {n}번 캐기,Mine {n} rocks
+Goal.daily.place,Place a producer,,,생산자 {n}번 배치하기,Place a producer
+Goal.daily.rounds,Play {n} contests,,,쟁탈 {n}판 참여하기,Play {n} contests
+Goal.weekly.arena,Play {n} arenas,,,아레나 {n}번 참가하기,Play {n} arenas
+Goal.weekly.kinds,Get {n} different producers,,,서로 다른 생산자 {n}종 얻기,Get {n} different producers
+Goal.weekly.raid,Join a world boss,,,월드 보스 {n}번 참여하기,Join a world boss
+Help.Again,Show the first steps again,,,처음 안내 다시 보기,Show the first steps again
+Help.arena,Arena,,,아레나,Arena
+Help.bots,Training bots,,,연습 로봇,Training bots
+Help.capture,Lever and 10 cells,,,레버와 10칸,Lever and 10 cells
+Help.crown,Crown and help,,,왕관과 도움,Crown and help
+Help.events,An event every 5 minutes,,,5분마다 이벤트,An event every 5 minutes
+Help.grow,Growing,,,공장 키우기,Growing
+Help.mine,Your mine,,,내 광산,Your mine
+Help.nodes,Three outposts,,,거점 3곳,Three outposts
+Help.safe,What is always safe,,,빼앗기지 않는 것,What is always safe
+Help.shards,Shards when you lose,,,져도 남는 조각,Shards when you lose
+Help.stars,Stars and mutations,,,별과 변이,Stars and mutations
+Help.weapons,Weapons,,,무기,Weapons
+HelpText.arena,"Build a team, join, and it fights on its own while you keep playing.",,,팀을 짜서 참가하면 자동으로 싸워요. 쟁탈을 하면서도 참가할 수 있어요.,"Build a team, join, and it fights on its own while you keep playing."
+HelpText.bots,"Bots fill empty plots. If a bot wins, people get 8 seconds to recover the prize.",,,빈자리는 로봇이 채워요. 로봇이 이기면 8초 동안 사람이 경품을 되찾을 수 있어요.,"Bots fill empty plots. If a bot wins, people get 8 seconds to recover the prize."
+HelpText.capture,Hold the lever for 1s to take it. First to {s} seconds in total wins. Your cells stay when you lose the lever.,,,레버를 1초 누르면 내 것이 돼요. 모두 합쳐 {s}초를 먼저 채운 사람이 경품을 받아요. 빼앗겨도 내 칸은 남아요.,Hold the lever for 1s to take it. First to {s} seconds in total wins. Your cells stay when you lose the lever.
+HelpText.crown,Frequent winners wear a crown with a bounty. Losing in a row earns a shield or a weapon.,,,많이 이긴 사람은 왕관을 쓰고 현상금이 붙어요. 연속으로 지면 보호막이나 무기를 받아요.,Frequent winners wear a crown with a bounty. Losing in a row earns a shield or a weapon.
+HelpText.events,"Coin rain, rainbow, everyone wins, boss, chaos and jackpot, in that order.",,,"돈 비, 무지개, 모두 획득, 보스, 혼돈, 잭팟이 차례로 열려요.","Coin rain, rainbow, everyone wins, boss, chaos and jackpot, in that order."
+HelpText.grow,"Placed producers earn coins on their own. Add slots and efficiency, and fill your book.",,,생산자를 놓으면 코인이 저절로 쌓여요. 자리와 효율을 늘리고 도감을 채우세요.,"Placed producers earn coins on their own. Add slots and efficiency, and fill your book."
+HelpText.mine,Hold a rock in your factory for 2s for coins and dust. It grows back in 20s.,,,공장의 바위를 2초 누르면 코인과 가루를 얻어요. 20초 뒤 다시 자라요.,Hold a rock in your factory for 2s for coins and dust. It grows back in 20s.
+HelpText.nodes,"Economy gives a producer, Gear a weapon, Research dust. Keep one for 3 seconds.",,,"경제는 생산자, 장비는 무기, 연구는 가루를 줘요. 3초를 지키면 얻어요.","Economy gives a producer, Gear a weapon, Research dust. Keep one for 3 seconds."
+HelpText.safe,Nobody can take producers or coins in your factory. After you take the lever it is safe for {lock} seconds.,,,공장에 도착한 생산자와 코인은 아무도 가져갈 수 없어요. 레버를 잡으면 {lock}초 동안 보호돼요.,Nobody can take producers or coins in your factory. After you take the lever it is safe for {lock} seconds.
+HelpText.shards,Take part and you get shards of that prize by rank. Collect enough and make the one you want.,,,참여하면 순위에 따라 그 경품의 조각을 받아요. 조각을 모으면 원하는 생산자를 만들 수 있어요.,Take part and you get shards of that prize by rank. Collect enough and make the one you want.
+HelpText.stars,"Combine three of a kind for a star, and use dust for mutations. It never fails.",,,"같은 생산자 3개로 별을 늘리고, 가루로 변이를 바꿔요. 실패하지 않아요.","Combine three of a kind for a star, and use dust for mutations. It never fails."
+HelpText.weapons,Your first capture each round gives one weapon. The bat is always with you.,,,이번 판에 레버를 처음 잡으면 무기를 하나 받아요. 배트는 언제나 쓸 수 있어요.,Your first capture each round gives one weapon. The bat is always with you.
+Hold.Broken,Broken. Hold again,,,끊겼어요. 다시 누르세요,Broken. Hold again
+Hold.Capture,Hold 1s to connect,,,1초 눌러 연결,Hold 1s to connect
+Hold.Capture.Short,Hold,,,연결,Hold
+Hold.Desk,Open research,,,연구대 열기,Open research
+Hold.Desk.Short,Open,,,연구,Open
+Hold.Kiosk,Open factory menu,,,공장 메뉴 열기,Open factory menu
+Hold.Kiosk.Short,Open,,,메뉴,Open
+Hold.Mine,Hold 2s to mine,,,2초 눌러 채굴,Hold 2s to mine
+Hold.Mine.Short,Mine,,,채굴,Mine
+Hold.MineEmpty,The rock is growing back,,,바위가 다시 자라는 중이에요,The rock is growing back
+Hold.MineEmpty.Short,Wait,,,대기,Wait
+Hold.Node,Hold to take the outpost,,,눌러서 거점 연결,Hold to take the outpost
+Hold.Node.Short,Hold,,,연결,Hold
+Hold.NodeClosed,The outpost is resting,,,거점이 쉬는 중이에요,The outpost is resting
+Hold.NodeClosed.Short,Wait,,,대기,Wait
+Hold.NodeMine,Keep it for 3s,,,3초 동안 지키세요,Keep it for 3s
+Hold.NodeMine.Short,Yours,,,점령 중,Yours
+Hold.None,Go near a lever,,,레버 가까이 가세요,Go near a lever
+Hold.None.Short,Hold,,,홀드,Hold
+Hold.Owning,It's yours. Hold on!,,,내 레버예요. 버티세요!,It's yours. Hold on!
+Hold.Owning.Short,Yours,,,점령 중,Yours
+Hold.Practice,Hold 1s to practice,,,1초 눌러 연습,Hold 1s to practice
+Hold.Practice.Short,Try,,,연습,Try
+Hold.Wait,Wait for the next prize,,,다음 경품을 기다려요,Wait for the next prize
+Hold.Wait.Short,Wait,,,대기,Wait
+Home.Found,Found,,,발견,Found
+Home.Free,Free slot,,,빈 자리,Free slot
+Home.In,{time},,,{time},{time}
+Home.Inbox,Inbox {n},,,수령함 {n},Inbox {n}
+Home.Income,Income,,,초당 수익,Income
+Home.Now,Active,,,진행 중,Active
+Home.Slots,Placed,,,배치,Placed
+Home.Stage,Stage,,,공장 단계,Stage
+Hud.AidUsed,Your shield blocked a hit,,,보호막이 한 번 막아줬어요,Your shield blocked a hit
+Hud.All,All,,,전체,All
+Hud.CapShards,Win gives {n} shards now · {s},,,지금 이기면 조각 {n}개 · {s},Win gives {n} shards now · {s}
+Hud.ChaosSwap,Weapons changed,,,무기가 바뀌었어요,Weapons changed
+Hud.Down,Knocked out by {name} (seat {seat}). Back in 3s,,,{name}({seat}번)에게 밀렸어요. 3초 뒤 돌아와요,Knocked out by {name} (seat {seat}). Back in 3s
+Hud.Goal,{name} {have}/{need},,,{name} {have}/{need},{name} {have}/{need}
+Hud.Jackpot,{name} +{n} more,,,{name} 외 {n}개,{name} +{n} more
+Hud.Lock,Safe {s},,,보호 {s},Safe {s}
+Hud.NextEvent,{name} {time},,,{name} {time},{name} {time}
+Hud.NextRound,next round,,,다음 판,next round
+Hud.Open,Take it,,,빼앗기 가능,Take it
+Hud.Private,Private practice · not saved,,,개인 연습 · 저장 안 됨,Private practice · not saved
+Hud.PvpSoon,Players fight each other in {s}s,,,{s}초 뒤 서로 겨뤄요,Players fight each other in {s}s
+Hud.Rain,Coin rain {s}s,,,돈 비 {s}초,Coin rain {s}s
+Hud.Rotate,Turn your phone sideways for a wider view,,,가로로 돌리면 더 넓게 볼 수 있어요,Turn your phone sideways for a wider view
+Hud.Streak,{n} losses in a row,,,도움까지 연속 {n}패,{n} losses in a row
+Hud.Weapon,{name}! {n} uses,,,{name} 획득! {n}번 쓸 수 있어요,{name}! {n} uses
+Hud.Weapon.one,{name}! 1 use,,,{name} 획득! {n}번 쓸 수 있어요,{name}! 1 use
+Inbox.Count,Count,,,개수,Count
+Inbox.Empty,Your inbox is empty,,,수령함이 비었어요,Your inbox is empty
+Inbox.Recycle,Recycle all +{dust}D,,,모두 재활용 +{dust}D,Recycle all +{dust}D
+Inbox.Safe,Safe here with no time limit,,,기한 없이 안전하게 보관돼요,Safe here with no time limit
+Inbox.Take,Take 1,,,1개 꺼내기,Take 1
+Inbox.TakeAll,Take all ({n}),,,모두 꺼내기 ({n}),Take all ({n})
+Inbox.Took,Moved {n} to storage,,,{n}개를 창고로 옮겼어요,Moved {n} to storage
+Income.Arena,Arena rewards (1 day),,,아레나 보상 (하루),Arena rewards (1 day)
+Income.Base,All producers,,,생산자 합계,All producers
+Income.Bonus,Factory bonus,,,공장 보너스,Factory bonus
+Income.Bounty,Crown bounty (1 day),,,왕관 현상금 (하루),Crown bounty (1 day)
+Income.Limits,Limits,,,오늘의 한도,Limits
+Income.Mine,Mine dust (1 hour),,,광산 가루 (1시간),Mine dust (1 hour)
+Income.NoRecent,Nothing yet,,,아직 없어요,Nothing yet
+Income.Offline,"While away you earn 10%, for up to 8 hours",,,"쉬는 동안에는 10%씩, 최대 8시간까지 쌓여요","While away you earn 10%, for up to 8 hours"
+Income.PerMinute,Per minute,,,1분 동안,Per minute
+Income.Recent,Recently received,,,최근 받은 것,Recently received
+Income.Sum,How it adds up,,,계산,How it adds up
+Inspect.Centre,Win it at the center.,,,중앙 쟁탈에서 얻어요.,Win it at the center.
+Inspect.Desk,Make it with coins at the desk.,,,연구대에서 코인으로 만들어요.,Make it with coins at the desk.
+Inspect.Line,{name} makes: {product}. {from},,,{name}: {product}을(를) 만들어요. {from},{name} makes: {product}. {from}
+Inspect.Node,Win it at the economy outpost.,,,경제 거점에서 얻어요.,Win it at the economy outpost.
+Inspect.Recipe,Combine three producers to make it.,,,세 생산자를 조합해 만들어요.,Combine three producers to make it.
+Item.Bound,Bound,,,귀속,Bound
+Item.Held,In a trade,,,거래 중,In a trade
+Item.NotTradeable,Not tradeable,,,거래 불가,Not tradeable
+Item.Product,Makes,,,생산물,Makes
+Item.Source,Came from,,,얻은 곳,Came from
+Item.Tradeable,Tradeable,,,거래 가능,Tradeable
+Kind.bossPrize,Boss prize! Take the Space Whale home,,,보스 경품! 우주 고래를 데려가세요,Boss prize! Take the Space Whale home
+Kind.chaos,Chaos! Weapons change every 10 seconds,,,혼돈! 10초마다 무기가 바뀌어요,Chaos! Weapons change every 10 seconds
+Kind.everyone,Everyone wins! Fill 10 cells to get your own,,,모두 획득! 10칸을 채우면 각자 받아요,Everyone wins! Fill 10 cells to get your own
+Kind.jackpot,Jackpot! Three prizes at once,,,잭팟! 경품 3개가 한 번에,Jackpot! Three prizes at once
+Kind.rainbow,Rainbow prize! A mutation is guaranteed,,,무지개 경품! 변이가 보장돼요,Rainbow prize! A mutation is guaranteed
+Kind.regular,Regular prize,,,일반 경품,Regular prize
+Load.Again,Rejoin,,,다시 접속,Rejoin
+Load.Full,This server is full. Please join another one,,,자리가 모두 찼어요. 다른 서버로 들어와 주세요,This server is full. Please join another one
+Load.Leave,Please leave and join again,,,게임을 나갔다가 다시 들어와 주세요,Please leave and join again
+Load.Safe,Your progress is safe.,,,기록은 그대로 있어요.,Your progress is safe.
+Load.Wait,Opening your factory,,,공장을 여는 중,Opening your factory
+Look.Bought,You got {name},,,{name}을(를) 얻었어요,You got {name}
+Look.Buy,Buy for {price}C,,,{price}C로 사기,Buy for {price}C
+Look.BuyAsk,This costs {price}C,,,{price}C를 사용해요,This costs {price}C
+Look.BuyYes,Buy,,,사기,Buy
+Look.Crown,Crown reward,,,왕관 보상,Crown reward
+Look.Equip,Use,,,사용하기,Use
+Look.Help,Pick one and preview it on your plot,,,마음에 드는 모양을 골라 미리 볼 수 있어요,Pick one and preview it on your plot
+Look.OnlyLooks,Looks only. Income and fights stay the same,,,모양만 바뀌어요. 수익과 전투는 똑같아요,Looks only. Income and fights stay the same
+Look.OpenShop,See in shop,,,상점에서 보기,See in shop
+Look.Owned,Owned,,,보유 중,Owned
+Look.Preview,6s preview,,,6초 미리보기,6s preview
+Look.Previewing,Only you can see this for {s}s,,,{s}초 동안 나에게만 보여요,Only you can see this for {s}s
+Look.Rebirth,Rebirth {n},,,환생 {n}단계,Rebirth {n}
+Look.Season,Season step {n},,,시즌 {n}단계,Season step {n}
+Look.Stage,Factory stage {n},,,공장 {n}단계,Factory stage {n}
+Look.TakeOff,Take off,,,떼기,Take off
+Look.Wearing,In use,,,사용 중,In use
+Menu.Title,Factory,,,내 공장,Factory
+Mutation.cosmic,Cosmic,,,우주,Cosmic
+Mutation.diamond,Diamond,,,다이아,Diamond
+Mutation.glitch,Glitch,,,글리치,Glitch
+Mutation.gold,Gold,,,황금,Gold
+Mutation.ice,Ice,,,얼음,Ice
+Mutation.lava,Lava,,,용암,Lava
+Mutation.normal,Normal,,,보통,Normal
+Mutation.rainbow,Rainbow,,,무지개,Rainbow
+Node.Choose,Pick one weapon · {s}s,,,무기를 하나 고르세요 · {s}초,Pick one weapon · {s}s
+Node.Cooldown,Opens in {s}s,,,{s}초 뒤 열려요,Opens in {s}s
+Node.Economy,Economy,,,경제 거점,Economy
+Node.Gear,Gear,,,장비 거점,Gear
+Node.Held,Seat {seat} · {s}s held,,,{seat}번 · {s}초 유지,Seat {seat} · {s}s held
+Node.Open,Hold for 3s to win,,,3초를 지키면 획득,Hold for 3s to win
+Node.Paused,Paused,,,잠시 멈춤,Paused
+Node.Research,Research,,,연구 거점,Research
+Odds.Fair,Prizes are drawn before each round and are the same for everyone. Money never changes the odds,,,경품은 판이 시작되기 전에 정해지고 모두에게 같아요. 돈으로 확률을 바꿀 수 없어요,Prizes are drawn before each round and are the same for everyone. Money never changes the odds
+Odds.Mutations,Mutation odds,,,변이 확률,Mutation odds
+Odds.Now,this round,,,이번 판,this round
+Odds.Pity,"After {l} rounds without Legendary or better, the next one is. After {m} without Mythic, the same. Now at {a} and {b}",,,"전설 이상이 {l}판 나오지 않으면 다음 판은 전설 이상, 신화 이상이 {m}판 나오지 않으면 신화 이상이에요. 지금 {a}판, {b}판째예요","After {l} rounds without Legendary or better, the next one is. After {m} without Mythic, the same. Now at {a} and {b}"
+Odds.Rainbow,"Rainbow event: Rainbow 99.7%, Cosmic 0.2%, Glitch 0.1%",,,"무지개 이벤트: 무지개 99.7%, 우주 0.2%, 글리치 0.1%","Rainbow event: Rainbow 99.7%, Cosmic 0.2%, Glitch 0.1%"
+Odds.central,Center prize,,,중앙 경품,Center prize
+Odds.economy,Economy outpost,,,경제 거점,Economy outpost
+Odds.first,First two rounds,,,처음 두 판,First two rounds
+Odds.legendaryPity,Legendary promise,,,전설 보장,Legendary promise
+Odds.mythicPity,Mythic promise,,,신화 보장,Mythic promise
+Offline.Text,You earned {coins}C in {h}h {m}m,,,{h}시간 {m}분 동안 {coins}C를 벌었어요,You earned {coins}C in {h}h {m}m
+Offline.Title,Welcome back!,,,다녀오셨어요?,Welcome back!
+Ops.Notice,Maintenance in {minutes} minutes,,,{minutes}분 뒤 점검해요,Maintenance in {minutes} minutes
+Ops.Now,Maintenance starts now. Your progress is saved,,,곧 점검이 시작돼요. 기록은 저장돼요,Maintenance starts now. Your progress is saved
+Ops.Soon,Maintenance in 1 minute. Trades are closing,,,1분 뒤 점검해요. 거래를 닫아요,Maintenance in 1 minute. Trades are closing
+Place.Choose,Producer for slot {n},,,{n}번 자리에 놓을 생산자,Producer for slot {n}
+Place.ChooseSlot,Choose a slot on the left,,,왼쪽에서 자리를 하나 고르세요,Choose a slot on the left
+Place.Done,{name} placed,,,{name} 배치 완료,{name} placed
+Place.Empty,Free,,,빈 자리,Free
+Place.Guide,Pick a slot to place or swap a producer,,,자리를 골라 생산자를 놓거나 바꾸세요,Pick a slot to place or swap a producer
+Place.Locked,Open for {price}C,,,{price}C로 열기,Open for {price}C
+Place.LockedLater,Locked,,,잠김,Locked
+Place.Nothing,Storage is empty. You can make one in Research,,,창고가 비었어요. 연구에서 만들 수 있어요,Storage is empty. You can make one in Research
+Place.PickFree,{name}: free slots come first,,,{name}: 빈 자리를 먼저 보여드려요,{name}: free slots come first
+Place.PickFull,{name}: lowest earners come first,,,{name}: 수익이 낮은 자리부터 보여드려요,{name}: lowest earners come first
+Place.Put,Place,,,놓기,Place
+Place.Remove,Move to storage,,,창고로 옮기기,Move to storage
+Place.Replace,Swap,,,바꾸기,Swap
+Place.SlotN,Slot {n},,,{n}번 자리,Slot {n}
+Place.Swap,Swap with,,,바꿀 생산자,Swap with
+Purchase.checking,Checking your {name} purchase,,,{name} 구매를 확인하고 있어요,Checking your {name} purchase
+Purchase.owned,{name} is yours. You can equip it now,,,{name} 구매를 확인했어요. 바로 장착할 수 있어요,{name} is yours. You can equip it now
+Purchase.ticket,You got 1 {name} ticket,,,{name} 이용권 1장을 받았어요,You got 1 {name} ticket
+Qa.Done,Done,,,실행했어요,Done
+Qa.Events,Events,,,이벤트,Events
+Qa.Flags,Switches,,,기능 스위치,Switches
+Qa.Info,Development servers only. Never on a live server,,,개발용 서버에서만 보여요. 공개 서버에는 없어요,Development servers only. Never on a live server
+Qa.Producers,Producers,,,생산자 지급,Producers
+Qa.Receipts,Fake purchases,,,가짜 구매,Fake purchases
+Qa.Wallet,Wallet and arena,,,재화·아레나,Wallet and arena
+Qa.Weapons,Weapons,,,무기,Weapons
+Rank.Empty,No records yet,,,아직 기록이 없어요,No records yet
+Rank.arena,Arena wins,,,아레나 승리,Arena wins
+Rank.unique,Producers found,,,발견한 생산자,Producers found
+Rank.wins,Wins this month,,,이달의 승리,Wins this month
+Reason.arena,Arena,,,아레나,Arena
+Reason.coin_rain,Coin rain,,,돈 비,Coin rain
+Reason.economy_node,Economy outpost,,,경제 거점,Economy outpost
+Reason.mine,Mine,,,광산,Mine
+Reason.offline,While away,,,쉬는 동안,While away
+Reason.other,Other,,,기타,Other
+Reason.practice,Practice lever,,,연습 레버,Practice lever
+Reason.raid,World boss,,,월드 보스,World boss
+Reason.research_node,Research outpost,,,연구 거점,Research outpost
+Reason.round,Contest reward,,,쟁탈 보상,Contest reward
+Recovery.Info,First to hold for 3s keeps it,,,가장 먼저 3초를 채우면 내 거예요,First to hold for 3s keeps it
+Recovery.Open,Recover the prize,,,로봇이 놓친 경품을 회수하세요,Recover the prize
+Recycle.Done,You got {dust}D,,,연구가루 {dust}D를 얻었어요,You got {dust}D
+Recycle.Income,You lose its income of {rate},,,이 생산자의 수익 {rate}이 사라져요,You lose its income of {rate}
+Recycle.NoUndo,This can't be undone,,,되돌릴 수 없어요,This can't be undone
+Recycle.Result,+{dust}D · {total}D in total,,,+{dust}D · 모두 {total}D가 돼요,+{dust}D · {total}D in total
+Recycle.Title,Recycle {n} producers?,,,{n}개를 재활용할까요?,Recycle {n} producers?
+Recycle.Title.one,Recycle 1 producer?,,,{n}개를 재활용할까요?,Recycle 1 producer?
+Recycle.Yes,Recycle,,,재활용,Recycle
+Research.After,After,,,다음,After
+Research.Before,Before,,,지금,Before
+Research.Certain,It never fails,,,실패하지 않아요,It never fails
+Research.Combine,Combine,,,조합,Combine
+Research.CombineAsk,Combine these three?,,,세 생산자를 조합할까요?,Combine these three?
+Research.Copies,Copies,,,재료,Copies
+Research.DirectInfo,"Makes a normal 1★. It is bound: no trading, no recycling dust",,,1성 보통 생산자를 만들어요. 귀속이라 거래와 재활용 가루는 받을 수 없어요,"Makes a normal 1★. It is bound: no trading, no recycling dust"
+Research.Empty,Nothing to use right now,,,지금 쓸 수 있는 생산자가 없어요,Nothing to use right now
+Research.Evolve,Evolve,,,진화,Evolve
+Research.EvolveAll,Evolve {n} times,,,{n}번 한꺼번에 진화,Evolve {n} times
+Research.EvolveAsk,Use {n} producers?,,,{n}개를 사용할까요?,Use {n} producers?
+Research.EvolveInfo,The best mutation of the three stays. One bound copy makes the result bound,,,세 개 가운데 가장 높은 변이가 남아요. 하나라도 귀속이면 결과도 귀속이에요,The best mutation of the three stays. One bound copy makes the result bound
+Research.Evolved,One more star! ({n}),,,별이 하나 늘었어요! ({n}개),One more star! ({n})
+Research.GoalOff,Clear craft goal,,,제작 목표 해제,Clear craft goal
+Research.GoalOn,Set as craft goal,,,제작 목표로 정하기,Set as craft goal
+Research.Made,{name} is ready!,,,{name} 완성!,{name} is ready!
+Research.Make,Make,,,제작,Make
+Research.MakeShards,Make from shards,,,조각으로 제작,Make from shards
+Research.MutateAsk,Research {name}?,,,{name} 변이를 연구할까요?,Research {name}?
+Research.MutateCost,Costs {n}D,,,연구가루 {n}D 사용,Costs {n}D
+Research.MutateGain,Income +{rate},,,수익 +{rate},Income +{rate}
+Research.MutateInfo,Only higher mutations. It always works,,,지금보다 높은 변이만 고를 수 있어요. 반드시 성공해요,Only higher mutations. It always works
+Research.Mutated,{name} is ready!,,,{name} 연구 완료!,{name} is ready!
+Research.MutationGone,The result is a normal 1★. Mutations are lost,,,결과는 1성 보통이에요. 재료의 변이는 사라져요,The result is a normal 1★. Mutations are lost
+Research.MutationLost,Mutations on these copies are lost,,,재료의 변이는 사라져요,Mutations on these copies are lost
+Research.Price,Price,,,가격,Price
+Research.RecipeDrop,"Income drops by {rate}, but two slots open",,,수익이 {rate} 줄어요. 자리는 두 칸 비어요,"Income drops by {rate}, but two slots open"
+Research.RecipeInfo,Only 1★ copies. Placed and favorite ones are never used,,,1성만 쓸 수 있어요. 배치하거나 즐겨찾기한 생산자는 쓰지 않아요,Only 1★ copies. Placed and favorite ones are never used
+Research.ShardInfo,"Tier: {tier}. You get a bound, normal 1★",,,"{tier} 등급이에요. 완성품은 1성 보통, 귀속이에요","Tier: {tier}. You get a bound, normal 1★"
+Research.ShardShop,Buy shards with dust,,,연구가루로 조각 사기,Buy shards with dust
+Research.ShardShopInfo,{price}D each · {left} left today,,,1조각 {price}D · 오늘 {left}개 더,{price}D each · {left} left today
+Research.Shards,Shards,,,조각,Shards
+Research.ShardsBought,Bought {n} {name} shards,,,{name} 조각 {n}개를 샀어요,Bought {n} {name} shards
+Research.ShardsBought.one,Bought 1 {name} shard,,,{name} 조각 {n}개를 샀어요,Bought 1 {name} shard
+Research.Start,Research,,,연구,Research
+Research.Track,Pin to screen,,,화면에 고정,Pin to screen
+Research.Untrack,Unpin,,,고정 해제,Unpin
+Research.direct,Coins,,,코인 제작,Coins
+Research.directHelp,Make the first 20 producers with coins,,,기본 생산자 20종을 코인으로 만들어요,Make the first 20 producers with coins
+Research.evolve,Stars,,,별 진화,Stars
+Research.evolveHelp,Combine 3 of the same producer and star for one more star,,,"같은 생산자, 같은 별 3개를 합치면 별이 하나 늘어요",Combine 3 of the same producer and star for one more star
+Research.mutate,Mutations,,,변이 연구,Mutations
+Research.mutateHelp,Use dust to change a mutation. It never fails,,,연구가루로 변이를 바꿔요. 실패하지 않아요,Use dust to change a mutation. It never fails
+Research.recipe,Recipes,,,특수 조합,Recipes
+Research.recipeHelp,Combine three different producers into a special one,,,서로 다른 세 생산자로 특수 생산자를 만들어요,Combine three different producers into a special one
+Research.shards,Shards,,,조각 제작,Shards
+Research.shardsHelp,Collect shards to make the one you want. You get shards even when you lose,,,조각을 모아 원하는 생산자를 만들어요. 쟁탈에서 져도 조각이 쌓여요,Collect shards to make the one you want. You get shards even when you lose
+Result.Close,Close,,,닫기,Close
+Result.Craft,Craft,,,제작하기,Craft
+Result.Decorate,Change my effects,,,내 연출 꾸미기,Change my effects
+Result.Goal,Set as goal,,,목표로 정하기,Set as goal
+Result.GoalSet,{name} is your goal now,,,{name} 제작을 목표로 정했어요,{name} is your goal now
+Result.Have,{have}/{need} shards,,,모은 조각 {have}/{need},{have}/{need} shards
+Result.More,and {n} more,,,그리고 {n}개 더,and {n} more
+Result.Place,Place {n},,,{n}등,Place {n}
+Result.PlaceIt,Place it,,,배치하기,Place it
+Result.Recovered,Recovered!,,,회수 성공!,Recovered!
+Result.Shards,{n} {name} shards,,,{name} 조각 {n}개,{n} {name} shards
+Result.Shards.one,1 {name} shard,,,{name} 조각 {n}개,1 {name} shard
+Result.Won,It's coming home!,,,내 공장으로 와요!,It's coming home!
+Round.Boss,World Boss,,,월드 보스,World Boss
+Round.BossWarning,Get ready,,,쟁탈전 준비,Get ready
+Round.Contest,Contest,,,쟁탈 중,Contest
+Round.Delivery,Delivery,,,배송 중,Delivery
+Round.Preview,Next prize,,,다음 경품,Next prize
+Round.Recovery,Recovery,,,회수전,Recovery
+Round.Reset,Reset,,,레버 정리,Reset
+Round.Resolve,Result,,,결과 확인,Result
+Round.Sleep,Getting ready,,,공장 준비 중,Getting ready
+Round.Stopped,The center is paused,,,중앙이 잠시 멈췄어요,The center is paused
+Save.Back,Saving works again,,,저장이 다시 연결됐어요,Saving works again
+Save.Paused,Retrying your save. Buying and crafting are paused,,,저장을 다시 시도하고 있어요. 구매와 제작은 잠시 멈춰요,Retrying your save. Buying and crafting are paused
+Save.Pending,Saving,,,저장 확인 중,Saving
+Save.RewardFailed,Your reward is saving slowly. You will still get it next time,,,보상 저장이 늦어지고 있어요. 다음 접속 때도 받을 수 있어요,Your reward is saving slowly. You will still get it next time
+Save.SessionMoved,"You joined another server, so this one closed",,,다른 서버에서 접속해 여기서는 나갔어요,"You joined another server, so this one closed"
+Screen.arena,Arena,,,아레나,Arena
+Screen.credits,Credits,,,제작 정보,Credits
+Screen.dex,Book,,,도감,Book
+Screen.help,Help,,,도움말,Help
+Screen.home,My Factory,,,내 공장,My Factory
+Screen.income,Income,,,수익,Income
+Screen.look,Style,,,외형,Style
+Screen.place,Place,,,배치,Place
+Screen.qa,Test Tools,,,테스트 도구,Test Tools
+Screen.research,Research,,,연구,Research
+Screen.season,Season,,,시즌,Season
+Screen.settings,Settings,,,설정,Settings
+Screen.shop,Shop,,,상점,Shop
+Screen.storage,Storage,,,창고,Storage
+Screen.trade,Trade,,,거래,Trade
+Screen.upgrade,Upgrade,,,강화,Upgrade
+Season.Daily,Today,,,오늘의 목표,Today
+Season.Free,Everything is free. Anything you missed arrives when you come back,,,모든 보상은 무료예요. 받지 못한 보상은 다음 접속 때 자동으로 들어와요,Everything is free. Anything you missed arrives when you come back
+Season.Goals,Goals,,,목표,Goals
+Season.Left,{d}d {h}h left,,,{d}일 {h}시간 남음,{d}d {h}h left
+Season.Ranking,Ranking,,,랭킹,Ranking
+Season.RankingInfo,Only matches between people count. Updates every 5 minutes,,,사람끼리 겨룬 기록만 셉니다. 5분마다 바뀌어요,Only matches between people count. Updates every 5 minutes
+Season.Reset,Resets daily at 00:00 UTC. Taking a break never resets your progress,,,매일 오전 9시(한국 시간)에 새로 시작해요. 쉬어도 기록은 사라지지 않아요,Resets daily at 00:00 UTC. Taking a break never resets your progress
+Season.Stars,{n} season stars,,,시즌 별 {n}개,{n} season stars
+Season.Track,Rewards,,,보상,Rewards
+Season.Weekly,This week,,,이번 주 목표,This week
+Set.Saved,Settings are saved automatically,,,설정은 자동으로 저장돼요,Settings are saved automatically
+Set.Version,Version,,,버전,Version
+Set.bigText,Large text,,,큰 글씨,Large text
+Set.captions,Sound captions,,,소리 자막,Sound captions
+Set.language,Language,,,언어,Language
+Set.language.auto,Auto,,,자동,Auto
+Set.language.en,English,,,English,English
+Set.language.ko,한국어,,,한국어,한국어
+Set.reduceOthers,Fewer effects from others,,,다른 사람 효과 줄이기,Fewer effects from others
+Set.reducedLight,Softer light,,,밝은 빛 줄이기,Softer light
+Set.reducedVfx,Fewer effects,,,효과 줄이기,Fewer effects
+Set.reducedVfx.auto,Auto,,,자동,Auto
+Set.reducedVfx.off,Off,,,꺼짐,Off
+Set.reducedVfx.on,On,,,켜짐,On
+Set.shake,Screen shake,,,화면 흔들림,Screen shake
+Set.tapHold,Tap to hold,,,한 번 눌러 유지,Tap to hold
+Set.tradeOptIn,Trade requests,,,거래 요청 받기,Trade requests
+Set.volumeEnv,World sound,,,주변 소리,World sound
+Set.volumeFx,Effect sound,,,효과 소리,Effect sound
+Set.volumeUi,Menu sound,,,화면 소리,Menu sound
+SetInfo.bigText,Makes text 30% larger,,,글자를 30% 크게 보여줘요,Makes text 30% larger
+SetInfo.captions,Shows important sounds as text,,,중요한 소리를 글로 보여줘요,Shows important sounds as text
+SetInfo.reduceOthers,Only style effects. Lever signals stay,,,꾸미기 효과만 줄고 점령 표시는 그대로예요,Only style effects. Lever signals stay
+SetInfo.reducedLight,Less glow and sparkle,,,반짝임과 밝기를 줄여요,Less glow and sparkle
+SetInfo.shake,The screen shakes on a hit,,,충격을 받을 때 화면이 흔들려요,The screen shakes on a hit
+SetInfo.tapHold,No need to keep pressing. Tap again to stop,,,누르고 있지 않아도 돼요. 다시 누르면 멈춰요,No need to keep pressing. Tap again to stop
+SetInfo.tradeOptIn,Lets other people ask to trade,,,켜면 다른 사람이 거래를 요청할 수 있어요,Lets other people ask to trade
+Shop.Buy,Buy for {price},,,{price} 구매,Buy for {price}
+Shop.Checking,Checking,,,확인 중,Checking
+Shop.Forever,"Buy once, keep it forever",,,한 번 사면 계속 쓸 수 있어요,"Buy once, keep it forever"
+Shop.Free,Free and coin styles,,,무료와 코인 꾸미기 보기,Free and coin styles
+Shop.GoEquip,Go and use it,,,사용하러 가기,Go and use it
+Shop.Have,You have {n},,,{n}장 보유,You have {n}
+Shop.Help,Tap an item to preview it on your plot,,,상품을 누르면 내 공장에서 미리 볼 수 있어요,Tap an item to preview it on your plot
+Shop.Later,You can use it after the contest,,,쟁탈이 끝나면 쓸 수 있어요,You can use it after the contest
+Shop.NoPower,"We only sell looks. Never weapons, speed, odds or coins",,,"모양만 팔아요. 무기, 속도, 확률, 코인은 팔지 않아요","We only sell looks. Never weapons, speed, odds or coins"
+Shop.NoTicket,No ticket yet,,,이용권이 없어요,No ticket yet
+Shop.OneUse,1-use ticket,,,1회 이용권,1-use ticket
+Shop.Owned,Owned,,,보유 중,Owned
+Shop.PickThree,Parade producers {n}/3,,,퍼레이드 생산자 {n}/3,Parade producers {n}/3
+Shop.PriceNote,Prices come from Roblox. The purchase window shows the final price,,,가격은 Roblox가 알려준 금액이에요. 마지막 금액은 구매창에서 확인하세요,Prices come from Roblox. The purchase window shows the final price
+Shop.Restored,Your unused ticket is back,,,쓰지 못한 이용권을 돌려드렸어요,Your unused ticket is back
+Shop.Tickets,Your tickets,,,보유한 이용권,Your tickets
+Shop.Title,Style shop,,,꾸미기 상점,Style shop
+Shop.Use,Use now,,,지금 사용,Use now
+Shop.UseLater,Tickets never expire. Use them when you like,,,이용권은 사라지지 않아요. 원할 때 사용하세요,Tickets never expire. Use them when you like
+Sign.Bot,Training bot,,,연습 로봇,Training bot
+Sign.Collection,{n} found,,,도감 {n}종,{n} found
+Sign.Empty,Empty plot,,,빈 공장,Empty plot
+Sign.Rebirth,Rebirth {n},,,환생 {n},Rebirth {n}
+Slot.badge,Pin,,,핀,Pin
+Slot.crane,Crane,,,크레인,Crane
+Slot.crest,Crest,,,문장,Crest
+Slot.dock,Dock,,,도착대,Dock
+Slot.dust,Trail,,,발자국,Trail
+Slot.env,Scenery,,,공장 환경,Scenery
+Slot.light,Lights,,,조명,Lights
+Slot.plate,Nameplate,,,명찰,Nameplate
+Slot.pose,Pose,,,포즈,Pose
+Slot.rail,Rail,,,레일,Rail
+Slot.railDecor,Rail decor,,,레일 장식,Rail decor
+Slot.seller,Seller,,,판매기,Seller
+Slot.stage,Stage,,,공장 단계,Stage
+Slot.statue,Statue,,,동상,Statue
+Slot.sticker,Sticker,,,스티커,Sticker
+Slot.title,Title,,,칭호,Title
+Slot.trophy,Trophy,,,기념상,Trophy
+Slot.victory,Victory,,,승리 연출,Victory
+SlotInfo.badge,A small pin on your sign,,,간판에 다는 작은 핀이에요,A small pin on your sign
+SlotInfo.crane,The center crane wears it until the next winner,,,이기면 다음 승자가 나올 때까지 중앙 크레인에 입혀져요,The center crane wears it until the next winner
+SlotInfo.crest,The crest on your factory sign,,,공장 간판에 붙는 문장이에요,The crest on your factory sign
+SlotInfo.dock,Where your prizes arrive,,,경품이 도착하는 받침대예요,Where your prizes arrive
+SlotInfo.dust,Little lights behind your steps,,,걸을 때 남는 작은 빛이에요,Little lights behind your steps
+SlotInfo.env,"Changes the floor, walls and sky of your factory",,,"공장의 바닥, 벽, 하늘이 바뀌어요","Changes the floor, walls and sky of your factory"
+SlotInfo.light,Lamps around your factory,,,공장을 밝히는 등불이에요,Lamps around your factory
+SlotInfo.plate,The name board on your sign,,,간판의 이름판이에요,The name board on your sign
+SlotInfo.pose,What your character does after a win,,,이겼을 때 내 캐릭터가 하는 동작이에요,What your character does after a win
+SlotInfo.rail,The track from the center to your factory,,,중앙에서 내 공장까지 이어지는 길이에요,The track from the center to your factory
+SlotInfo.railDecor,Decorations beside your rail,,,레일 옆에 놓이는 장식이에요,Decorations beside your rail
+SlotInfo.seller,The look of your selling machine,,,생산물을 파는 기계의 모양이에요,The look of your selling machine
+SlotInfo.stage,Opens as your book fills. Switch any time,,,도감을 채우면 열리고 자유롭게 바꿀 수 있어요,Opens as your book fills. Switch any time
+SlotInfo.statue,A statue you raise step by step with coins,,,코인으로 한 단씩 쌓는 동상이에요,A statue you raise step by step with coins
+SlotInfo.sticker,A picture on your dock,,,도착대에 붙는 그림이에요,A picture on your dock
+SlotInfo.title,A title above your name,,,이름 위에 보이는 칭호예요,A title above your name
+SlotInfo.trophy,A monument in front of your factory,,,공장 앞에 서는 기념상이에요,A monument in front of your factory
+SlotInfo.victory,What everyone sees when you win,,,이겼을 때 모두가 보는 연출이에요,What everyone sees when you win
+Sort.Saved,Saved to preset {n}: {name},,,{n}번 정렬에 저장: {name},Saved to preset {n}: {name}
+Sort.id,By number,,,번호 순,By number
+Sort.new,Newest,,,최신 순,Newest
+Sort.rate,Top income,,,수익 높은 순,Top income
+Sort.rateUp,Low income,,,수익 낮은 순,Low income
+Source.central,Center contest,,,중앙 쟁탈,Center contest
+Source.direct,Made with coins,,,코인 제작,Made with coins
+Source.evolve,Star evolution,,,별 진화,Star evolution
+Source.node,Economy outpost,,,경제 거점,Economy outpost
+Source.practice,Practice lever,,,연습 레버,Practice lever
+Source.recipe,Special recipe,,,특수 조합,Special recipe
+Source.shards,Made from shards,,,조각 제작,Made from shards
+Source.starter,Starting gift,,,시작 선물,Starting gift
+Stage.1,Warehouse,,,창고,Warehouse
+Stage.2,Workshop,,,작업장,Workshop
+Stage.3,Grand Factory,,,대형 공장,Grand Factory
+Stage.4,Laboratory,,,연구소,Laboratory
+Stage.5,Sky Garden,,,공중 정원,Sky Garden
+Stage.6,Space Station,,,우주 정거장,Space Station
+Stage.7,Planet,,,행성,Planet
+Stage.8,Galaxy,,,은하,Galaxy
+Storage.Bundles,{n} bundles,,,{n}묶음,{n} bundles
+Storage.Bundles.one,1 bundle,,,{n}묶음,1 bundle
+Storage.Choose,Pick a card to see more,,,자세히 볼 카드를 고르세요,Pick a card to see more
+Storage.Count,{n}/{max},,,{n}/{max}칸,{n}/{max}
+Storage.Dex,Open in book,,,도감에서 보기,Open in book
+Storage.Evolve,Evolve stars,,,별 진화,Evolve stars
+Storage.Favorite,Favorite,,,즐겨찾기,Favorite
+Storage.Full,Saved to inbox,,,수령함에 안전하게 보관했어요,Saved to inbox
+Storage.Inbox,Inbox,,,수령함,Inbox
+Storage.InboxFull,Clear the inbox to craft and trade again,,,수령함을 정리하면 제작과 거래를 다시 할 수 있어요,Clear the inbox to craft and trade again
+Storage.InboxInfo,Things wait here when storage is full. No time limit,,,창고가 가득 차도 여기서 기다려요. 기한이 없어요,Things wait here when storage is full. No time limit
+Storage.Items,Storage,,,창고,Storage
+Storage.Mutate,Mutation research,,,변이 연구,Mutation research
+Storage.PickInfo,Pick cards to recycle. Placed and favorite cards are safe,,,재활용할 카드를 여러 장 고르세요. 배치했거나 즐겨찾기한 카드는 고를 수 없어요,Pick cards to recycle. Placed and favorite cards are safe
+Storage.Place,Place in factory,,,공장에 배치,Place in factory
+Storage.Recycle,Recycle +{dust}D,,,재활용 +{dust}D,Recycle +{dust}D
+Storage.RecycleN,Recycle {n} +{dust}D,,,{n}개 재활용 +{dust}D,Recycle {n} +{dust}D
+Storage.Unfavorite,Remove favorite,,,즐겨찾기 해제,Remove favorite
+Store.Unavailable,Purchase unavailable,,,현재 구매할 수 없어요,Purchase unavailable
+Tier.common,Common,,,일반,Common
+Tier.epic,Epic,,,에픽,Epic
+Tier.legendary,Legendary,,,전설,Legendary
+Tier.mythic,Mythic,,,신화,Mythic
+Tier.rare,Rare,,,희귀,Rare
+Tier.secret,Secret,,,비밀,Secret
+Tier.special,Special,,,특수,Special
+Tier.uncommon,Uncommon,,,고급,Uncommon
+Trade.Accept,Start,,,시작하기,Start
+Trade.Ask,Ask,,,거래 요청,Ask
+Trade.Asked,Asked {name}. Waiting 20 seconds,,,{name}님에게 요청했어요. 20초 동안 기다려요,Asked {name}. Waiting 20 seconds
+Trade.Block,Block,,,차단,Block
+Trade.Confirm,Confirm this,,,이대로 확인,Confirm this
+Trade.Confirmed,Waiting for them,,,상대를 기다려요,Waiting for them
+Trade.Decline,No thanks,,,거절,No thanks
+Trade.Finish,Finish the trade,,,거래 완료하기,Finish the trade
+Trade.Hint,Any change clears both confirmations,,,한쪽이 바꾸면 확인이 모두 풀려요,Any change clears both confirmations
+Trade.Leave,Leave,,,그만두기,Leave
+Trade.Look,Open,,,보기,Open
+Trade.LookAgain,Look again,,,다시 살펴보세요,Look again
+Trade.Mine,You give,,,내가 줄 것,You give
+Trade.NeedLeft,{used}/{max} trades today,,,오늘 {used}/{max}번 거래,{used}/{max} trades today
+Trade.NeedOpen,Trading is open on this server,,,이 서버에서 거래가 열려 있어요,Trading is open on this server
+Trade.NeedOptIn,You turned trading on,,,내가 거래를 켰어요,You turned trading on
+Trade.NeedTime,{have}/{need} minutes played,,,활동 {have}/{need}분,{have}/{need} minutes played
+Trade.NeedUnique,{have}/{need} producers found,,,도감 {have}/{need}종,{have}/{need} producers found
+Trade.NoGoods,You have nothing to trade,,,바꿀 수 있는 생산자가 없어요,You have nothing to trade
+Trade.Nobody,Nobody else is here. Bots don't trade,,,지금은 다른 사람이 없어요. 로봇과는 거래하지 않아요,Nobody else is here. Bots don't trade
+Trade.People,People here,,,이 서버의 사람,People here
+Trade.Ready,Ready,,,확인함,Ready
+Trade.Review,"Look again for {s}s, then both press finish",,,{s}초 동안 다시 살펴본 뒤 둘 다 완료를 눌러요,"Look again for {s}s, then both press finish"
+Trade.Rules,Before you trade,,,거래 조건,Before you trade
+Trade.Settling,Moving everything safely,,,안전하게 옮기는 중이에요,Moving everything safely
+Trade.TheyAsk,{name} wants to trade,,,{name}님이 거래를 요청했어요,{name} wants to trade
+Trade.TurnOff,Stop trade requests,,,거래 요청 끄기,Stop trade requests
+Trade.TurnOn,Allow trade requests,,,거래 요청 받기,Allow trade requests
+Trade.Unblock,Unblock,,,차단 해제,Unblock
+Trade.Waiting,Choosing,,,고르는 중,Choosing
+Trade.WhatMoves,"Only producers won at the center or economy outpost, up to 3 at a time. Crafted, placed and favorite ones stay",,,"중앙과 경제 거점에서 얻은 생산자만 한 번에 3개까지 바꿀 수 있어요. 제작품, 배치한 생산자, 즐겨찾기는 바꿀 수 없어요","Only producers won at the center or economy outpost, up to 3 at a time. Crafted, placed and favorite ones stay"
+Trade.YouAsked,Waiting for {name},,,{name}님의 답을 기다리고 있어요,Waiting for {name}
+TradeEnd.aborted,Trade cancelled. Nothing moved,,,거래가 취소됐어요. 물건은 그대로예요,Trade cancelled. Nothing moved
+TradeEnd.cancelled,Trade cancelled,,,거래를 그만뒀어요,Trade cancelled
+TradeEnd.done,Trade complete,,,거래를 마쳤어요,Trade complete
+TradeEnd.expired,The trade timed out,,,시간이 지나 거래를 닫았어요,The trade timed out
+TradeEnd.other,The trade had to close,,,거래를 계속할 수 없어 닫았어요,The trade had to close
+TradeEnd.pending,Checking the save. It will finish soon,,,저장을 확인하고 있어요. 곧 마무리돼요,Checking the save. It will finish soon
+Tutorial.BuySlot,Add a slot,,,자리 늘리기,Add a slot
+Tutorial.Done,All set! Grow your factory,,,준비 끝! 이제 내 공장을 키워 보세요,All set! Grow your factory
+Tutorial.Skip,Skip,,,건너뛰기,Skip
+Tutorial.Skipped,The practice gift stays at your lever,,,연습 레버 선물은 언제든 받을 수 있어요,The practice gift stays at your lever
+Tutorial.capture,Hold the lever for 10 seconds in total,,,"레버를 잡고
+모두 합쳐 10초를 버티세요",Hold the lever for 10 seconds in total
+Tutorial.income,Your first producer is earning coins,,,"첫 생산자가
+코인을 벌고 있어요",Your first producer is earning coins
+Tutorial.practice,Follow the arrows and hold the lever for 1s,,,"화살표를 따라가
+레버를 1초 누르세요",Follow the arrows and hold the lever for 1s
+Tutorial.reward,You got a reward. Add a slot for 300 coins,,,"보상 도착!
+300코인으로 자리를 늘려요",You got a reward. Add a slot for 300 coins
+Tutorial.walk,Go to the big lever in the center,,,가운데 큰 레버로 가세요,Go to the big lever in the center
+Unit.PerSecond,{value}C/s,,,{value}C/초,{value}C/s
+Upgrade.EfficiencyDone,Efficiency {n}! 10% more income,,,효율 {n}단계! 수익이 10% 더 늘어요,Efficiency {n}! 10% more income
+Upgrade.EfficiencyInfo,"+{now}% income, up to +{max}%",,,"전체 수익 +{now}%, 최대 +{max}%","+{now}% income, up to +{max}%"
+Upgrade.NeedKinds,Need {n} more,,,{n}종 더 필요,Need {n} more
+Upgrade.RebirthAsk,Rebirth now?,,,환생할까요?,Rebirth now?
+Upgrade.RebirthCost,It costs {price}C and nothing else,,,{price}C만 사용해요,It costs {price}C and nothing else
+Upgrade.RebirthDone,Rebirth {n}! More income forever,,,환생 {n}단계! 영구 수익이 늘었어요,Rebirth {n}! More income forever
+Upgrade.RebirthGain,You get +{n}% income forever and an emblem,,,영구 수익 +{n}%와 기념 문양을 받아요,You get +{n}% income forever and an emblem
+Upgrade.RebirthInfo,+{now}% forever · {have}/{need} found,,,영구 수익 +{now}% · 도감 {have}/{need}종,+{now}% forever · {have}/{need} found
+Upgrade.RebirthKeeps,"You keep producers, slots and efficiency",,,"생산자, 자리, 효율은 그대로 남아요","You keep producers, slots and efficiency"
+Upgrade.RebirthMax,+{n}% forever. Top level,,,영구 수익 +{n}%. 최고 단계예요,+{n}% forever. Top level
+Upgrade.SlotDone,Slot {n} is open,,,{n}번 자리를 열었어요,Slot {n} is open
+Upgrade.SlotInfo,"{now} now, {max} at most",,,"지금 {now}칸, 최대 {max}칸","{now} now, {max} at most"
+Upgrade.Stage,Factory stage,,,공장 단계,Factory stage
+Upgrade.StageMax,Every stage is open,,,모든 단계를 열었어요,Every stage is open
+Upgrade.StageNext,Find {n} more for {name},,,{n}종을 더 발견하면 {name},Find {n} more for {name}
+Upgrade.StorageDone,10 more storage spaces,,,창고가 10칸 넓어졌어요,10 more storage spaces
+Upgrade.StorageInfo,"{now} spaces, +{step} each time",,,"지금 {now}칸, 한 번에 +{step}칸","{now} spaces, +{step} each time"
+Upgrade.efficiency,Efficiency,,,공장 효율,Efficiency
+Upgrade.rebirth,Rebirth,,,환생,Rebirth
+Upgrade.slot,Producer slots,,,생산 자리,Producer slots
+Upgrade.storage,Storage,,,창고 확장,Storage

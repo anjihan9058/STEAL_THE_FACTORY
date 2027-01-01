@@ -114,6 +114,7 @@ function Hud.new(app: any)
 		self:step(now)
 	end)
 	self:refreshHints()
+	self:replaceJump()
 	return self
 end
 
@@ -405,8 +406,10 @@ local function actionButton(self: any, action: string, glyph: string, size: UDim
 	button.Selectable = false
 	local face = button:FindFirstChild("Face") :: Frame
 	local entry: any = { root = button, face = face, size = size }
-	entry.icon = Glyph.draw(glyph, Theme.Buttons[style].text, { Size = UDim2.fromOffset(28, 28), Position = UDim2.new(0.5, 0, 0, 8), AnchorPoint = Vector2.new(0.5, 0), Parent = face })
-	entry.text = Ui.text(face, "", UDim2.new(1, -8, 0, 16), UDim2.new(0, 4, 1, -20), { px = 13, align = "center", bold = true, color = Theme.Buttons[style].text })
+	local icon = if size.Y.Offset < 64 then 22 else 28
+	-- The charge covers the face, the icon and the words stay above it.
+	entry.icon = Glyph.draw(glyph, Theme.Buttons[style].text, { ZIndex = 3, Size = UDim2.fromOffset(icon, icon), Position = UDim2.new(0.5, 0, 0, if icon < 28 then 6 else 8), AnchorPoint = Vector2.new(0.5, 0), Parent = face })
+	entry.text = Ui.text(face, "", UDim2.new(1, -8, 0, 16), UDim2.new(0, 4, 1, -20), { px = 13, align = "center", bold = true, color = Theme.Buttons[style].text, z = 3 })
 	entry.hint = Ui.text(button, "", UDim2.fromOffset(34, 16), UDim2.fromOffset(6, -8), { px = 12, bold = true, stroke = true, color = Theme.Brass })
 	entry.fill = Ui.make("Frame", { Name = "Charge", BackgroundColor3 = Theme.White, BackgroundTransparency = 0.55, BorderSizePixel = 0, Size = UDim2.fromScale(1, 0), Position = UDim2.fromScale(0, 1), AnchorPoint = Vector2.new(0, 1), ZIndex = 2 }, face)
 	Ui.corner(entry.fill, 18)
@@ -470,13 +473,26 @@ function Hud.refreshHints(self: any)
 	Ui.enable(self.cells.more, true, Locale.t("Hud.All"))
 	self:refreshHold()
 	self:refreshActions()
-	-- Our own jump button replaces the engine one, so nothing overlaps the hold button.
-	local touch = self.app.player:FindFirstChild("PlayerGui")
-	local gui = if touch then touch:FindFirstChild("TouchGui") else nil
-	local jump = if gui then gui:FindFirstChild("JumpButton", true) else nil
-	if jump and jump:IsA("GuiObject") then
-		jump.Visible = false
+end
+
+-- Our own jump button replaces the engine one, so nothing overlaps the hold button. The engine creates its button
+-- late and shows it again after every respawn.
+function Hud.replaceJump(self: any)
+	local function hide(item: Instance)
+		if item.Name == "JumpButton" and item:IsA("GuiObject") then
+			item.Visible = false
+			item:GetPropertyChangedSignal("Visible"):Connect(function()
+				if item.Visible then
+					item.Visible = false
+				end
+			end)
+		end
 	end
+	local playerGui = self.app.player:WaitForChild("PlayerGui")
+	for _, item in playerGui:GetDescendants() do
+		hide(item)
+	end
+	playerGui.DescendantAdded:Connect(hide)
 end
 
 function Hud.refreshActions(self: any)
@@ -688,7 +704,7 @@ function Hud.step(self: any, now: number)
 		self.hitUntil = 0
 		self:refreshHold()
 	end
-	Ui.show(self.prompt, hold ~= nil and hold.target ~= nil and not self.app.screens:isOpen() and not self.choice.root.Visible)
+	Ui.show(self.prompt, hold ~= nil and hold.target ~= nil and not self.app.screens:isOpen() and not self.choice.root.Visible and not self.expanded)
 end
 
 -- Layout --------------------------------------------------------------------------------------------------------------------------------------
@@ -726,7 +742,15 @@ function Hud.layout(self: any)
 	local cellWidth = if tall then stage.width - 20 else math.clamp(stage.width - 470, 250, 340)
 	self.cells.board.Size = UDim2.fromOffset(cellWidth, 62)
 	self.cells.board.Position = UDim2.new(0.5, if tall then 0 else -16, 1, if tall then -178 else -10)
-	self.list.Size = UDim2.fromOffset(math.max(280, cellWidth), 226)
+	-- All eight rows fit between the event line and the cells, also on the lowest phones.
+	local room = stage.height - (if tall then 262 else 98) - (prizeTop + 86)
+	local rowHeight = math.clamp(math.floor((room - 12) / 8), 20, 26)
+	for index, row in self.rows do
+		row.root.Size = UDim2.new(1, -16, 0, rowHeight - 1)
+		row.root.Position = UDim2.fromOffset(8, 6 + (index - 1) * rowHeight)
+		row.badge.Size = UDim2.fromOffset(rowHeight - 3, rowHeight - 3)
+	end
+	self.list.Size = UDim2.fromOffset(math.max(280, cellWidth), rowHeight * 8 + 11)
 	self.list.Position = UDim2.new(0.5, if tall then 0 else -16, 1, if tall then -262 else -98)
 	self.prompt.Position = UDim2.new(0.5, if tall then 0 else -16, 1, if tall then -268 else -100)
 	self.choice.root.Position = UDim2.new(0.5, if tall then 0 else -16, 1, if tall then -268 else -100)

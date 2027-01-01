@@ -32,8 +32,19 @@ function Feed.start(app: any)
 			end
 		end
 	end)
+	-- Most saves finish at once. Only a slow one is worth a message.
+	local waiting = 0
+	state:on("present:rewarded", function()
+		waiting += 1
+	end)
 	state:on("present:rewardPending", function()
-		app.toast.show(Locale.t("Save.Pending"), "plain")
+		waiting += 1
+		local token = waiting
+		task.delay(1.5, function()
+			if waiting == token then
+				app.toast.show(Locale.t("Save.Pending"), "plain")
+			end
+		end)
 	end)
 	state:on("present:gained", function(a: any)
 		for _, row in a.rewards do

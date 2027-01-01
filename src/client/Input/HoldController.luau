@@ -130,6 +130,18 @@ function HoldController.find(self: any): Target?
 	return nil
 end
 
+-- Looks again and tells the screen whenever the answer changes, whoever asked.
+local function look(self: any): Target?
+	local before = self.target
+	local target = self:find()
+	self.target = target
+	local key = if target then target.id .. target.label else ""
+	if key ~= (if before then before.id .. before.label else "") then
+		self.app.state:fire("holdTarget", target)
+	end
+	return target
+end
+
 -- Input --------------------------------------------------------------------------------------------
 
 local function send(self: any, target: Target, op: string)
@@ -143,8 +155,7 @@ end
 
 -- Starts a hold on whatever is in reach. Also used to resume after a hit or a short lock while the button stays down.
 function HoldController.begin(self: any)
-	local target = self:find()
-	self.target = target
+	local target = look(self)
 	if not target or target.needMs <= 0 or not target.ready then
 		return
 	end
@@ -166,8 +177,7 @@ function HoldController.press(self: any)
 		self:release(true)
 		return
 	end
-	local target = self:find()
-	self.target = target
+	local target = look(self)
 	if not target then
 		return
 	end
@@ -231,13 +241,7 @@ function HoldController.step(self: any)
 	local now = os.clock()
 	if now >= self.checkAt then
 		self.checkAt = now + 0.1
-		local target = self:find()
-		local before = self.target
-		self.target = target
-		local key = if target then target.id .. target.label else ""
-		if key ~= (if before then before.id .. before.label else "") then
-			self.app.state:fire("holdTarget", target)
-		end
+		local target = look(self)
 		local active = self.active
 		if active then
 			if not target or target.kind ~= active.kind or (active.kind ~= "capture" and target.id ~= active.id) then

@@ -13,7 +13,7 @@ local Parts = require(script.Parent.Parts)
 local Theme = Ui.Theme
 local A = Config.Arena
 local FAMILIES = { "A", "M", "R", "D", "O", "W" }
-local FAMILY_GLYPH = { A = "people", M = "gear", R = "leaf", D = "flake", O = "star", W = "moon" } :: { [string]: string }
+local FAMILY_GLYPH = { A = "paw", M = "gear", R = "robot", D = "claw", O = "leaf", W = "tail" } :: { [string]: string }
 local FAMILY_COLOR = { A = Theme.Mint, M = Theme.Muted, R = Theme.Orange, D = Theme.Danger, O = Theme.Violet, W = Theme.Cyan } :: { [string]: Color3 }
 
 -- Replay ---------------------------------------------------------------------------------------------------
@@ -212,13 +212,17 @@ return function(app: any, body: Frame, window: any)
 			team = table.clone(if saved and #saved > 0 then saved else A.Training)
 		end
 		local cost = ArenaSim.cost(team)
-		local top = Ui.panel(area, UDim2.new(1, -4, 0, 134), nil, Theme.InkSoft, 0, 12)
+		-- On low screens the team stands beside the cards instead of above them.
+		local side = not window.portrait and window.height - used < 340
+		local top = if side
+			then Ui.panel(area, UDim2.new(0.42, -4, 1, -108), UDim2.fromScale(0.58, 0), Theme.InkSoft, 0, 12)
+			else Ui.panel(area, UDim2.new(1, -4, 0, 134), nil, Theme.InkSoft, 0, 12)
 		Ui.text(top, Locale.t("Arena.Cost", { n = cost, max = A.Budget }), UDim2.new(0.5, -12, 0, 22), UDim2.fromOffset(12, 5), { px = 16, bold = true, color = if cost <= A.Budget then Theme.Mint else Theme.Danger })
 		status = Ui.text(top, "", UDim2.new(0.5, -12, 0, 22), UDim2.new(0.5, 0, 0, 5), { px = 14, align = "right", color = Theme.Brass })
 		for index = 1, A.Slots do
 			local card = team[index]
 			local width = 1 / A.Slots
-			local cell = Ui.make("TextButton", { BackgroundColor3 = Theme.Ink, BorderSizePixel = 0, AutoButtonColor = false, Text = "", Size = UDim2.new(width, -8, 0, 98), Position = UDim2.new((index - 1) * width, 4, 0, 31) }, top)
+			local cell = Ui.make("TextButton", { BackgroundColor3 = Theme.Ink, BorderSizePixel = 0, AutoButtonColor = false, Text = "", Size = UDim2.new(width, if side then -5 else -8, if side then 1 else 0, if side then -36 else 98), Position = UDim2.new((index - 1) * width, if side then 3 else 4, 0, 31) }, top)
 			Ui.corner(cell, 10)
 			if card then
 				local family = familyOf(card)
@@ -228,8 +232,10 @@ return function(app: any, body: Frame, window: any)
 				else
 					Ui.picture(cell, "producer", card, nil, UDim2.new(1, -8, 0, 54), UDim2.fromOffset(4, 2))
 				end
-				Ui.text(cell, cardName(card), UDim2.new(1, -6, 0, 24), UDim2.fromOffset(3, 56), { px = 12, align = "center" })
-				Ui.text(cell, Locale.t("Family." .. family) .. " " .. A.Families[family].cost, UDim2.new(1, -6, 0, 15), UDim2.fromOffset(3, 80), { px = 12, align = "center", bold = true, color = FAMILY_COLOR[family] })
+				if not side then
+					Ui.text(cell, cardName(card), UDim2.new(1, -6, 0, 24), UDim2.fromOffset(3, 56), { px = 12, align = "center" })
+				end
+				Ui.text(cell, Locale.t("Family." .. family) .. " " .. A.Families[family].cost, UDim2.new(1, -2, 0, 15), UDim2.new(0, 1, 1, -18), { px = 12, align = "center", bold = true, color = FAMILY_COLOR[family] })
 				cell.Activated:Connect(function()
 					table.remove(team, index)
 					save()
@@ -241,7 +247,7 @@ return function(app: any, body: Frame, window: any)
 		end
 		local joined = app.arenaJoined == true
 		local join
-		join = Ui.button(area, Locale.t(if joined then "Arena.Leave" else "Arena.Join"), UDim2.new(0.5, -4, 0, 54), UDim2.new(0, 0, 1, -56), {
+		join = Ui.button(area, Locale.t(if joined then "Arena.Leave" else "Arena.Join"), if side then UDim2.new(0.42, -4, 0, 50) else UDim2.new(0.5, -4, 0, 54), if side then UDim2.new(0.58, 0, 1, -102) else UDim2.new(0, 0, 1, -56), {
 			style = if joined then "plain" else "primary",
 			glyph = "swords",
 			onTap = function()
@@ -253,7 +259,7 @@ return function(app: any, body: Frame, window: any)
 			end,
 		})
 		Ui.enable(join, state.switches.arena ~= false and (joined or #team > 0))
-		Ui.button(area, Locale.t("Arena.UseTraining"), UDim2.new(0.5, -4, 0, 54), UDim2.new(0.5, 4, 1, -56), {
+		Ui.button(area, Locale.t("Arena.UseTraining"), if side then UDim2.new(0.42, -4, 0, 48) else UDim2.new(0.5, -4, 0, 54), if side then UDim2.new(0.58, 0, 1, -50) else UDim2.new(0.5, 4, 1, -56), {
 			glyph = "people",
 			onTap = function()
 				team = table.clone(A.Training)
@@ -275,7 +281,7 @@ return function(app: any, body: Frame, window: any)
 				table.insert(entries, bundle.catalogId)
 			end
 		end
-		local cards = Ui.grid(area, UDim2.new(1, 0, 1, -200), UDim2.fromOffset(0, 140), Vector2.new(96, 104), 6, function()
+		local cards = Ui.grid(area, if side then UDim2.new(0.58, -6, 1, 0) else UDim2.new(1, 0, 1, -200), UDim2.fromOffset(0, if side then 0 else 140), Vector2.new(96, 104), 6, function()
 			local root = Ui.make("TextButton", { BackgroundColor3 = Theme.InkSoft, BorderSizePixel = 0, AutoButtonColor = false, Text = "", Size = UDim2.fromOffset(96, 104) })
 			Ui.corner(root, 10)
 			local card: any = { root = root, edge = Ui.stroke(root, Theme.Slate, 2) }

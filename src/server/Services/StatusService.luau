@@ -80,7 +80,7 @@ function StatusService.push(self: any, actor: Actor, dx: number, dz: number, spe
 			total += actor.pushes[index].amount
 		end
 	end
-	local allowed = math.clamp(speed, 0, Config.Combat.PushCap - total)
+	local allowed = math.clamp(speed, 0, math.max(0, Config.Combat.PushCap - total))
 	local length = math.sqrt(dx * dx + dz * dz)
 	if length < 1e-4 then
 		dx, dz, length = actor.facing.X, actor.facing.Z, 1

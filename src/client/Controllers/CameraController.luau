@@ -12,18 +12,25 @@ CameraController.__index = CameraController
 
 CameraController.IntroHeight = 8
 
+-- Studs moved between two checks that can only be a teleport; stricter just after a new body appears, because the
+-- server moves it from the spawn point to its factory a moment later.
+local JUMP, FRESH_JUMP, FRESH_SECONDS = 24, 6, 3
+
 function CameraController.new(app: any)
 	local self = setmetatable({
 		app = app,
 		shakeLeft = 0,
 		shakePower = 0,
 		checkAt = 0,
+		lastFeet = nil :: Vector3?,
+		bornAt = -10,
 		looking = nil :: any,
 		bulky = {} :: { { center: Vector3, radius: number, fade: (number) -> () } },
 	}, CameraController)
 	local camera = Workspace.CurrentCamera
 	camera.FieldOfView = Config.Client.FieldOfView
 	app.state:on("body", function()
+		self.bornAt = os.clock()
 		self:frameStart()
 	end)
 	RunService.RenderStepped:Connect(function(dt: number)
@@ -42,6 +49,7 @@ function CameraController.frameStart(self: any)
 	local camera = Workspace.CurrentCamera
 	camera.FieldOfView = Config.Client.FieldOfView
 	local feet = self.app.body:position() or root.Position
+	self.lastFeet = feet
 	local out = Vector3.new(feet.X, 0, feet.Z)
 	local away = if out.Magnitude > 1 then out.Unit else Vector3.new(0, 0, 1)
 	local eye = feet + away * 13 + Vector3.new(0, CameraController.IntroHeight, 0)
@@ -104,6 +112,12 @@ function CameraController.step(self: any, dt: number)
 	local feet: Vector3? = self.app.body:position()
 	if not feet then
 		return
+	end
+	-- A jump across the map (arrival, coming back after a knock-out, recall) gets a fresh view of the centre.
+	local last: Vector3? = self.lastFeet
+	self.lastFeet = feet
+	if last and not self.looking and (feet - last).Magnitude > (if now - self.bornAt < FRESH_SECONDS then FRESH_JUMP else JUMP) then
+		self:frameStart()
 	end
 	local eye = Workspace.CurrentCamera.CFrame.Position
 	local target = feet + Vector3.new(0, 2, 0)

@@ -88,6 +88,7 @@ function Ui.column(parent: Instance, gap: number, align: Enum.HorizontalAlignmen
 		FillDirection = Enum.FillDirection.Vertical,
 		Padding = UDim.new(0, gap),
 		HorizontalAlignment = align or Enum.HorizontalAlignment.Left,
+		VerticalAlignment = Enum.VerticalAlignment.Top,
 		SortOrder = Enum.SortOrder.LayoutOrder,
 	}, parent)
 end
@@ -408,7 +409,9 @@ function Ui.scroll(parent: Instance?, size: UDim2, position: UDim2?): ScrollingF
 	}, parent)
 end
 
-export type Grid = { root: ScrollingFrame, set: (self: any, count: number) -> (), refresh: (self: any) -> (), close: (self: any) -> () }
+export type Grid = { root: ScrollingFrame, set: (self: any, count: number) -> (), refresh: (self: any) -> (), reveal: (self: any, index: number) -> (), close: (self: any) -> () }
+
+local EDGE = 3
 
 -- A grid that only keeps the visible cards alive. `render(card, index)` fills a card that `create()` made.
 function Ui.grid(parent: Instance, size: UDim2, position: UDim2?, cell: Vector2, gap: number, create: () -> any, render: (any, number) -> ()): Grid
@@ -419,7 +422,8 @@ function Ui.grid(parent: Instance, size: UDim2, position: UDim2?, cell: Vector2,
 	local count = 0
 	local grid: any = { root = scroll }
 	local function layout(force: boolean)
-		local width = scroll.AbsoluteSize.X / math.max(0.01, grid.scale or 1) - 8
+		-- EDGE keeps the card outlines inside the clipped area.
+		local width = scroll.AbsoluteSize.X / math.max(0.01, grid.scale or 1) - 8 - EDGE * 2
 		local height = scroll.AbsoluteSize.Y / math.max(0.01, grid.scale or 1)
 		if width <= 0 then
 			width, height = 320, 240
@@ -427,7 +431,8 @@ function Ui.grid(parent: Instance, size: UDim2, position: UDim2?, cell: Vector2,
 		local columns = math.max(1, math.floor((width + gap) / (cell.X + gap)))
 		local cardWidth = math.floor((width - gap * (columns - 1)) / columns)
 		local rows = math.ceil(count / columns)
-		scroll.CanvasSize = UDim2.fromOffset(0, rows * (cell.Y + gap))
+		scroll.CanvasSize = UDim2.fromOffset(0, rows * (cell.Y + gap) - gap + EDGE * 2)
+		grid.columns = columns
 		local top = math.floor(scroll.CanvasPosition.Y / (grid.scale or 1) / (cell.Y + gap))
 		local first = math.max(1, top * columns + 1)
 		local last = math.min(count, (top + math.ceil(height / (cell.Y + gap)) + 1) * columns)
@@ -449,7 +454,7 @@ function Ui.grid(parent: Instance, size: UDim2, position: UDim2?, cell: Vector2,
 				card.root.Visible = true
 			end
 			local column, row = (index - 1) % columns, math.floor((index - 1) / columns)
-			card.root.Position = UDim2.fromOffset(column * (cardWidth + gap), row * (cell.Y + gap))
+			card.root.Position = UDim2.fromOffset(EDGE + column * (cardWidth + gap), EDGE + row * (cell.Y + gap))
 			card.root.Size = UDim2.fromOffset(cardWidth, cell.Y)
 			if fresh or force then
 				render(card, index)
@@ -470,6 +475,12 @@ function Ui.grid(parent: Instance, size: UDim2, position: UDim2?, cell: Vector2,
 	end
 	function grid.refresh(_self: any)
 		layout(true)
+	end
+	-- Scrolls so that one card is in view, used when a screen opens on a chosen item.
+	function grid.reveal(_self: any, index: number)
+		local row = math.floor((index - 1) / math.max(1, grid.columns or 1))
+		local y = math.max(0, row * (cell.Y + gap) - cell.Y / 2) * (grid.scale or 1)
+		scroll.CanvasPosition = Vector2.new(0, y)
 	end
 	function grid.close(_self: any)
 		for _, link in links do

@@ -109,6 +109,17 @@ function Runtime:utc()
 end
 
 -- Module tree -------------------------------------------------------------------
+-- Files are read while the tree is mounted: lune's file calls yield, which must not happen inside virtual threads.
+local sources = {}
+function Runtime.source(path)
+	local text = sources[path]
+	if not text then
+		text = fs.readFile(path)
+		sources[path] = text
+	end
+	return text
+end
+
 local Node = {}
 local function makeNode(name, parent)
 	return setmetatable({ __name = name, __children = {}, __parent = parent }, Node)
@@ -139,12 +150,14 @@ local function mount(node, path)
 			mount(child, full)
 			if fs.isFile(full .. "/init.luau") then
 				rawset(child, "__path", full .. "/init.luau")
+				Runtime.source(full .. "/init.luau")
 			end
 		else
 			local name = string.match(entry, "^(.-)%.server%.luau$") or string.match(entry, "^(.-)%.client%.luau$") or string.match(entry, "^(.-)%.luau$")
 			if name and name ~= "init" then
 				local child = makeNode(name, node)
 				rawset(child, "__path", full)
+				Runtime.source(full)
 				node.__children[name] = child
 			end
 		end
@@ -167,6 +180,13 @@ function Runtime:buildTree()
 	server.__children.STFServer = makeNode("STFServer", server)
 	mount(server.__children.STFServer, "src/server")
 	return root
+end
+
+-- Client modules, mounted on request because only the full play session needs them.
+function Runtime:clientTree()
+	local node = makeNode("STFClient", nil)
+	mount(node, "src/client")
+	return node
 end
 
 function Runtime:globals()
@@ -217,7 +237,7 @@ function Runtime:require(node)
 	env.require = function(target)
 		return self:require(target)
 	end
-	local chunk = luau.load(fs.readFile(path), { debugName = path, environment = env, injectGlobals = true, codegenEnabled = true })
+	local chunk = luau.load(Runtime.source(path), { debugName = path, environment = env, injectGlobals = true, codegenEnabled = true })
 	local value = chunk()
 	self.modules[path] = { value = value }
 	return value

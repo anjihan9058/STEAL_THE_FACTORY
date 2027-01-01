@@ -209,6 +209,17 @@ return function(t)
 		t.eq(total, 55)
 	end)
 
+	-- Fractional speeds can add up to a hair over 55; the next push must be refused, not crash the tick.
+	t.test("fractional pushes at the cap are refused quietly", function()
+		local g = duel()
+		local _, b = face(g, 5)
+		local total = 0
+		for _, speed in { 20.1, 20.6, 14.2, 10, 5, 17.6 } do
+			total += g.ctx.status:push(b, 0, -1, speed, g.rt:now(), 0)
+		end
+		t.near(total, 55, 1e-6)
+	end)
+
 	t.test("knock-out: three seconds, outside bat reach, two seconds of protection", function()
 		local g = duel()
 		local a, b = face(g, 5)

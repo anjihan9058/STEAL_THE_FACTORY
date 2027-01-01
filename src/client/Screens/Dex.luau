@@ -224,7 +224,11 @@ return function(app: any, body: Frame, window: any)
 		end
 	end
 	return {
-		refresh = redraw,
+		refresh = Parts.opening(redraw, grid, function(): { any }
+			return entries
+		end, function(): string?
+			return chosen
+		end),
 		close = function()
 			grid:close()
 		end,

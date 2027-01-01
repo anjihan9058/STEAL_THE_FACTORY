@@ -50,15 +50,31 @@ function Notices.new(app: any)
 		self:show(Locale.t(a.key, args), a.tone)
 	end)
 	stage:onLayout(function()
-		local width = math.min(420, stage.width - 24)
+		-- In landscape the banner stays between the wallet and the menu button.
+		local width = math.min(420, stage.width - (if stage.portrait then 24 else 380))
 		banner.Size = UDim2.fromOffset(width, 44)
-		self.list.Size = UDim2.fromOffset(math.min(340, stage.width - 24), 120)
-		local top = if stage.portrait then 150 else 92
-		banner.Position = UDim2.new(0.5, 0, 0, top)
-		self.list.Position = UDim2.new(0.5, 0, 0, top + 50)
+		banner.Position = UDim2.new(0.5, 0, 0, if stage.portrait then 150 else 92)
+		self:place()
 		caption.Position = UDim2.new(0.5, 0, 1, if stage.portrait then -250 else -112)
 	end)
 	return self
+end
+
+-- Toasts sit under the banner. While the first-steps card is open in landscape they move to its right.
+function Notices.place(self: any)
+	local stage = self.app.stage
+	local width = math.min(340, stage.width - 24)
+	local top = (if stage.portrait then 150 else 92) + 50
+	local shift = 0
+	if self.app.tutorialOpen then
+		if stage.portrait then
+			top += 120
+		else
+			shift = math.max(0, 306 + width / 2 - stage.width / 2)
+		end
+	end
+	self.list.Size = UDim2.fromOffset(width, 120)
+	self.list.Position = UDim2.new(0.5, shift, 0, top)
 end
 
 local function restack(self: any)
@@ -73,6 +89,7 @@ function Notices.show(self: any, text: string, tone: string?)
 		return
 	end
 	self.lastText, self.lastAt = text, now
+	self:place()
 	while #self.toasts >= MAX_TOASTS do
 		(table.remove(self.toasts, 1) :: Instance):Destroy()
 	end

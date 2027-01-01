@@ -59,7 +59,7 @@ local STEPS: { Step } = {
 		id = "capture",
 		target = centre,
 		done = function(self: any): boolean
-			return self.captured == true or self.rewarded == true
+			return self.rewarded == true
 		end,
 	},
 	{
@@ -132,7 +132,7 @@ function Tutorial.layout(self: any)
 		self.card.Size = UDim2.fromOffset(math.min(stage.width - 24, 340), self.card.Size.Y.Offset)
 	else
 		self.card.Position = UDim2.fromOffset(8, stage.topInset + 84)
-		self.card.Size = UDim2.fromOffset(270, self.card.Size.Y.Offset)
+		self.card.Size = UDim2.fromOffset(290, self.card.Size.Y.Offset)
 	end
 end
 
@@ -237,7 +237,7 @@ function Tutorial.step(self: any, now: number)
 	end
 	-- Windows cover the card, so it waits behind them.
 	local covered = self.app.screens:isOpen()
-	Ui.show(self.card, not covered)
+	Ui.show(self.card, not covered and not (self.app.hud and self.app.hud.expanded))
 	guide(self, if step.target and not covered then step.target(self) else nil, now)
 end
 
