@@ -173,6 +173,21 @@ Decor.season_trophy = function(k: any)
 	k:cyl(0, 0.5, 0, 4, 1, "navy"):cyl(0, 1.4, 0, 3, 0.9, "b"):on("whale", 0, 4, 0, { rock("y", 12, 6), bob(0.15, 4) }):ball(0, 4, 0, 2.4, 2.1, 4.4, "a"):ball(0, 3.6, -0.5, 2, 1.4, 3.6, "ivory"):ball(0.8, 4.6, 2.5, 1.5, 0.3, 0.9, "a", { r = { 24, 30, 0 } }):ball(-0.8, 4.6, 2.5, 1.5, 0.3, 0.9, "a", { r = { 24, -30, 0 } }):crystal(0, 5.8, -0.6, 0.6, 0.9, "yellow", { m = "neon", k = true })
 end
 
+-- Observatory plot: half dome with ribs and an open slit, a night panel with stars, round windows and a telescope
+Decor.env_observatory = function(k: any)
+	k:box(0, 16.5, 2.4, 46, 13, 0.5, "ink"):box(0, 23.2, 2.2, 47, 0.7, 1.2, "brass"):box(0, 10, 2.2, 47, 0.7, 1.2, "brass")
+	for star = 1, 14 do
+		local x = -21 + (star * 37 % 43)
+		local y = 11.4 + (star * 53 % 110) / 10
+		k:crystal(x, y, 2, 0.35, 0.6 + (star % 3) * 0.2, if star % 3 == 0 then "cyan" else "yellow", { m = "neon", k = true, d = star % 2 == 0 })
+	end
+	k:ball(15, 19.6, 1.9, 3.4, 3.4, 0.7, "moon", { m = "neon", k = true }):ball(16, 20.2, 1.7, 2.8, 2.8, 0.7, "ink")
+	k:pair(function(s: number)
+		k:cyl(s * 19, 5, 1.6, 7, 9, "a"):ball(s * 19, 9.6, 1.6, 7.6, 6.4, 7.6, "b"):box(s * 19, 11.2, -1.2, 1.2, 4.4, 2.6, "navy"):cyl(s * 19, 5.4, -1.95, 2.6, 0.5, "brass", { r = { 90, 0, 0 } }):cyl(s * 19, 5.4, -2.15, 2, 0.5, "sky", { r = { 90, 0, 0 }, m = "neon", k = true })
+	end)
+	k:on("scope", 0, 12.4, 0, { rock("y", 18, 8) }):cyl(0, 11.6, 0, 3, 2.4, "navy"):cyl(0, 14, -1.6, 1.9, 6.4, "brass", { r = { -56, 0, 0 } }):cyl(0, 15.7, -4.1, 2.5, 0.8, "b", { r = { -56, 0, 0 } })
+end
+
 -- Additions that arrive with each star: ring, exhausts, crest, comet trail
 Decor.star_2 = function(k: any)
 	k:ring(0, 0.62, 0, 5, 0.22, "gold", { m = "metal", k = true }, 14)

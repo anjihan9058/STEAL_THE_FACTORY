@@ -22,6 +22,8 @@ export type Rig = {
 	parts: { BasePart },
 	shown: { boolean },
 	frames: { CFrame },
+	moving: { boolean },
+	bend: { [string]: CFrame },
 	origin: CFrame,
 	level: number, -- 1 near, 2 middle, 3 far
 	skin: Palette.Skin?,
@@ -124,6 +126,29 @@ end
 
 local serial = 0
 
+-- Common record for procedural and imported bodies.
+function Factory.wrap(blueprint: Blueprint, model: Model, parts: { BasePart }, shown: { boolean }, base: { Color3 }, skin: Palette.Skin?, origin: CFrame): Rig
+	serial += 1
+	return {
+		model = model,
+		blueprint = blueprint,
+		parts = parts,
+		shown = shown,
+		frames = Kit.pose(blueprint, 0, 0, 1),
+		moving = movingJoints(blueprint),
+		bend = {},
+		origin = origin,
+		level = 1,
+		skin = skin,
+		base = base,
+		seed = serial * 0.37,
+		workAt = -10,
+		workFor = 0.5,
+		bornAt = -10,
+		hidden = 0,
+	}
+end
+
 function Factory.build(blueprint: Blueprint, look: Look?, origin: CFrame?): Rig
 	local style: Look = look or {}
 	local model = Instance.new("Model")
@@ -139,23 +164,12 @@ function Factory.build(blueprint: Blueprint, look: Look?, origin: CFrame?): Rig
 		shown[index] = true
 		base[index] = part.Color
 	end
-	serial += 1
-	return {
-		model = model,
-		blueprint = blueprint,
-		parts = parts,
-		shown = shown,
-		frames = frames,
-		origin = at,
-		level = 1,
-		skin = if style.mutation then Palette.Skins[style.mutation] else nil,
-		base = base,
-		seed = serial * 0.37,
-		workAt = -10,
-		workFor = 0.5,
-		bornAt = -10,
-		hidden = 0,
-	}
+	return Factory.wrap(blueprint, model, parts, shown, base, if style.mutation then Palette.Skins[style.mutation] else nil, at)
+end
+
+-- Extra rotation for a named joint, used for walking, swinging and lever pulls.
+function Factory.bend(rig: Rig, joint: string, turn: CFrame?)
+	rig.bend[joint] = turn
 end
 
 -- 1 keeps everything, 2 drops small details, 3 keeps the outline and stops moving.
@@ -218,12 +232,12 @@ function Factory.pose(rig: Rig, now: number, parts: { BasePart }, frames: { CFra
 			force = true
 		end
 	end
-	local moving = (rig :: any).moving
-	if not moving then
-		moving = movingJoints(rig.blueprint);
-		(rig :: any).moving = moving
+	local moving = rig.moving
+	local bend = if next(rig.bend) then rig.bend else nil
+	if bend then
+		force = true
 	end
-	local joints = Kit.pose(rig.blueprint, time, work, gain, rig.frames)
+	local joints = Kit.pose(rig.blueprint, time, work, gain, rig.frames, bend)
 	for index, entry in rig.blueprint.parts do
 		if rig.shown[index] and (force or moving[entry.joint]) then
 			local slot = #parts + 1

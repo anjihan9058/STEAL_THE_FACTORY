@@ -271,7 +271,7 @@ local function slide(axis: string, distance: number): CFrame
 end
 
 -- Joint frames at a time. `work` is 0..1 while producing and `gain` exaggerates idle motion on arrival.
-function Kit.pose(blueprint: Blueprint, time: number, work: number, gain: number, out: { CFrame }?): { CFrame }
+function Kit.pose(blueprint: Blueprint, time: number, work: number, gain: number, out: { CFrame }?, bend: { [string]: CFrame }?): { CFrame }
 	local frames = out or {}
 	for index, joint in blueprint.joints do
 		local frame = if joint.parent > 0 then frames[joint.parent] * joint.pivot else joint.pivot
@@ -288,6 +288,9 @@ function Kit.pose(blueprint: Blueprint, time: number, work: number, gain: number
 			elseif motion.kind == "kick" then
 				frame *= turn(motion.axis, math.rad(motion.amount * work))
 			end
+		end
+		if bend and bend[joint.name] then
+			frame *= bend[joint.name]
 		end
 		frames[index] = frame
 	end

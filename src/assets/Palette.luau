@@ -90,7 +90,7 @@ export type Skin = { light: Color3, mid: Color3, dark: Color3, glow: Color3, mat
 
 -- Each mutation changes colour, surface and movement.
 Palette.Skins = {
-	golden = { light = hex("FFE38A"), mid = hex("FFC02E"), dark = hex("B4741A"), glow = hex("FFF3B8"), material = "metal", reflect = 0.25, strength = 0.9, anim = "gleam" },
+	gold = { light = hex("FFE38A"), mid = hex("FFC02E"), dark = hex("B4741A"), glow = hex("FFF3B8"), material = "metal", reflect = 0.25, strength = 0.9, anim = "gleam" },
 	diamond = { light = hex("D4F6FF"), mid = hex("A5E6FF"), dark = hex("5AA9D6"), glow = hex("FFFFFF"), material = "glass", reflect = 0.35, strength = 0.85, anim = "glint" },
 	lava = { light = hex("FF9A3D"), mid = hex("5A3138"), dark = hex("2A1B22"), glow = hex("FF6A2B"), material = "rock", reflect = 0, strength = 0.88, anim = "ember" },
 	ice = { light = hex("DDF6FF"), mid = hex("A9DFF7"), dark = hex("7FB8DA"), glow = hex("D8F8FF"), material = "ice", reflect = 0.15, strength = 0.85, anim = "shiver" },
