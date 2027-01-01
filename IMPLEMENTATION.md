@@ -12,7 +12,7 @@ T01–T30 결과와 실측값은 [docs/QA_RESULTS.md](docs/QA_RESULTS.md)에 있
 | 실제 Roblox Studio 실행 | 하지 않았습니다. 이 작업 환경에는 Studio가 없습니다. 절차는 [tests/studio/README.md](tests/studio/README.md) |
 | 실제 기기 성능(T23의 30분 측정) | 하지 않았습니다. 기록 스크립트를 `tests/studio`에 넣었습니다 |
 | 소유자 계정 작업 | [docs/OWNER_SETUP.md](docs/OWNER_SETUP.md). 상품·사운드·메시 ID는 모두 0(미등록)입니다 |
-| CC0 외부 에셋 | 0%. 배포 사이트가 이 환경에서 차단되어 모든 모델을 직접 만들었습니다 |
+| CC0 외부 에셋 | 0%. 원본 파일을 내려받지 못해 모든 모델을 직접 만들었습니다 ([이유](docs/ASSET_REGISTER.md)) |
 
 이어서 작업할 때의 다음 순서는 Studio 점검 → 기기 측정 → 상품·사운드 등록입니다. 실패 중인 테스트는 없습니다.
 

@@ -78,5 +78,5 @@ lune run tests/spec integration/rounds            # 파일 하나
 | T23의 FPS·메모리·서버 시간 30분 | 실제 기기가 필요 | 같은 문서 4번 |
 | 실제 DataStore, 실제 영수증 | 소유자 계정이 필요 | 같은 문서 5번, [OWNER_SETUP.md](OWNER_SETUP.md) |
 | FBX의 Studio 가져오기 | 소유자 계정이 필요 | [OWNER_SETUP.md](OWNER_SETUP.md) 4번 |
-| CC0 팩 적용 | 배포 사이트가 차단됨 | [ASSET_REGISTER.md](ASSET_REGISTER.md) |
+| CC0 팩 적용 | 원본 파일 내려받기가 거절됨 | [ASSET_REGISTER.md](ASSET_REGISTER.md) |
 | 부팅 실패 화면의 그림 | 문구와 배치는 자동 검사했지만 그림으로 검토하지는 않음 | 저장소를 끈 채 실행 |

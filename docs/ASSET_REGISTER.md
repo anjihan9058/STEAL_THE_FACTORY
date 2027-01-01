@@ -21,7 +21,10 @@ lune run tools/catalog/registers
 | 글꼴 | Roblox 내장 글꼴 |
 | 아이콘 | `src/client/Ui/Glyph.luau`에 직접 그린 비트맵 |
 
-CC0 팩을 쓰지 못한 이유: 제작 환경의 네트워크에서 `quaternius.com`, `kenney.nl`, `poly.pizza`가 차단되어
+CC0 팩을 쓰지 못한 이유: 2027-01-02에 접속을 허용하고 다시 시도했지만 원본 파일을 받지 못했습니다.
+- Quaternius: 팩 페이지 세 곳의 CC0 표시는 확인했습니다. 파일은 Google Drive에 있고 "Quota exceeded"로 내려받기가 거절됩니다.
+- Kenney, Poly Pizza: 사이트가 자동 접속을 거절합니다(403).
+
 원본 파일과 동봉된 이용조건을 확인할 수 없었습니다. 확인하지 못한 파일은 넣지 않는 것이 기획서의 원칙이라 전부 직접 만들었습니다.
 
 ## 외부 팩을 추가할 때
