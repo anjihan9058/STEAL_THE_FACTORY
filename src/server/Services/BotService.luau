@@ -184,9 +184,11 @@ function BotService.roundEdge(self: any)
 		else
 			bot.role = "factory"
 		end
-		bot.departAt = now + Config.Round.PreviewMs + bot.rng:int(B.DepartMinMs, B.DepartMaxMs)
+		-- Counted from the start of the round, so they are waiting at the edge when the contest opens.
+		bot.departAt = now + bot.rng:int(B.DepartMinMs, B.DepartMaxMs)
 		bot.goingHome = bot.role ~= "aux"
 		bot.mind.attacked = {}
+		bot.mind.noticed = {}
 		BotBody.stop(bot.body)
 	end
 end
@@ -274,7 +276,7 @@ local function attack(self: any, bot: Bot, intent: BotBrain.Intent, now: number)
 	local weaponId = if intent.slot == "weapon" and actor.weapon then actor.weapon.id else "W00"
 	local ok = self.ctx.combat:attack(actor, intent.slot, aim, now)
 	if ok then
-		BotBrain.noteAttack(bot.mind, target.actorId)
+		BotBrain.noteAttack(bot.mind, target.actorId, now)
 		local weapon = Catalogs.weapon(weaponId)
 		if weapon and weapon.effect and Weapons.Control[weapon.effect] then
 			self.lastControl[target.actorId] = { by = actor.actorId, at = now }
@@ -294,9 +296,9 @@ local function thinkCentral(self: any, bot: Bot, now: number)
 		self.ctx.capture:interrupt(actor, "stuck")
 	end
 	if state ~= "Contest" or not view.canContest or now < bot.departAt then
-		if state == "Contest" and not view.canContest and now >= bot.departAt then
-			-- Waits at the edge until a person shows up in the arena.
-			local x, z = WorldLayout.polar(WorldLayout.angle(actor.seatId), 44)
+		if (state == "Preview" or state == "Contest") and now >= bot.departAt then
+			-- Waits at the edge until the contest is open and a person shows up in the arena.
+			local x, z = WorldLayout.polar(WorldLayout.angle(actor.seatId), B.WaitRadius)
 			BotBody.goTo(actor, bot.body, x, z)
 			return
 		end

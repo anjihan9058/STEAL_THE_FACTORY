@@ -325,6 +325,7 @@ Config.Bots = {
 	ThinkMs = 200,
 	DepartMinMs = 2_000,
 	DepartMaxMs = 5_000,
+	WaitRadius = 20, -- where they stand before the lever opens
 	ReactMinMs = 650,
 	ReactMaxMs = 1_200,
 	AimErrorDegrees = 12,
@@ -333,6 +334,8 @@ Config.Bots = {
 	RetreatMs = 1_500,
 	RepathMs = 1_500,
 	GiveUpMs = 4_000,
+	NoticeMs = 6_000,
+	RepeatForgetMs = 1_000, -- the "twice in a row" penalty fades, or a lone person would be left alone
 	ControlGapMs = 1_000,
 	Score = { capture = 50, contest = 30, near = 15, repeatPenalty = -35 },
 	Styles = { lever = 50, pusher = 30, guard = 20 },

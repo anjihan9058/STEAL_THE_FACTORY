@@ -14,9 +14,11 @@ export type Mind = {
 	style: Style,
 	targetId: string?,
 	attacked: { string }, -- last two victims
+	attackedAt: number,
 	readyToReactAt: number,
 	retreatUntil: number,
 	goal: string,
+	noticed: { [string]: number }, -- plan -> last time it was on its mind
 }
 
 export type Seen = { id: string, human: boolean, x: number, z: number, distance: number, hp: number, visible: boolean, owner: boolean, holding: boolean, charge: number }
@@ -53,7 +55,7 @@ function BotBrain.new(rng: any): Mind
 	local roll = rng:int(1, 100)
 	local S = B.Styles
 	local style: Style = if roll <= S.lever then "lever" elseif roll <= S.lever + S.pusher then "pusher" else "guard"
-	return { style = style, targetId = nil, attacked = {}, readyToReactAt = 0, retreatUntil = 0, goal = "" }
+	return { style = style, targetId = nil, attacked = {}, attackedAt = 0, readyToReactAt = 0, retreatUntil = 0, goal = "", noticed = {} }
 end
 
 local function near(distance: number): number
@@ -117,7 +119,7 @@ function BotBrain.think(mind: Mind, view: View, rng: any): Intent
 			elseif mind.style == "guard" and view.isOwner then
 				score += 15
 			end
-			if mind.attacked[1] == seen.id and mind.attacked[2] == seen.id then
+			if mind.attacked[1] == seen.id and mind.attacked[2] == seen.id and now - mind.attackedAt < B.RepeatForgetMs then
 				score += B.Score.repeatPenalty
 			end
 			local slot = BotBrain.choice(view, seen)
@@ -160,8 +162,12 @@ function BotBrain.think(mind: Mind, view: View, rng: any): Intent
 	local family = if chosen.targetId then "t:" .. chosen.targetId else chosen.kind
 	if mind.goal ~= family then
 		mind.goal = family
-		mind.readyToReactAt = now + rng:int(B.ReactMinMs, B.ReactMaxMs)
+		-- Going back to something it was already dealing with is not a surprise.
+		if now - (mind.noticed[family] or -math.huge) > B.NoticeMs then
+			mind.readyToReactAt = now + rng:int(B.ReactMinMs, B.ReactMaxMs)
+		end
 	end
+	mind.noticed[family] = now
 	if now < mind.readyToReactAt and (chosen.kind == "attack" or chosen.kind == "hold") and not view.holding then
 		return { kind = "approach", targetId = chosen.targetId, x = chosen.x, z = chosen.z, hold = false }
 	end
@@ -169,7 +175,8 @@ function BotBrain.think(mind: Mind, view: View, rng: any): Intent
 	return chosen
 end
 
-function BotBrain.noteAttack(mind: Mind, victim: string)
+function BotBrain.noteAttack(mind: Mind, victim: string, now: number)
+	mind.attackedAt = now
 	table.insert(mind.attacked, 1, victim)
 	while #mind.attacked > 2 do
 		table.remove(mind.attacked)
