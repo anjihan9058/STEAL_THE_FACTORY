@@ -6,7 +6,7 @@ local process = require("@lune/process")
 local task = require("@lune/task")
 
 local DEFINITIONS = ".cache/globalTypes.d.luau"
-local SOURCE = "https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/main/scripts/globalTypes.d.luau"
+local SOURCE = "https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/1.71.0/scripts/globalTypes.d.luau"
 
 for _, folder in { "build", ".cache" } do
 	if not fs.isDir(folder) then
@@ -23,6 +23,10 @@ local function run(program, args)
 end
 
 local function types()
+	if not fs.isFile(DEFINITIONS) then
+		-- curl trusts the certificates of this computer, which office networks often need.
+		run("curl", { "-sfL", SOURCE, "-o", DEFINITIONS })
+	end
 	if not fs.isFile(DEFINITIONS) then
 		local net = require("@lune/net")
 		local ok, answer = pcall(net.request, SOURCE)
