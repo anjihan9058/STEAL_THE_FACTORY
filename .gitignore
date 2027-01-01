@@ -1,0 +1,11 @@
+/build/
+/.cache/
+*.rbxlx.lock
+*.rbxl.lock
+node_modules/
+__pycache__/
+/sourcemap.json
+/globalTypes.d.luau
+/*.rbxlx
+/*.rbxl
+/art/exports/mesh/**/*.fbx

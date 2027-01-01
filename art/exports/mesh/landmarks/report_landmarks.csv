@@ -1,0 +1,17 @@
+id,file_prefix,class,target_triangles,lod0,lod1,lod2,lod0_meshes,joints,size_x,size_y,size_z,lowest_point_y,checks
+Boss01,Boss01_01,boss,12000,3524,868,676,14,10,28.04,20.34,28.04,3.021,ok
+Bot01,Bot01_01,regular,2500,2152,648,452,9,9,2.8,4.99,1.4,0.0,ok
+Cover01,Cover01_01,regular,2500,268,60,60,1,1,6.25,4.05,2.25,0.0,ok
+Desk01,Desk01_01,regular,2500,616,140,104,3,1,5.4,5.31,2.6,0.0,ok
+Dock01,Dock01_01,regular,2500,944,272,256,6,5,5.87,1.65,6.19,-0.0,ok
+Hub01,Hub01_01,flagship,7000,5260,1256,1012,7,5,25.22,20.1,25.22,7.9,ok
+Kiosk01,Kiosk01_01,regular,2500,372,132,48,2,1,4.4,6.3,2.4,0.0,ok
+Lever01,Lever01_01,regular,2500,1232,268,172,2,2,2,1.41,2,-0.0,ok
+Node1,Node1_01,regular,2500,1168,336,192,3,3,18,8.2,18,-0.0,ok
+Node2,Node2_01,regular,2500,1548,476,224,3,3,18,8.4,18,-0.0,ok
+Node3,Node3_01,regular,2500,1584,436,216,4,4,18,9.2,18,-0.0,ok
+Practice01,Practice01_01,regular,2500,516,196,148,3,3,5.0,5.6,5.0,-0.0,ok
+Rail01,Rail01_01,regular,2500,192,84,84,2,1,5.0,0.29,8.4,0.0,ok
+Rock01,Rock01_01,regular,2500,228,132,132,2,1,3.84,3.53,3.4,-0.251,ok
+Shed01,Shed01_01,regular,2500,872,244,132,3,1,31.0,14.3,5.8,0.0,ok
+Statue01,Statue01_01,regular,2500,1876,436,260,1,1,4.31,4.95,5.05,0.0,ok

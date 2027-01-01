@@ -1,0 +1,83 @@
+{
+  "appliedRewards": {},
+  "appliedTrades": {},
+  "arena": {},
+  "bountyPairs": {},
+  "coins": 500,
+  "coinsMilli": 0,
+  "collection": {
+    "got:F01": true,
+    "placed:F01": true
+  },
+  "cosmetics": {},
+  "counters": {},
+  "dust": 0,
+  "entitlements": {},
+  "equipped": {},
+  "flags": {},
+  "inbox": {},
+  "inventory": {
+    "item": {
+      "bound": true,
+      "catalogId": "F01",
+      "createdAt": 1798800000,
+      "favorite": false,
+      "mutation": "normal",
+      "noDust": true,
+      "source": "starter",
+      "stars": 1,
+      "uid": "item"
+    }
+  },
+  "lastSettledUtc": 1798800000,
+  "legendaryWins": {},
+  "lossStreak": 0,
+  "offlineRateMilli": 0,
+  "pendingTrades": {},
+  "pendingUses": {},
+  "receipts": {},
+  "revision": 0,
+  "roundRefs": {},
+  "schema": 3,
+  "season": {
+    "claimed": 0,
+    "daily": {},
+    "dailyDone": {},
+    "dayKey": 0,
+    "id": 0,
+    "stars": 0,
+    "weekKey": 0,
+    "weekly": {},
+    "weeklyDone": {},
+    "weeklyKinds": {}
+  },
+  "settings": {
+    "bigText": false,
+    "captions": false,
+    "language": "auto",
+    "reduceOthers": false,
+    "reducedLight": false,
+    "reducedVfx": "auto",
+    "shake": true,
+    "tapHold": false,
+    "tradeOptIn": false,
+    "volumeEnv": 0.5,
+    "volumeFx": 0.8,
+    "volumeUi": 0.7
+  },
+  "shards": {},
+  "slots": {
+    "1": "item"
+  },
+  "tickets": {},
+  "upgrades": {
+    "efficiency": 0,
+    "rebirth": 0,
+    "slots": 5,
+    "statue": 0,
+    "storage": 0
+  },
+  "useSeq": 0,
+  "userId": 7,
+  "windows": {}
+}

@@ -1,0 +1,9 @@
+key,type,suggested_robux,name_ko,name_en,description_ko,description_en,dev_id,stage_id,live_id
+P01,pass,39,레일 묶음,Rail Trio,비눗방울·별먼지·픽셀 레일 3종,"Bubble, stardust and pixel rails",0,0,0
+P02,pass,79,도착대 묶음,Dock Trio,톱니·우주선·구름 도착대 3종,"Gear, starship and cloud docks",0,0,0
+P03,pass,99,승리 연출 묶음,Victory Trio,고래 꼬리 분수·황동 폭죽·종이별 3종,"Whale fountain, brass fireworks and paper stars",0,0,0
+P04,pass,129,넓은 창고,Warehouse,창고 30칸과 정렬 프리셋 3개. 무료 수령함은 그대로예요,30 storage spaces and 3 sort presets. The free inbox stays the same,0,0,0
+P05,pass,179,천문대 부지,Observatory,천문대 벽·바닥·창문·천장·야간 하늘,"Observatory walls, floor, windows, ceiling and night sky",0,0,0
+P06,pass,249,파운드리 클럽,Foundry Club,전용 공장 문장·동판 명찰·크레인 스킨·포즈 2종. 다른 패스는 포함하지 않아요,"Crest, copper nameplate, crane skin and 2 poses. Does not include other passes",0,0,0
+D01,developer product,19,하늘 불꽃놀이,Sky Show,로비 상공 불꽃놀이. 받은 뒤 사용 버튼을 따로 눌러요,Fireworks above the lobby. Press Use when you are ready,0,0,0
+D02,developer product,39,생산자 퍼레이드,Producer Parade,보유 생산자 3종의 20초 홀로그램 퍼레이드,A 20 second hologram parade of 3 producers you own,0,0,0

@@ -1,0 +1,62 @@
+{
+  "name": "StealTheFactory",
+  "servePort": 34872,
+  "globIgnorePaths": ["**/.DS_Store", "**/*.md"],
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Shared": { "$path": "src/shared" },
+      "Prefabs": { "$path": "src/assets" },
+      "STFLocalization": { "$path": "src/localization/STF.csv" }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "STFServer": { "$path": "src/server" }
+    },
+    "ServerStorage": {
+      "$className": "ServerStorage",
+      "STFPrivate": { "$path": "src/private" }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "$properties": {
+        "CameraMaxZoomDistance": 70,
+        "CameraMinZoomDistance": 6,
+        "CharacterWalkSpeed": 18,
+        "CharacterUseJumpPower": false,
+        "CharacterJumpHeight": 7,
+        "EnableMouseLockOption": false
+      },
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "STFClient": { "$path": "src/client" }
+      }
+    },
+    "StarterGui": {
+      "$className": "StarterGui",
+      "$properties": { "ResetPlayerGuiOnSpawn": false, "ScreenOrientation": "Sensor" }
+    },
+    "Players": {
+      "$className": "Players",
+      "$properties": { "CharacterAutoLoads": false }
+    },
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": { "StreamingEnabled": false, "FallenPartsDestroyHeight": -400, "Gravity": 196.2 }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "ClockTime": 15.2,
+        "Brightness": 2.4,
+        "Ambient": [0.42, 0.5, 0.58],
+        "OutdoorAmbient": [0.5, 0.58, 0.66],
+        "GlobalShadows": true,
+        "FogEnd": 900,
+        "FogStart": 320,
+        "FogColor": [0.72, 0.88, 0.92]
+      }
+    }
+  }
+}

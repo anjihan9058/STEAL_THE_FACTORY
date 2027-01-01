@@ -1,0 +1,10 @@
+Real output of: lune run tools/build/check save
+System: linux x86_64, rojo 7.8.1, lune 0.11.2, luau-lsp 1.71.0, selene 0.33.0, stylua 2.7.0
+
+PASS  types                strict, no problems (4.7 s)
+PASS  lint                 0 errors, 0 warnings (0.3 s)
+PASS  format               clean (0.0 s)
+PASS  place                StealTheFactory.rbxlx, 1243 KB (0.0 s)
+PASS  studio checks place  build/StealTheFactoryChecks.rbxlx, 1250 KB (0.1 s)
+PASS  tests                184 passed, 0 failed, 21 specs, 30.3s (30.4 s)
+6 of 6 steps passed in 30.4 s

@@ -1,0 +1,107 @@
+{
+  "globIgnorePaths": [
+    "**/.DS_Store",
+    "**/*.md"
+  ],
+  "name": "StealTheFactoryChecks",
+  "servePort": 34872,
+  "tree": {
+    "$className": "DataModel",
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Ambient": [
+          0.42,
+          0.5,
+          0.58
+        ],
+        "Brightness": 2.4,
+        "ClockTime": 15.2,
+        "FogColor": [
+          0.72,
+          0.88,
+          0.92
+        ],
+        "FogEnd": 900,
+        "FogStart": 320,
+        "GlobalShadows": true,
+        "OutdoorAmbient": [
+          0.5,
+          0.58,
+          0.66
+        ]
+      }
+    },
+    "Players": {
+      "$className": "Players",
+      "$properties": {
+        "CharacterAutoLoads": false
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Prefabs": {
+        "$path": "src/assets"
+      },
+      "STFLocalization": {
+        "$path": "src/localization/STF.csv"
+      },
+      "Shared": {
+        "$path": "src/shared"
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "STFEngineChecks": {
+        "$path": "tests/studio/EngineChecks.server.luau"
+      },
+      "STFServer": {
+        "$path": "src/server"
+      },
+      "STFServerRecorder": {
+        "$path": "tests/studio/ServerRecorder.server.luau"
+      }
+    },
+    "ServerStorage": {
+      "$className": "ServerStorage",
+      "STFPrivate": {
+        "$path": "src/private"
+      }
+    },
+    "StarterGui": {
+      "$className": "StarterGui",
+      "$properties": {
+        "ResetPlayerGuiOnSpawn": false,
+        "ScreenOrientation": "Sensor"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "$properties": {
+        "CameraMaxZoomDistance": 70,
+        "CameraMinZoomDistance": 6,
+        "CharacterJumpHeight": 7,
+        "CharacterUseJumpPower": false,
+        "CharacterWalkSpeed": 18,
+        "EnableMouseLockOption": false
+      },
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "STFClient": {
+          "$path": "src/client"
+        },
+        "STFLoadRecorder": {
+          "$path": "tests/studio/LoadRecorder.client.luau"
+        }
+      }
+    },
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": {
+        "FallenPartsDestroyHeight": -400,
+        "Gravity": 196.2,
+        "StreamingEnabled": false
+      }
+    }
+  }
+}
