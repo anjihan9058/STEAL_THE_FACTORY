@@ -177,6 +177,9 @@ function HoldController.press(self: any)
 		self:release(true)
 		return
 	end
+	if self.held and self.active then
+		return
+	end
 	local target = look(self)
 	if not target then
 		return

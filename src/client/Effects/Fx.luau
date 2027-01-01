@@ -183,6 +183,28 @@ function Fx.burst(self: any, at: Vector3, colors: { Color3 }, count: number, pow
 	end
 end
 
+-- A round firework: bright balls fly out to a sphere, slow down, droop and fade.
+function Fx.bloom(self: any, at: Vector3, colors: { Color3 }, count: number, radius: number, seconds: number)
+	local total = Prefs.amount(count)
+	for index = 1, total do
+		-- Even spread over a sphere.
+		local y = 1 - (index - 0.5) / total * 2
+		local flat = math.sqrt(1 - y * y)
+		local angle = index * 2.399963
+		local outward = Vector3.new(math.cos(angle) * flat, y, math.sin(angle) * flat)
+		local size = radius * (0.09 + (index * 0.53) % 0.05)
+		self:spawn({
+			shape = Enum.PartType.Ball,
+			size = Vector3.new(size, size, size),
+			color = colors[(index - 1) % #colors + 1],
+			material = Enum.Material.Neon,
+		}, seconds, function(part: Part, u: number): CFrame?
+			part.Transparency = Prefs.light(1) < 1 and 0.4 + u * 0.6 or math.max(0, u * 1.7 - 0.7)
+			return CFrame.new(at + outward * radius * (1 - (1 - u) ^ 3) + Vector3.new(0, -radius * 0.35 * u * u, 0))
+		end)
+	end
+end
+
 -- Engine particles for smoke and sparkle; one emitter per look.
 function Fx.puff(self: any, at: Vector3, color: Color3, count: number, kind: string?)
 	local name = kind or "smoke"

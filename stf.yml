@@ -1,0 +1,41 @@
+---
+# Offline standard library for selene: plain Luau plus the Roblox names this project uses.
+# Names of classes, properties and enum items are checked by luau-lsp (tools/build/typecheck.sh).
+base: luau
+name: stf
+globals:
+  game: { any: true }
+  workspace: { any: true }
+  script: { any: true }
+  Enum: { any: true }
+  Instance: { any: true }
+  CFrame: { any: true }
+  Vector2: { any: true }
+  Vector3: { any: true }
+  Color3: { any: true }
+  ColorSequence: { any: true }
+  ColorSequenceKeypoint: { any: true }
+  NumberRange: { any: true }
+  NumberSequence: { any: true }
+  NumberSequenceKeypoint: { any: true }
+  UDim: { any: true }
+  UDim2: { any: true }
+  TweenInfo: { any: true }
+  Random: { any: true }
+  Font: { any: true }
+  Rect: { any: true }
+  Ray: { any: true }
+  RaycastParams: { any: true }
+  OverlapParams: { any: true }
+  PhysicalProperties: { any: true }
+  DateTime: { any: true }
+  task: { any: true }
+  tick: { any: true }
+  time: { any: true }
+  typeof: { any: true }
+  warn:
+    args:
+      - type: "..."
+  require:
+    args:
+      - type: any

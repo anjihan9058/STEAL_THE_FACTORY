@@ -209,7 +209,10 @@ function InputController.fire(self: any, action: string)
 	local me = state:me()
 	if action == "attack" and state.events and state.events.boss then
 		self.nextFire.attack = now + Config.Boss.ToolTickMs / 1_000
-		self.app.net:attack("tool", self:aim(Config.Boss.ToolRange))
+		-- The crane stands on the whole hub, so touch and gamepad simply point the beam at it.
+		local at: Vector3? = self.app.body:position()
+		local toward = if at then flat(-at) else nil
+		self.app.net:attack("tool", if self.kind ~= "keyboard" and toward then toward else self:aim(Config.Boss.ToolRange))
 		self.app.state:fire("swing", "tool")
 		return
 	end

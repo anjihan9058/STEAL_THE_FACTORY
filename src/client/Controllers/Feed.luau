@@ -50,7 +50,9 @@ function Feed.start(app: any)
 		for _, row in a.rewards do
 			local text = Result.textOf(row)
 			remember(row.reason or "other", text)
-			app.toast.show(Locale.t("Feed.Gained", { what = text }), "good")
+			if row.reason ~= "arena" then -- the arena result says it together with the place
+				app.toast.show(Locale.t("Feed.Gained", { what = text }), "good")
+			end
 			app.sound:play("coin")
 		end
 	end)
@@ -93,7 +95,7 @@ function Feed.start(app: any)
 	end)
 	state:on("present:refused", function(a: any)
 		-- Only refusals that tell the player something; "too soon" and the like are felt, not read.
-		if a.message == "Trade" or (a.code ~= "cooldown" and a.code ~= "stale" and a.code ~= "old_round" and a.code ~= "capturing") then
+		if a.message == "Trade" or (a.code ~= "cooldown" and a.code ~= "stale" and a.code ~= "old_round" and a.code ~= "capturing" and a.code ~= "no_raid") then
 			app.toast.code(a.code)
 		end
 	end)
@@ -131,9 +133,6 @@ function Feed.start(app: any)
 	end)
 	state:on("present:arenaResult", function(a: any)
 		app.toast.show(Locale.t("Arena.Place." .. a.place, { dust = a.dust }), "good")
-		if a.dust > 0 then
-			remember("arena", "+" .. a.dust .. "D")
-		end
 	end)
 	state:on("present:arenaLog", function(a: any)
 		app.arenaLog = a

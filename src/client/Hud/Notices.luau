@@ -11,6 +11,16 @@ Notices.__index = Notices
 
 local TONES = { good = Theme.Mint, warn = Theme.Orange, bad = Theme.Danger, plain = Theme.Cyan }
 local MAX_TOASTS = 3
+local SECONDS = 3.4
+
+local function restack(self: any)
+	while #self.toasts > self.limit do
+		(table.remove(self.toasts, 1) :: any).root:Destroy()
+	end
+	for index, toast in self.toasts do
+		toast.root.Position = UDim2.fromOffset(0, (index - 1) * 38)
+	end
+end
 
 function Notices.new(app: any)
 	local stage = app.stage
@@ -22,8 +32,7 @@ function Notices.new(app: any)
 		bannerToken = 0,
 		caption = nil :: any,
 		captionToken = 0,
-		lastText = "",
-		lastAt = 0,
+		limit = MAX_TOASTS,
 	}, Notices)
 	self.list.Name = "Toasts"
 	self.list.ZIndex = 8
@@ -44,6 +53,10 @@ function Notices.new(app: any)
 	self.caption = caption
 	app.state:on("caption", function(text: string)
 		self:showCaption(text)
+	end)
+	app.state:on("screens", function()
+		self:place()
+		restack(self)
 	end)
 	app.state:on("present:toast", function(a: any)
 		local args = a.args
@@ -66,7 +79,16 @@ function Notices.place(self: any)
 	local width = math.min(340, stage.width - 24)
 	local top = (if stage.portrait then 150 else 92) + 50
 	local shift = 0
-	if self.app.tutorialOpen then
+	local screens = self.app.screens
+	self.limit = MAX_TOASTS
+	if screens and screens:isOpen() then
+		-- With a window open one line fits in its title bar, left of the purse.
+		local frame = screens:frame()
+		self.limit = 1
+		width = math.min(300, frame.width - (if stage.portrait then 16 else 400))
+		top = frame.top + 10
+		shift = if stage.portrait then 0 else frame.width / 2 - 242 - width / 2
+	elseif self.app.tutorialOpen then
 		if stage.portrait then
 			top += 120
 		else
@@ -77,37 +99,37 @@ function Notices.place(self: any)
 	self.list.Position = UDim2.new(0.5, shift, 0, top)
 end
 
-local function restack(self: any)
-	for index, toast in self.toasts do
-		toast.Position = UDim2.fromOffset(0, (index - 1) * 38)
-	end
-end
-
-function Notices.show(self: any, text: string, tone: string?)
-	local now = os.clock()
-	if text == self.lastText and now - self.lastAt < 1.5 then
-		return
-	end
-	self.lastText, self.lastAt = text, now
-	self:place()
-	while #self.toasts >= MAX_TOASTS do
-		(table.remove(self.toasts, 1) :: Instance):Destroy()
-	end
-	local toast = Ui.panel(self.list, UDim2.new(1, 0, 0, 34), nil, Theme.Ink, 0.12, 9)
-	local color = TONES[tone or "plain"] or Theme.Cyan
-	local bar = Ui.panel(toast, UDim2.new(0, 5, 1, -12), UDim2.fromOffset(6, 6), color, 0, 3)
-	bar.Name = "Tone"
-	Ui.text(toast, text, UDim2.new(1, -28, 1, -6), UDim2.fromOffset(18, 3), { px = 15 })
-	table.insert(self.toasts, toast)
-	restack(self)
-	task.delay(3.4, function()
+local function expire(self: any, toast: any)
+	toast.turn += 1
+	local turn = toast.turn
+	task.delay(SECONDS, function()
 		local index = table.find(self.toasts, toast)
-		if index then
+		if index and toast.turn == turn then
 			table.remove(self.toasts, index)
-			toast:Destroy()
+			toast.root:Destroy()
 			restack(self)
 		end
 	end)
+end
+
+function Notices.show(self: any, text: string, tone: string?)
+	self:place()
+	-- The same message again only stays longer.
+	for _, toast in self.toasts do
+		if toast.text == text then
+			expire(self, toast)
+			return
+		end
+	end
+	local root = Ui.panel(self.list, UDim2.new(1, 0, 0, 34), nil, Theme.Ink, 0.12, 9)
+	local color = TONES[tone or "plain"] or Theme.Cyan
+	local bar = Ui.panel(root, UDim2.new(0, 5, 1, -12), UDim2.fromOffset(6, 6), color, 0, 3)
+	bar.Name = "Tone"
+	Ui.text(root, text, UDim2.new(1, -28, 1, -6), UDim2.fromOffset(18, 3), { px = 15 })
+	local toast = { root = root, text = text, turn = 0 }
+	table.insert(self.toasts, toast)
+	restack(self)
+	expire(self, toast)
 end
 
 function Notices.code(self: any, code: string?)

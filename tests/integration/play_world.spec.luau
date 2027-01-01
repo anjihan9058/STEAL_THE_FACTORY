@@ -1,0 +1,332 @@
+-- The real start scripts once more: the map itself, input devices, missing outside files, and a crowded server.
+local roblox = require("@lune/roblox")
+local Play = require("../harness/Play")
+local Scenes = require("../harness/Scenes")
+local Vector2, Vector3, Enum, CFrame = roblox.Vector2, roblox.Vector3, roblox.Enum, roblox.CFrame
+
+local function start(device)
+	local play = Play.new(table.clone(Scenes.Devices[device or "phone"]))
+	local me = play:join(101, "One", true)
+	assert(play:until_(function()
+		return play.app and play.app.state.ready
+	end, 20), "the client never became ready")
+	return play, me
+end
+
+local function count(root, test)
+	local total = 0
+	for _, item in root:GetDescendants() do
+		if test(item) then
+			total += 1
+		end
+	end
+	return total
+end
+
+local function census(root)
+	local plots, levers = 0, 0
+	for _, plot in root:FindFirstChild("Plots"):GetChildren() do
+		if string.match(plot.Name, "^Plot%d$") then
+			plots += 1
+		end
+	end
+	for _, item in root:GetDescendants() do
+		if string.match(item.Name, "^Lever%d$") or string.match(item.Name, "^Pad%d$") then
+			levers += 1
+		end
+	end
+	return {
+		plots = plots,
+		rails = #root:FindFirstChild("Rails"):GetChildren(),
+		altars = #root:FindFirstChild("Altar"):GetChildren() > 0 and 1 or 0,
+		nodes = #root:FindFirstChild("Nodes"):GetChildren(),
+		levers = levers,
+		parts = count(root, function(item)
+			return item:IsA("BasePart")
+		end),
+	}
+end
+
+return function(t)
+	t.test("T01 the map has 8 plots, 8 rails, one altar and 3 outposts, and building twice changes nothing", function()
+		local play = start()
+		local workspace = play.engine:service("Workspace")
+		local root = workspace:FindFirstChild("STF")
+		local first = census(root)
+		t.eq(first.plots, 8, "plots")
+		t.eq(first.rails, 8, "rails")
+		t.eq(first.altars, 1, "altars")
+		t.eq(first.nodes, 3, "outposts")
+		-- A map of the owner with the same name must survive.
+		local builder
+		for _, item in play.engine:service("ReplicatedStorage"):GetDescendants() do
+			if item.Name == "WorldBuilder" then
+				builder = play:require("server", item)
+			end
+		end
+		builder.build(workspace)
+		builder.build(workspace)
+		local maps = 0
+		for _, item in workspace:GetChildren() do
+			if item.Name == "STF" then
+				maps += 1
+			end
+		end
+		t.eq(maps, 1, "maps after building again")
+		local again = census(workspace:FindFirstChild("STF"))
+		for key, value in first do
+			if key ~= "parts" then
+				t.eq(again[key], value, key .. " after building again")
+			end
+		end
+		workspace:FindFirstChild("STF"):SetAttribute("Version", nil)
+		builder.build(workspace)
+		t.ok(workspace:FindFirstChild("STF_Original"), "a foreign map was kept")
+		-- One listener per remote, however often the map is built.
+		local heard = 0
+		for _, item in play.engine:service("ReplicatedStorage"):GetDescendants() do
+			if item:IsA("RemoteEvent") then
+				local signals = rawget(item, "_signals") or {}
+				for name, signal in signals do
+					local listeners = #signal.list
+					heard += listeners
+					t.ok(listeners <= 1, item.Name .. " " .. name .. " has " .. listeners .. " listeners")
+				end
+			end
+		end
+		t.ok(heard >= 8, "remotes are connected")
+	end)
+
+	t.test("T24 keyboard, gamepad, touch and tap-to-hold all drive the same one second hold", function()
+		local play, me = start()
+		local app, state = play.app, play.app.state
+		app.tutorial:close("skip")
+		play.kernel.ctx.bots.step = function() end
+		play:until_(function()
+			return state.round and state.round.state == "Contest"
+		end, 60)
+		local px, pz = play:shared("WorldLayout").pad(1)
+		play:walk(me, px * 1.35, pz * 1.35)
+		play:until_(function()
+			return play.walkers[me] == nil
+		end, 20)
+		local capture = play.kernel.ctx.capture
+		local function lose()
+			-- Somebody else's clean second would do the same.
+			play.kernel.ctx.capture.machine.owner = nil
+			play:run(0.5)
+		end
+		local function press(kind, key, down)
+			local input = { UserInputType = kind, KeyCode = key }
+			if down then
+				app.input:began(input, false)
+			else
+				app.input:ended(input)
+			end
+		end
+		for _, device in {
+			{ Enum.UserInputType.Keyboard, Enum.KeyCode.E },
+			{ Enum.UserInputType.Gamepad1, Enum.KeyCode.ButtonX },
+		} do
+			app.input:detect(device[1])
+			press(device[1], device[2], true)
+			play:run(0.5)
+			t.eq(state.round.owner, 0, "half a second is not enough")
+			press(device[1], device[2], false)
+			play:run(1)
+			t.eq(state.round.owner, 0, "letting go stops the hold")
+			press(device[1], device[2], true)
+			play:run(1.5)
+			t.eq(state.round.owner, state.seat, device[1].Name .. " took the lever")
+			press(device[1], device[2], false)
+			lose()
+		end
+		-- Tap to start, tap to stop.
+		app.net:manage("setting", { key = "tapHold", value = true })
+		play:run(0.6)
+		app.input:start("hold")
+		app.input:stop("hold")
+		play:run(0.4)
+		app.input:start("hold")
+		app.input:stop("hold")
+		play:run(1.2)
+		t.eq(state.round.owner, 0, "a second tap cancels")
+		app.input:start("hold")
+		app.input:stop("hold")
+		play:run(1.5)
+		t.eq(state.round.owner, state.seat, "one tap is enough")
+		local _ = capture
+	end)
+
+	t.test("T24 every seat can be told apart without colour: its own shape and number", function()
+		local play = start()
+		local Ui = play:client("Ui/Ui")
+		local seen = {}
+		local holder = Ui.box(play.app.stage.hud, roblox.UDim2.fromOffset(100, 100))
+		for seat = 1, 8 do
+			local badge = Ui.badge(holder, seat, 30)
+			t.eq(badge:FindFirstChild("Number").Text, tostring(seat), "number")
+			local rows = {}
+			for _, item in badge:FindFirstChild("Glyph"):GetDescendants() do
+				if item:IsA("Frame") then
+					table.insert(rows, tostring(item.Position) .. tostring(item.Size))
+				end
+			end
+			table.sort(rows)
+			local shape = table.concat(rows, "|")
+			t.ok(#rows > 0, "seat " .. seat .. " has a shape")
+			t.no(seen[shape], "seat " .. seat .. " repeats a shape")
+			seen[shape] = seat
+		end
+	end)
+
+	t.test("T25 without any outside file every model is the procedural one, and a lost approved file falls back", function()
+		local play, me = start()
+		local Manifest = play:shared("AssetManifest")
+		local adapters
+		for _, item in play.engine:service("ReplicatedStorage"):GetDescendants() do
+			if item.Name == "AssetAdapters" then
+				adapters = play:require("client", item)
+			end
+		end
+		-- An approved row without its model in the place: one warning, same model as before.
+		Manifest.Models["producer/F60"] = { id = "F60", source = "test", author = "test", license = "CC0", file = "x", assetId = 1, status = "verified", fallback = "procedural" }
+		t.ok(#adapters.build("producer", "F60", nil, CFrame.new()).parts > 0, "fallback body")
+		t.eq(adapters.Report.missing[1], "producer/F60", "reported")
+		table.clear(adapters.Report.missing)
+		Manifest.Models["producer/F60"] = nil
+		local Catalogs = play:shared("Catalogs")
+		for _, producer in Catalogs.Producers do
+			for _, group in { "producer", "product" } do
+				local rig = adapters.build(group, producer.id, nil, CFrame.new())
+				t.ok(#rig.parts > 0, group .. " " .. producer.id)
+			end
+		end
+		for _, weapon in Catalogs.Weapons do
+			t.ok(#adapters.build("weapon", weapon.id, nil, CFrame.new()).parts > 0, weapon.id)
+		end
+		t.eq(adapters.Report.imported, 0, "imported models")
+		t.eq(#adapters.Report.missing, 0, "missing files")
+		for id in Manifest.Sounds do
+			t.eq(Manifest.soundId(id), nil, "sound " .. id)
+		end
+		-- Fighting, earning and evolving do not care about files.
+		local app, state, net = play.app, play.app.state, play.app.net
+		app.tutorial:close("skip")
+		local before = state:coins()
+		play:run(5)
+		t.ok(state:coins() > before, "income runs")
+		net:manage("qa", { key = "give", value = "F09", amount = 3 })
+		play:run(1)
+		local uids = {}
+		for uid, item in state.items do
+			if item.catalogId == "F09" then
+				table.insert(uids, uid)
+			end
+		end
+		t.eq(#uids, 3, "three copies")
+		net:manage("evolve", { uidList = uids })
+		play:run(1)
+		local star = 0
+		for _, item in state.items do
+			if item.catalogId == "F09" then
+				star = item.stars
+			end
+		end
+		t.eq(star, 2, "evolved")
+		play:until_(function()
+			return state.round and state.round.state == "Contest"
+		end, 60)
+		local other = play:join(202, "Two", false)
+		play:run(1)
+		local px, pz = play:shared("WorldLayout").pad(1)
+		play:walk(me, px * 2, pz * 2)
+		play:walk(other, px * 2 + 2, pz * 2)
+		play:until_(function()
+			return play.walkers[me] == nil and play.walkers[other] == nil
+		end, 20)
+		-- Step towards the other person so that the bat points the right way.
+		play:walk(me, px * 2 + 0.6, pz * 2)
+		play:run(0.3)
+		local actor = play.kernel.ctx.actors["p:202"]
+		local hp = actor.hp
+		for _ = 1, 20 do
+			app.input:start("attack")
+			play:run(0.2)
+			app.input:stop("attack")
+		end
+		t.ok(actor.hp < hp or not actor.alive, "the bat hits")
+	end)
+
+	t.test("T23 a crowded server: eight full factories, the raid and effects stay inside the instance budget", function()
+		local play, me = start()
+		local app, state, net = play.app, play.app.state, play.app.net
+		app.tutorial:close("skip")
+		for index = 2, 8 do
+			play:join(100 + index, "P" .. index, false)
+		end
+		play:run(1)
+		local ctx = play.kernel.ctx
+		local Catalogs = play:shared("Catalogs")
+		local ItemOps = play:require("server", play.serverFolder:FindFirstChild("Domain"):FindFirstChild("ItemOps"))
+		for index = 1, 8 do
+			local session = ctx.sessions:get(100 + index)
+			ctx.sessions:transact(session, function(profile)
+				profile.upgrades.slots = 12
+				for slot = 1, 12 do
+					local producer = Catalogs.Producers[(index * 12 + slot * 5) % 67 + 1]
+					ItemOps.grant(profile, { catalogId = producer.id, source = "central" }, { uid = ctx.uid, utc = ctx.clock.utc() })
+				end
+				return true, nil
+			end, true)
+		end
+		play:run(1)
+		for index = 1, 8 do
+			local profile = ctx.sessions:get(100 + index).profile
+			local placed, slot = {}, 1
+			for _, uid in profile.slots do
+				placed[uid] = true
+			end
+			for uid in profile.inventory do
+				if slot <= 12 and not placed[uid] then
+					if index == 1 then
+						net:manage("place", { uidList = { uid }, slot = slot })
+					else
+						play:fire(play.engine:service("Players"):GetPlayerByUserId(100 + index), "Manage", { requestId = "crowd-" .. index .. "-" .. slot, op = "place", uidList = { uid }, slot = slot })
+					end
+					slot += 1
+					play:run(0.35)
+				end
+			end
+		end
+		local full = 0
+		for index = 1, 8 do
+			for _ in ctx.sessions:get(100 + index).profile.slots do
+				full += 1
+			end
+		end
+		t.eq(full, 96, "machines at work")
+		net:manage("qa", { key = "event", value = "boss" })
+		t.ok(play:until_(function()
+			return state.events.boss ~= nil
+		end, 120), "the raid began")
+		play:run(3)
+		local workspace = play.engine:service("Workspace")
+		local function part(item)
+			return item:IsA("BasePart")
+		end
+		local map, mine = count(workspace:FindFirstChild("STF"), part), count(app.worldFolder, part)
+		local all = count(workspace, function()
+			return true
+		end)
+		local gui = count(play.engine.localPlayer:FindFirstChild("PlayerGui"), function()
+			return true
+		end)
+		print(string.format("        map parts %d, local parts %d, workspace instances %d, interface instances %d", map, mine, all, gui))
+		t.ok(map + mine < 12_000, "parts: " .. map + mine)
+		t.ok(gui < 4_000, "interface instances: " .. gui)
+		local _ = me
+	end)
+	local _ = Vector2
+	local _ = Vector3
+end

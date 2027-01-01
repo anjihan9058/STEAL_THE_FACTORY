@@ -26,6 +26,7 @@ function Parts.split(body: Frame, window: any, top: number, share: number?): (Fr
 		second = Ui.panel(body, UDim2.new(1 - part, -4, 0, height), UDim2.new(part, 4, 0, top), Theme.InkSoft, 0, 12)
 	end
 	first.Name, second.Name = "Left", "Right"
+	second:SetAttribute("Low", not window.portrait and height < 300)
 	return first, second
 end
 
@@ -56,6 +57,7 @@ end
 function Parts.sheet(parent: Frame, bottom: number): ScrollingFrame
 	local list = Ui.scroll(parent, UDim2.new(1, -16, 1, -12 - bottom), UDim2.fromOffset(10, 8))
 	Ui.column(list, 3)
+	list:SetAttribute("Low", parent:GetAttribute("Low"))
 	return list
 end
 
@@ -84,8 +86,16 @@ end
 -- Picture, name, tier and stars at the top of a sheet.
 function Parts.hero(parent: Instance, order: number, item: Cards.Shown): Frame
 	local producer = Catalogs.producer(item.catalogId)
-	local box = Ui.box(parent, UDim2.new(1, -4, 0, 92))
+	local low = parent:GetAttribute("Low") == true
+	local box = Ui.box(parent, UDim2.new(1, -4, 0, if low then 58 else 92))
 	box.LayoutOrder = order
+	if low then
+		Ui.picture(box, "producer", item.catalogId, item.mutation, UDim2.fromOffset(58, 58))
+		Ui.text(box, Cards.title({ catalogId = item.catalogId, stars = 1, mutation = item.mutation }), UDim2.new(1, -68, 0, 32), UDim2.fromOffset(64, 0), { px = 16, bold = true })
+		Cards.tierChip(box, if producer then producer.tier else "common", UDim2.fromOffset(64, 19), UDim2.fromOffset(64, 35))
+		Cards.stars(box, item.stars, 13, UDim2.fromOffset(136, 38))
+		return box
+	end
 	Ui.picture(box, "producer", item.catalogId, item.mutation, UDim2.fromOffset(92, 92))
 	Ui.text(box, Cards.title({ catalogId = item.catalogId, stars = 1, mutation = item.mutation }), UDim2.new(1, -102, 0, 40), UDim2.fromOffset(98, 2), { px = 18, bold = true })
 	Cards.tierChip(box, if producer then producer.tier else "common", UDim2.fromOffset(74, 20), UDim2.fromOffset(98, 46))

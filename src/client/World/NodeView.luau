@@ -119,6 +119,7 @@ function NodeView.step(self: any, now: number)
 	end
 	self.stepAt = now + 0.1
 	local state = self.app.state
+	local at: Vector3? = self.app.body:position()
 	for index, node in self.nodes do
 		local data = state.nodes[index]
 		if data then
@@ -128,7 +129,7 @@ function NodeView.step(self: any, now: number)
 			if data.phase == "paused" then
 				line, tint = Locale.t("Node.Paused"), Theme.Muted
 			elseif data.phase == "cooldown" then
-				line, tint = Locale.t("Node.Cooldown", { s = math.ceil(data.left / 1_000) }), Theme.Muted
+				line, tint = if data.left > 0 then Locale.t("Node.Cooldown", { s = math.ceil(data.left / 1_000) }) else Locale.t("Node.Soon"), Theme.Muted
 			elseif owner > 0 then
 				local left = math.max(0, Config.Nodes.WinMs - data.streak)
 				line, tint = Locale.t("Node.Held", { seat = owner, s = Format.seconds(left) }), Ui.seatColor(owner)
@@ -136,6 +137,9 @@ function NodeView.step(self: any, now: number)
 				line, tint = Locale.t("Node.Open"), Theme.Mint
 			end
 			Ui.setText(node.line, line, tint)
+			-- From far away only the name, so the centre stays readable.
+			local near = if at then (Vector3.new(at.X, 0, at.Z) - node.rig.origin.Position).Magnitude < 48 else false
+			Ui.show(node.line, near)
 			-- The outpost lever follows the local hold.
 			local active = self.app.hold.active
 			local pull = if active and active.kind == "node" and active.index == index then (self.app.hold:progress() or 0) elseif owner > 0 then 1 else 0

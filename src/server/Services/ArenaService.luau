@@ -79,8 +79,9 @@ end
 
 function ArenaService.bracket(_self: any, people: { Entrant }, rng: any): ({ Match }, Entrant, { [number]: string })
 	local field: { Entrant } = table.clone(people)
+	local names = Config.Bots.Names
 	while #field < A.MaxEntrants do
-		table.insert(field, { userId = 0, name = "BOT", seat = 0, cards = table.clone(A.Training), bot = true })
+		table.insert(field, { userId = 0, name = names[(A.MaxEntrants - #field - 1) % #names + 1], seat = 0, cards = table.clone(A.Training), bot = true })
 	end
 	rng:shuffle(field)
 	local matches: { Match } = {}
@@ -180,7 +181,7 @@ function ArenaService.summary(self: any): { [string]: any }?
 			seconds = match.battle.ticks * A.TickMs / 1_000,
 		})
 	end
-	return { id = self.last.id, champion = self.last.champion.name, matches = rows }
+	return { id = self.last.id, champion = self.last.champion.name, championSeat = self.last.champion.seat, matches = rows }
 end
 
 -- One full battle log, sent only to the person who opens it.
@@ -198,6 +199,8 @@ function ArenaService.watch(self: any, userId: number, index: number?): (boolean
 	self.ctx.net:presentTo(userId, "arenaLog", {
 		left = match.left.name,
 		right = match.right.name,
+		leftSeat = match.left.seat,
+		rightSeat = match.right.seat,
 		winner = match.winner,
 		units = match.battle.units,
 		frames = match.battle.frames,

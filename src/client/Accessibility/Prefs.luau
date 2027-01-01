@@ -54,6 +54,13 @@ local function resizeText()
 	end
 end
 
+function Prefs.setCapFactor(factor: number)
+	if math.abs(Ui.CapFactor - factor) > 1e-3 then
+		Ui.CapFactor = factor
+		resizeText()
+	end
+end
+
 function Prefs.apply(settings: { [string]: any }?)
 	local previous = Locale.Language
 	local bigBefore = Prefs.Values.bigText

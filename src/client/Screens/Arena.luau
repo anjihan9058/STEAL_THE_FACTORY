@@ -49,23 +49,32 @@ local function toy(family: string, side: number, parent: Instance): Toy
 	return { body = body, hat = hat, height = look.size.Y }
 end
 
+-- Training robots fill the empty places and have no seat.
+local function fighter(app: any, name: string, seat: number): string
+	return if seat == 0 then app.botName(name) .. " · BOT" else name
+end
+
 -- Plays one finished battle. Nothing here touches the result; it only reads the log.
-local function replay(parent: Frame, log: any, onEnd: () -> ()): () -> ()
+local function replay(app: any, parent: Frame, log: any, onEnd: () -> ()): () -> ()
 	local view = Ui.make("ViewportFrame", { BackgroundColor3 = Theme.Slate, BorderSizePixel = 0, Size = UDim2.new(1, 0, 1, -52), Ambient = Color3.fromRGB(180, 190, 200), LightDirection = Vector3.new(-0.5, -1, 0.4) }, parent)
 	view.Name = "Battle"
 	Ui.corner(view, 12)
 	local camera = Instance.new("Camera")
-	camera.FieldOfView = 36
+	camera.FieldOfView = 24
 	camera.CFrame = CFrame.lookAt(Vector3.new(A.Width / 2, 21, 27), Vector3.new(A.Width / 2, 0, A.Height / 2 + 0.4))
 	camera.Parent = view
 	view.CurrentCamera = camera
 	local floor = Instance.new("Part")
 	floor.Anchored = true
-	floor.Size = Vector3.new(A.Width + 2, 0.4, A.Height + 2)
+	floor.Size = Vector3.new(90, 0.4, 70)
 	floor.Color = Theme.PaperDim
 	floor.Material = Enum.Material.SmoothPlastic
 	floor.CFrame = CFrame.new(A.Width / 2, -0.2, A.Height / 2)
 	floor.Parent = view
+	local ring = floor:Clone()
+	ring.Size = Vector3.new(A.Width + 1.5, 0.42, A.Height + 1.5)
+	ring.Color = Theme.Paper
+	ring.Parent = view
 	local toys: { Toy } = {}
 	for _, unit in log.units do
 		table.insert(toys, toy(unit.family, unit.side, view))
@@ -73,7 +82,7 @@ local function replay(parent: Frame, log: any, onEnd: () -> ()): () -> ()
 	local bars = { 0, 0 }
 	local setters = {}
 	for side = 1, 2 do
-		local name = if side == 1 then log.left else log.right
+		local name = if side == 1 then fighter(app, log.left, log.leftSeat) else fighter(app, log.right, log.rightSeat)
 		Ui.text(parent, name, UDim2.new(0.5, -8, 0, 18), UDim2.new((side - 1) * 0.5, 4, 1, -48), { px = 14, bold = true, align = if side == 1 then "left" else "right", color = if side == 1 then Theme.Orange else Theme.White })
 		local _, set = Ui.meter(parent, UDim2.new(0.5, -8, 0, 16), UDim2.new((side - 1) * 0.5, 4, 1, -26), if side == 1 then Theme.Orange else Theme.PaperDim, Theme.Slate)
 		setters[side] = set
@@ -83,6 +92,8 @@ local function replay(parent: Frame, log: any, onEnd: () -> ()): () -> ()
 	local nextEvent = 1
 	local at = 0
 	local finished = false
+	-- The camera stays close to whoever is still standing.
+	local eyeX, eyeZ, eyeFar = A.Width / 2, A.Height / 2, 26
 	local link: any
 	link = RunService.RenderStepped:Connect(function(dt: number)
 		if not view.Parent then
@@ -100,6 +111,7 @@ local function replay(parent: Frame, log: any, onEnd: () -> ()): () -> ()
 		local blend = math.clamp(position - index, 0, 1)
 		bars[1], bars[2] = 0, 0
 		local full = { 0, 0 }
+		local minX, maxX, minZ, maxZ = math.huge, -math.huge, math.huge, -math.huge
 		for order, item in toys do
 			local offset = (order - 1) * 4
 			local a, b = frames[index], frames[after]
@@ -114,6 +126,12 @@ local function replay(parent: Frame, log: any, onEnd: () -> ()): () -> ()
 			local hop = if alive and index < #frames then math.abs(math.sin(at / 110 + order)) * 0.16 else 0
 			local hit = (flashes[order] or 0) > at
 			local height = item.height / 2 + hop
+			if alive then
+				minX = math.min(minX, x / 10)
+				maxX = math.max(maxX, x / 10)
+				minZ = math.min(minZ, y / 20)
+				maxZ = math.max(maxZ, y / 20)
+			end
 			local lie = if alive then CFrame.identity else CFrame.Angles(0, 0, math.rad(80))
 			local spot = CFrame.new(x / 10, if alive then height else 0.2, y / 20) * lie
 			item.body.CFrame = spot
@@ -121,6 +139,13 @@ local function replay(parent: Frame, log: any, onEnd: () -> ()): () -> ()
 			item.body.Color = if hit then Theme.White else FAMILY_COLOR[unit.family]
 			item.body.Transparency = if alive then 0 else 0.7
 			item.hat.Transparency = if alive then 0 else 0.8
+		end
+		if maxX >= minX then
+			local follow = math.min(1, dt * 3)
+			eyeX += ((minX + maxX) / 2 - eyeX) * follow
+			eyeZ += ((minZ + maxZ) / 2 - eyeZ) * follow
+			eyeFar += (math.clamp(math.max((maxX - minX) * 1.35, (maxZ - minZ) * 2.2) + 9, 13, 42) - eyeFar) * follow
+			camera.CFrame = CFrame.lookAt(Vector3.new(eyeX, eyeFar * 0.6, eyeZ + eyeFar * 0.8), Vector3.new(eyeX, 0.5, eyeZ))
 		end
 		for side = 1, 2 do
 			setters[side](if full[side] > 0 then bars[side] / full[side] else 0)
@@ -222,7 +247,7 @@ return function(app: any, body: Frame, window: any)
 		for index = 1, A.Slots do
 			local card = team[index]
 			local width = 1 / A.Slots
-			local cell = Ui.make("TextButton", { BackgroundColor3 = Theme.Ink, BorderSizePixel = 0, AutoButtonColor = false, Text = "", Size = UDim2.new(width, if side then -5 else -8, if side then 1 else 0, if side then -36 else 98), Position = UDim2.new((index - 1) * width, if side then 3 else 4, 0, 31) }, top)
+			local cell = Ui.make("TextButton", { BackgroundColor3 = Theme.Ink, BorderSizePixel = 0, AutoButtonColor = false, Text = "", Size = UDim2.new(width, if side then -4 else -8, if side then 1 else 0, if side then -36 else 98), Position = UDim2.new((index - 1) * width, if side then 2 else 4, 0, 31) }, top)
 			Ui.corner(cell, 10)
 			if card then
 				local family = familyOf(card)
@@ -235,7 +260,7 @@ return function(app: any, body: Frame, window: any)
 				if not side then
 					Ui.text(cell, cardName(card), UDim2.new(1, -6, 0, 24), UDim2.fromOffset(3, 56), { px = 12, align = "center" })
 				end
-				Ui.text(cell, Locale.t("Family." .. family) .. " " .. A.Families[family].cost, UDim2.new(1, -2, 0, 15), UDim2.new(0, 1, 1, -18), { px = 12, align = "center", bold = true, color = FAMILY_COLOR[family] })
+				Ui.text(cell, if side then tostring(A.Families[family].cost) else Locale.t("Family." .. family) .. " " .. A.Families[family].cost, UDim2.new(1, -2, 0, 15), UDim2.new(0, 1, 1, -18), { px = 12, align = "center", bold = true, color = FAMILY_COLOR[family] })
 				cell.Activated:Connect(function()
 					table.remove(team, index)
 					save()
@@ -282,7 +307,7 @@ return function(app: any, body: Frame, window: any)
 			end
 		end
 		local cards = Ui.grid(area, if side then UDim2.new(0.58, -6, 1, 0) else UDim2.new(1, 0, 1, -200), UDim2.fromOffset(0, if side then 0 else 140), Vector2.new(96, 104), 6, function()
-			local root = Ui.make("TextButton", { BackgroundColor3 = Theme.InkSoft, BorderSizePixel = 0, AutoButtonColor = false, Text = "", Size = UDim2.fromOffset(96, 104) })
+			local root = Ui.make("TextButton", { Name = "Card", BackgroundColor3 = Theme.InkSoft, BorderSizePixel = 0, AutoButtonColor = false, Text = "", Size = UDim2.fromOffset(96, 104) })
 			Ui.corner(root, 10)
 			local card: any = { root = root, edge = Ui.stroke(root, Theme.Slate, 2) }
 			card.view = Ui.picture(root, "producer", "F01", nil, UDim2.new(1, -8, 0, 52), UDim2.fromOffset(4, 2))
@@ -328,7 +353,7 @@ return function(app: any, body: Frame, window: any)
 		if not summary then
 			Parts.note(list, 1, Locale.t("Arena.NoResult"), nil, 50)
 		else
-			Cards.heading(list, 1, Locale.t("Arena.Champion", { name = summary.champion }))
+			Cards.heading(list, 1, Locale.t("Arena.Champion", { name = fighter(app, summary.champion, summary.championSeat) }))
 			for index, match in summary.matches do
 				local row = Ui.button(list, "", UDim2.new(1, -10, 0, 52), nil, {
 					order = 1 + index,
@@ -341,10 +366,10 @@ return function(app: any, body: Frame, window: any)
 					end,
 				})
 				local face = row:FindFirstChild("Face") :: Frame
-				Ui.text(face, Locale.t("Arena.Round" .. match.round), UDim2.fromOffset(54, 30), UDim2.fromOffset(6, 9), { px = 12, color = Theme.Muted })
-				Ui.text(face, match.left, UDim2.new(0.5, -62, 1, -12), UDim2.fromOffset(60, 6), { px = 14, bold = true, align = "center", color = if match.winner == 1 then Theme.Brass else Theme.Muted })
+				Ui.text(face, Locale.t("Arena.Round" .. match.round), UDim2.fromOffset(36, 30), UDim2.fromOffset(6, 9), { px = 12, color = Theme.Muted })
+				Ui.text(face, fighter(app, match.left, match.leftSeat), UDim2.new(0.5, -46, 1, -12), UDim2.fromOffset(44, 6), { px = 14, bold = true, align = "center", color = if match.winner == 1 then Theme.Brass else Theme.Muted })
 				Ui.text(face, "vs", UDim2.fromOffset(20, 20), UDim2.new(0.5, 4, 0, 14), { px = 12, align = "center", color = Theme.Muted })
-				Ui.text(face, match.right, UDim2.new(0.5, -62, 1, -12), UDim2.new(0.5, 26, 0, 6), { px = 14, bold = true, align = "center", color = if match.winner == 2 then Theme.Brass else Theme.Muted })
+				Ui.text(face, fighter(app, match.right, match.rightSeat), UDim2.new(0.5, -50, 1, -12), UDim2.new(0.5, 26, 0, 6), { px = 14, bold = true, align = "center", color = if match.winner == 2 then Theme.Brass else Theme.Muted })
 				Ui.Glyph.draw("play", Theme.Mint, { Size = UDim2.fromOffset(16, 16), Position = UDim2.new(1, -24, 0.5, -8), Parent = face })
 			end
 		end
@@ -352,8 +377,8 @@ return function(app: any, body: Frame, window: any)
 		stageBox.Name = "Replay"
 		local log = app.arenaLog
 		if log then
-			stop = replay(stageBox, log, function()
-				app.toast.show(Locale.t("Arena.Won", { name = if log.winner == 1 then log.left else log.right }), "good")
+			stop = replay(app, stageBox, log, function()
+				app.toast.show(Locale.t("Arena.Won", { name = if log.winner == 1 then fighter(app, log.left, log.leftSeat) else fighter(app, log.right, log.rightSeat) }), "good")
 			end)
 		else
 			local rows = Ui.scroll(stageBox, UDim2.fromScale(1, 1))

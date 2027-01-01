@@ -22,7 +22,6 @@ return function(app: any, body: Frame, window: any)
 	local guide = Ui.text(body, "", UDim2.new(1, -8, 0, 26), UDim2.fromOffset(4, 0), { px = 15, color = Theme.Mint })
 	local sheet = Parts.sheet(right, 60)
 	local foot = Ui.box(right, UDim2.new(1, -16, 0, 52), UDim2.new(0, 8, 1, -58))
-	local cards: { any } = {}
 	local order: { number } = {}
 	local redraw: () -> ()
 
@@ -69,7 +68,6 @@ return function(app: any, body: Frame, window: any)
 		end)
 		card.empty = Ui.text(card.root, "", UDim2.new(1, -12, 0, 60), UDim2.new(0, 6, 0.5, -34), { px = 15, align = "center", color = Theme.Muted })
 		card.number = Ui.text(card.root, "", UDim2.fromOffset(20, 18), UDim2.new(1, -24, 1, -22), { px = 13, align = "right", color = Theme.Muted })
-		table.insert(cards, card)
 		return card
 	end, function(card: any, index: number)
 		local number = order[index]

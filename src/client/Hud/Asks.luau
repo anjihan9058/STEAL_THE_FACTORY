@@ -23,6 +23,10 @@ function Asks.new(app: any): any
 		end
 	end
 
+	function asks.isOpen(): boolean
+		return holder ~= nil
+	end
+
 	local function card(height: number, color: Color3, seconds: number?): Frame
 		asks.close()
 		local mine = token

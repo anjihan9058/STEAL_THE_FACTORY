@@ -270,7 +270,7 @@ end
 
 -- Fireworks high above the lobby, outside the view of the fight.
 function Special.skyShow(app: any, seat: number, ms: number)
-	local count = Prefs.amount(math.floor(ms / 500))
+	local count = Prefs.amount(math.floor(ms / 750))
 	local tints = { Ui.seatColor(seat), Theme.Brass, Theme.Cyan, Theme.Violet, Theme.White }
 	for index = 1, count do
 		task.delay(index * ms / 1_000 / (count + 1), function()
@@ -278,7 +278,7 @@ function Special.skyShow(app: any, seat: number, ms: number)
 			local at = Vector3.new(math.cos(angle) * (20 + index % 4 * 12), 62 + index % 3 * 9, math.sin(angle) * (20 + index % 4 * 12))
 			app.fx:dart(at - Vector3.new(0, 30, 0), at, Theme.Brass, 0.9, 60)
 			task.delay(0.5, function()
-				app.fx:burst(at, { tints[index % 5 + 1], tints[(index + 2) % 5 + 1] }, 26, 20, 1.6, Enum.PartType.Ball)
+				app.fx:bloom(at, { tints[index % 5 + 1], tints[(index + 2) % 5 + 1] }, 34, 20 + index % 3 * 4, 1.8)
 				app.fx:puff(at, tints[index % 5 + 1], 12, "sparkle")
 			end)
 		end)

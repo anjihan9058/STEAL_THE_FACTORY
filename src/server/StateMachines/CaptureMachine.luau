@@ -277,7 +277,7 @@ local function othersRemain(self: any): boolean
 	return false
 end
 
-local function commitHold(self: any, env: Env)
+local function commitHold(self: any)
 	local ready = self.holds:ready(self.t)
 	if #ready == 0 then
 		return
@@ -412,7 +412,7 @@ function CaptureMachine.step(self: any, now: number, env: Env): { Event }
 
 	-- 5. First completed hold.
 	if not self:isLocked() then
-		commitHold(self, env)
+		commitHold(self)
 	end
 	return self.events
 end

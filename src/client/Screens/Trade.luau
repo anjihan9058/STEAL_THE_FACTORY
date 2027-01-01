@@ -27,6 +27,7 @@ return function(app: any, body: Frame, window: any)
 	local root = Ui.box(body, UDim2.fromScale(1, 1))
 	local grid: any = nil
 	local shownFor = ""
+	local scrolled = 0 -- the card list keeps its place while offers change
 	local timer: TextLabel? = nil
 	local finishButton: any = nil
 	local redraw: () -> ()
@@ -104,14 +105,19 @@ return function(app: any, body: Frame, window: any)
 	end
 
 	-- One side of the table: up to three goods with everything that matters written on them.
-	local function side(parent: Frame, title: string, goods: { any }, confirmed: boolean, tint: Color3)
+	local function side(parent: Frame, title: string, goods: { any }, confirmed: boolean, tint: Color3, flat: boolean)
 		Ui.text(parent, title, UDim2.new(1, -110, 0, 22), UDim2.fromOffset(8, 4), { px = 15, bold = true })
 		Ui.text(parent, Locale.t(if confirmed then "Trade.Ready" else "Trade.Waiting"), UDim2.fromOffset(96, 20), UDim2.new(1, -6, 0, 5), { px = 13, align = "right", anchor = Vector2.new(1, 0), color = if confirmed then Theme.Mint else Theme.Muted })
 		Ui.stroke(parent, if confirmed then Theme.Mint else tint, 2)
 		for index = 1, T.MaxItems do
 			local good = goods[index]
 			local spot = Ui.panel(parent, UDim2.new(1 / 3, -8, 1, -34), UDim2.new((index - 1) / 3, 4, 0, 28), Theme.Ink, 0, 8)
-			if good then
+			if good and flat then
+				Ui.picture(spot, "producer", good.catalogId, good.mutation, UDim2.new(0, 44, 1, -4), UDim2.fromOffset(2, 2))
+				Ui.text(spot, Cards.title(good), UDim2.new(1, -50, 1, -32), UDim2.fromOffset(47, 1), { px = 12 })
+				Ui.text(spot, Cards.rate(good.rate) .. " " .. good.stars .. "★", UDim2.new(1, -50, 0, 15), UDim2.new(0, 47, 1, -31), { px = 12, color = Theme.Brass, bold = true })
+				Ui.text(spot, Parts.sourceName(good.source), UDim2.new(1, -50, 0, 14), UDim2.new(0, 47, 1, -16), { px = 11, color = Theme.Muted })
+			elseif good then
 				Ui.picture(spot, "producer", good.catalogId, good.mutation, UDim2.new(1, -8, 1, -62), UDim2.fromOffset(4, 2))
 				Ui.text(spot, Cards.title(good), UDim2.new(1, -6, 0, 26), UDim2.new(0, 3, 1, -60), { px = 12, align = "center" })
 				Ui.text(spot, Cards.rate(good.rate) .. " · " .. good.stars .. "★", UDim2.new(1, -6, 0, 15), UDim2.new(0, 3, 1, -33), { px = 12, align = "center", color = Theme.Brass, bold = true })
@@ -148,11 +154,16 @@ return function(app: any, body: Frame, window: any)
 
 	local function drawTable(deal: any)
 		local portrait = window.portrait
-		local sideHeight = if portrait then 150 else 168
-		local mineBox = Ui.panel(root, UDim2.new(0.5, -4, 0, sideHeight), nil, Theme.InkSoft, 0, 10)
-		local theirBox = Ui.panel(root, UDim2.new(0.5, -4, 0, sideHeight), UDim2.new(0.5, 4, 0, 0), Theme.InkSoft, 0, 10)
-		side(mineBox, Locale.t("Trade.Mine"), deal.mine, deal.iConfirmed, Theme.Orange)
-		side(theirBox, deal.other, deal.theirs, deal.theyConfirmed, Theme.Slate)
+		-- Low screens: the cards to choose from on the left, both offers under each other on the right.
+		-- Portrait: both offers under each other on top. Otherwise side by side on top.
+		local low = not portrait and window.height < 380
+		local stacked = low or portrait
+		local sideHeight = if low then math.floor((window.height - 62 - 30) / 2) elseif portrait then 88 else 168
+		local cardsTop = if portrait then sideHeight * 2 + 34 else sideHeight + 28
+		local mineBox = Ui.panel(root, UDim2.new(if low then 0.56 elseif portrait then 1 else 0.5, if stacked then 0 else -4, 0, sideHeight), if low then UDim2.fromScale(0.44, 0) else nil, Theme.InkSoft, 0, 10)
+		local theirBox = Ui.panel(root, UDim2.new(if low then 0.56 elseif portrait then 1 else 0.5, if stacked then 0 else -4, 0, sideHeight), if stacked then UDim2.new(if low then 0.44 else 0, 0, 0, sideHeight + 6) else UDim2.new(0.5, 4, 0, 0), Theme.InkSoft, 0, 10)
+		side(mineBox, Locale.t("Trade.Mine"), deal.mine, deal.iConfirmed, Theme.Orange, stacked)
+		side(theirBox, deal.other, deal.theirs, deal.theyConfirmed, Theme.Slate, stacked)
 		local bar = Ui.box(root, UDim2.new(1, 0, 0, 56), UDim2.new(0, 0, 1, -56))
 		if deal.state == "settling" then
 			Ui.text(bar, Locale.t("Trade.Settling"), UDim2.fromScale(1, 1), nil, { px = 17, align = "center", color = Theme.Brass, bold = true })
@@ -166,7 +177,7 @@ return function(app: any, body: Frame, window: any)
 		})
 		local act
 		if deal.state == "review" then
-			act = Ui.button(bar, "", UDim2.new(0.72, -4, 1, 0), UDim2.new(0.28, 4, 0, 0), {
+			act = Ui.button(bar, Locale.t("Trade.LookAgain"), UDim2.new(0.72, -4, 1, 0), UDim2.new(0.28, 4, 0, 0), {
 				style = "primary",
 				glyph = "check",
 				onTap = function()
@@ -184,7 +195,7 @@ return function(app: any, body: Frame, window: any)
 			})
 			Ui.enable(act, not deal.iConfirmed and #deal.mine + #deal.theirs > 0)
 		end
-		timer = Ui.text(root, "", UDim2.new(1, 0, 0, 22), UDim2.fromOffset(0, sideHeight + 4), { px = 14, align = "center", color = Theme.Brass })
+		timer = Ui.text(root, "", UDim2.new(if low then 0.56 else 1, 0, 0, 20), if stacked then UDim2.new(if low then 0.44 else 0, 0, 0, sideHeight * 2 + 9) else UDim2.fromOffset(0, sideHeight + 4), { px = 14, align = "center", color = Theme.Brass })
 		-- My goods to choose from. A change cancels both confirmations.
 		local offered: { [string]: boolean } = {}
 		for _, good in deal.mine do
@@ -193,7 +204,7 @@ return function(app: any, body: Frame, window: any)
 		local goods = state:list("rate", function(item: any): boolean
 			return tradeable(app, item)
 		end)
-		local cards = Ui.grid(root, UDim2.new(1, 0, 1, -(sideHeight + 28 + 62)), UDim2.fromOffset(0, sideHeight + 28), Vector2.new(100, 124), 6, function()
+		local cards = Ui.grid(root, if low then UDim2.new(0.44, -6, 1, -62) else UDim2.new(1, 0, 1, -(cardsTop + 62)), UDim2.fromOffset(0, if low then 0 else cardsTop), Vector2.new(100, 124), 6, function()
 			return Cards.item(function(card: any)
 				local now = state.trade
 				if not now or now.state == "settling" then
@@ -221,8 +232,9 @@ return function(app: any, body: Frame, window: any)
 		end)
 		grid = cards
 		cards:set(#goods)
+		cards.root.CanvasPosition = Vector2.new(0, scrolled)
 		if #goods == 0 then
-			Parts.note(root, 1, Locale.t("Trade.NoGoods"), nil, 40).Position = UDim2.fromOffset(8, sideHeight + 32)
+			Parts.note(root, 1, Locale.t("Trade.NoGoods"), nil, 40).Position = UDim2.fromOffset(8, if low then 8 else cardsTop + 4)
 		end
 	end
 
@@ -233,7 +245,7 @@ return function(app: any, body: Frame, window: any)
 		end
 		if deal.state == "review" then
 			local left = math.max(0, deal.reviewMs / 1_000 - (os.clock() - deal.at))
-			Ui.setText(timer, Locale.t("Trade.Review", { s = math.ceil(left) }))
+			Ui.setText(timer, if left > 0 then Locale.t("Trade.Review", { s = math.ceil(left) }) else Locale.t("Trade.ReviewDone"))
 			if finishButton and finishButton.Parent then
 				Ui.enable(finishButton, left <= 0 and not deal.iFinal, Locale.t(if deal.iFinal then "Trade.Confirmed" elseif left > 0 then "Trade.LookAgain" else "Trade.Finish"))
 			end
@@ -251,6 +263,7 @@ return function(app: any, body: Frame, window: any)
 		end
 		shownFor = key
 		if grid then
+			scrolled = grid.root.CanvasPosition.Y
 			grid:close()
 			grid = nil
 		end

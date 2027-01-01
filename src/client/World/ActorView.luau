@@ -93,7 +93,7 @@ local function buildTag(self: any, seat: number, bot: boolean): any
 	gui.StudsOffsetWorldSpace = Vector3.new(0, if bot then 4.2 else 3.6, 0)
 	gui.AlwaysOnTop = true
 	gui.LightInfluence = 0
-	gui.MaxDistance = 110
+	gui.MaxDistance = 75
 	gui.ResetOnSpawn = false
 	gui.Parent = self.app.tagGui
 	local badge = Ui.badge(gui, seat, 28, UDim2.fromOffset(2, 2))
@@ -407,7 +407,7 @@ function ActorView.positions(self: any): { Spot }
 	return list
 end
 
-local function moveBot(view: View, now: number, dt: number, actor: any)
+local function moveBot(view: View, dt: number, actor: any)
 	local proxy = view.proxy
 	if not proxy then
 		return
@@ -465,7 +465,7 @@ end
 -- Bubbles, ice and similar shapes that follow someone for as long as the server says the state lasts.
 local function auras(self: any, now: number)
 	local state = self.app.state
-	for seat, view in self.views do
+	for seat in self.views do
 		local actor = state.actors[tostring(seat)]
 		if actor and actor.alive then
 			local wants: { { key: string, look: any, offset: Vector3, spin: number } } = {}
@@ -520,7 +520,7 @@ function ActorView.step(self: any, now: number, dt: number, _parts: { BasePart }
 	for _, view in self.views do
 		if view.bot then
 			local actor = self.app.state.actors[tostring(view.seat)] or {}
-			moveBot(view, now, dt, actor)
+			moveBot(view, dt, actor)
 			local raise, turn = armAngle(self, view, now)
 			Factory.bend(view.rig, "armR", CFrame.Angles(raise, 0, turn))
 		end

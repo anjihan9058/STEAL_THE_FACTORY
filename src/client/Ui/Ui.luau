@@ -16,6 +16,8 @@ Ui.Glyph = Glyph
 
 -- Set by the accessibility module.
 Ui.TextScale = 1
+-- Extra factor for the size cap of texts on the screen; see Stage.probe.
+Ui.CapFactor = 1
 Ui.Motion = true
 Ui.onPress = nil :: (() -> ())?
 
@@ -112,7 +114,14 @@ local ALIGN = { left = Enum.TextXAlignment.Left, center = Enum.TextXAlignment.Ce
 local VALIGN = { top = Enum.TextYAlignment.Top, center = Enum.TextYAlignment.Center, bottom = Enum.TextYAlignment.Bottom }
 
 function Ui.limit(target: Instance, px: number)
-	local size = math.floor(px * Ui.TextScale + 0.5)
+	local factor = Ui.CapFactor
+	if factor ~= 1 then
+		local layer = target:FindFirstAncestorWhichIsA("LayerCollector")
+		if layer and not layer:IsA("ScreenGui") then
+			factor = 1 -- signs and name tags are never scaled
+		end
+	end
+	local size = math.floor(px * Ui.TextScale * factor + 0.5)
 	local constraint = target:FindFirstChildOfClass("UITextSizeConstraint")
 	if not constraint then
 		constraint = Ui.make("UITextSizeConstraint", { MinTextSize = 8 }, target)

@@ -129,6 +129,14 @@ return function(t)
 		t.ok(WeaponModels.TOOL)
 	end)
 
+	t.test("every mutation except the normal one has its own look", function()
+		for _, mutation in Catalogs.Mutations do
+			if mutation.id ~= "normal" then
+				t.ok(Palette.Skins[mutation.id], "a look for " .. mutation.id)
+			end
+		end
+	end)
+
 	t.test("mutations change every surface, including light and dark areas", function()
 		for name, skin in Palette.Skins do
 			for _, color in { "white", "mint", "navy" } do

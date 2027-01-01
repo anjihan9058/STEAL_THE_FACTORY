@@ -53,7 +53,8 @@ function Result.layout(self: any)
 	local stage = self.app.stage
 	if stage.portrait then
 		self.root.AnchorPoint = Vector2.new(0.5, 1)
-		self.root.Position = UDim2.new(0.5, 0, 1, -316)
+		-- While the first steps are shown their card needs the place above.
+		self.root.Position = UDim2.new(0.5, 0, 1, if self.app.tutorialOpen then -232 else -316)
 	else
 		self.root.AnchorPoint = Vector2.new(1, 0)
 		self.root.Position = UDim2.new(1, -8, 0, 72)
@@ -113,18 +114,19 @@ function Result.draw(self: any)
 	local row = data.row
 	local app = self.app
 	local root = self.root
+	self:layout()
 	-- Low landscape screens get a flatter card, so it never covers the hold button.
 	local stage = app.stage
 	local low = not stage.portrait and stage.height < 420
 	local side = if low then 46 else 66
 	local textLeft = side + 16
 	Ui.clear(root)
-	root.Size = UDim2.fromOffset(262, if low then 132 else 188)
+	root.Size = UDim2.fromOffset(262, if low then 132 else 166)
 	root.Visible = true
 	local won = row.kind == "product"
 	self.edge.Color = if won then Theme.Brass else Theme.Mint
 	Ui.text(root, if won then Locale.t(if data.recovery then "Result.Recovered" else "Result.Won") else Locale.t("Result.Place", { n = row.place or 0 }), UDim2.new(1, -60, 0, 24), UDim2.fromOffset(12, 7), { px = 18, bold = true, color = if won then Theme.Brass else Theme.Mint })
-	Ui.button(root, "", UDim2.fromOffset(48, 44), UDim2.new(1, -4, 0, 3), {
+	Ui.button(root, "", UDim2.fromOffset(48, 48), UDim2.new(1, -4, 0, 2), {
 		glyph = "close",
 		glyphSize = 14,
 		anchor = Vector2.new(1, 0),
@@ -147,10 +149,10 @@ function Result.draw(self: any)
 	end
 	Ui.text(root, line, UDim2.new(1, -textLeft - 12, 0, if low then 17 else 18), UDim2.fromOffset(textLeft, if low then 54 else 84), { px = 13, color = Theme.Muted })
 	local function main(text: string, glyph: string, style: string, x: number, width: number, onTap: () -> ())
-		Ui.button(root, text, UDim2.new(width, -10, 0, if low then 48 else 50), UDim2.new(x, 7, 1, if low then -54 else -76), { glyph = glyph, style = style, px = 14, glyphSize = 18, onTap = onTap })
+		Ui.button(root, text, UDim2.new(width, -10, 0, 48), UDim2.new(x, 7, 1, -54), { glyph = glyph, style = style, px = 14, glyphSize = 18, onTap = onTap })
 	end
 	if won then
-		main(Locale.t("Result.PlaceIt"), "pin", "primary", 0, if low then 0.5 else 0.56, function()
+		main(Locale.t("Result.PlaceIt"), "pin", "primary", 0, 0.5, function()
 			-- The newest copy of this producer that is not on the floor yet.
 			local placed = app.state:placed()
 			local uid: string? = nil
@@ -167,19 +169,9 @@ function Result.draw(self: any)
 			end
 		end)
 		-- Small, and only after a win: free and paid looks together.
-		local function decorate()
+		main(Locale.t("Result.Decorate"), "sparkle", "plain", 0.5, 0.5, function()
 			app.screens:open("look", { slot = "victory" })
-		end
-		if low then
-			main(Locale.t("Result.Decorate"), "sparkle", "plain", 0.5, 0.5, decorate)
-			return
-		end
-		main(Locale.t("Result.Close"), "check", "plain", 0.56, 0.44, function()
-			self:close()
 		end)
-		local link = Ui.make("TextButton", { BackgroundTransparency = 1, AutoButtonColor = false, Text = "", Size = UDim2.new(1, -20, 0, 26), Position = UDim2.new(0, 10, 1, -26) }, root)
-		Ui.text(link, Locale.t("Result.Decorate"), UDim2.fromScale(1, 1), nil, { px = 13, align = "center", color = Theme.Cyan })
-		link.Activated:Connect(decorate)
 	elseif row.kind == "shards" then
 		local goals = app.state.parts.goals or {}
 		local already = goals.craftGoal == row.catalogId

@@ -89,7 +89,7 @@ return function(app: any, body: Frame, window: any)
 	end
 
 	local grid = Ui.grid(left, UDim2.fromScale(1, 1), nil, Vector2.new(104, 112), 6, function()
-		local root = Ui.make("TextButton", { BackgroundColor3 = Theme.InkSoft, BorderSizePixel = 0, AutoButtonColor = false, Text = "", Size = UDim2.fromOffset(104, 112) })
+		local root = Ui.make("TextButton", { Name = "Card", BackgroundColor3 = Theme.InkSoft, BorderSizePixel = 0, AutoButtonColor = false, Text = "", Size = UDim2.fromOffset(104, 112) })
 		Ui.corner(root, 10)
 		local card: any = { root = root, edge = Ui.stroke(root, Theme.Slate, 2) }
 		-- Two colour chips and the slot icon say what it looks like; the preview shows the real thing.

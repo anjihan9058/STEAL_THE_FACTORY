@@ -98,6 +98,7 @@ end
 -- The standard card: picture, name, rate, tier edge and small marks.
 function Cards.item(onTap: (any) -> ()): any
 	local root = Ui.make("TextButton", {
+		Name = "Card",
 		BackgroundColor3 = Theme.InkSoft,
 		BorderSizePixel = 0,
 		AutoButtonColor = false,

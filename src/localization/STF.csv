@@ -381,6 +381,7 @@ Node.Held,Seat {seat} · {s}s held,,,{seat}번 · {s}초 유지,Seat {seat} · {
 Node.Open,Hold for 3s to win,,,3초를 지키면 획득,Hold for 3s to win
 Node.Paused,Paused,,,잠시 멈춤,Paused
 Node.Research,Research,,,연구 거점,Research
+Node.Soon,Opening soon,,,곧 열려요,Opening soon
 Odds.Fair,Prizes are drawn before each round and are the same for everyone. Money never changes the odds,,,경품은 판이 시작되기 전에 정해지고 모두에게 같아요. 돈으로 확률을 바꿀 수 없어요,Prizes are drawn before each round and are the same for everyone. Money never changes the odds
 Odds.Mutations,Mutation odds,,,변이 확률,Mutation odds
 Odds.Now,this round,,,이번 판,this round
@@ -494,7 +495,7 @@ Research.shards,Shards,,,조각 제작,Shards
 Research.shardsHelp,Collect shards to make the one you want. You get shards even when you lose,,,조각을 모아 원하는 생산자를 만들어요. 쟁탈에서 져도 조각이 쌓여요,Collect shards to make the one you want. You get shards even when you lose
 Result.Close,Close,,,닫기,Close
 Result.Craft,Craft,,,제작하기,Craft
-Result.Decorate,Change my effects,,,내 연출 꾸미기,Change my effects
+Result.Decorate,Effects,,,연출 꾸미기,Effects
 Result.Goal,Set as goal,,,목표로 정하기,Set as goal
 Result.GoalSet,{name} is your goal now,,,{name} 제작을 목표로 정했어요,{name} is your goal now
 Result.Have,{have}/{need} shards,,,모은 조각 {have}/{need},{have}/{need} shards
@@ -703,6 +704,7 @@ Trade.Nobody,Nobody else is here. Bots don't trade,,,지금은 다른 사람이 
 Trade.People,People here,,,이 서버의 사람,People here
 Trade.Ready,Ready,,,확인함,Ready
 Trade.Review,"Look again for {s}s, then both press finish",,,{s}초 동안 다시 살펴본 뒤 둘 다 완료를 눌러요,"Look again for {s}s, then both press finish"
+Trade.ReviewDone,Both press finish to swap,,,둘 다 완료를 누르면 바로 바뀌어요,Both press finish to swap
 Trade.Rules,Before you trade,,,거래 조건,Before you trade
 Trade.Settling,Moving everything safely,,,안전하게 옮기는 중이에요,Moving everything safely
 Trade.TheyAsk,{name} wants to trade,,,{name}님이 거래를 요청했어요,{name} wants to trade

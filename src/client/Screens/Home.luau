@@ -56,7 +56,9 @@ return function(app: any, body: Frame, window: any)
 			end,
 		})
 		button.Name = "Tile_" .. id
-		local note = Ui.text(button, "", UDim2.fromOffset(110, 20), UDim2.new(1, -8, 0, 6), { px = 13, align = "right", bold = true, anchor = Vector2.new(1, 0), color = Theme.Buttons[tile[3]].text, z = 3 })
+		-- Narrow tiles carry the note under the name, wide ones in the corner.
+		local under = window.portrait
+		local note = Ui.text(button, "", if under then UDim2.new(1, -8, 0, 18) else UDim2.fromOffset(110, 20), if under then UDim2.new(0.5, 0, 1, -25) else UDim2.new(1, -8, 0, 6), { px = 13, align = if under then "center" else "right", bold = true, anchor = Vector2.new(if under then 0.5 else 1, 0), color = Theme.Buttons[tile[3]].text, z = 3 })
 		dots[id] = note
 	end
 	return {

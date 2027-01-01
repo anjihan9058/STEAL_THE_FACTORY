@@ -24,6 +24,8 @@ function Hud.new(app: any)
 		app = app,
 		root = app.stage.hud,
 		expanded = false,
+		rotateSeen = 0,
+		rotateAt = 0,
 		stepAt = 0,
 		recallReady = 0,
 		actions = {} :: { [string]: any },
@@ -237,9 +239,9 @@ function Hud.buildWallet(self: any)
 	self.wallet = wallet
 	self.people = Ui.text(self.root, "", UDim2.fromOffset(176, 16), nil, { px = 12, color = Theme.Text, stroke = true })
 	self.people.Name = "People"
-	self.goal = Ui.make("TextButton", { Name = "Goal", BackgroundColor3 = Theme.Ink, BackgroundTransparency = 0.25, BorderSizePixel = 0, AutoButtonColor = false, Text = "", Size = UDim2.fromOffset(176, 30), Visible = false }, self.root)
+	self.goal = Ui.make("TextButton", { Name = "Goal", BackgroundColor3 = Theme.Ink, BackgroundTransparency = 0.25, BorderSizePixel = 0, AutoButtonColor = false, Text = "", Size = UDim2.fromOffset(176, 48), Visible = false }, self.root)
 	Ui.corner(self.goal, 9)
-	Glyph.draw("pin", Theme.Cyan, { Size = UDim2.fromOffset(16, 16), Position = UDim2.fromOffset(7, 7), Parent = self.goal })
+	Glyph.draw("pin", Theme.Cyan, { Size = UDim2.fromOffset(16, 16), Position = UDim2.fromOffset(7, 16), Parent = self.goal })
 	self.goalText = Ui.text(self.goal, "", UDim2.new(1, -34, 1, -6), UDim2.fromOffset(28, 3), { px = 13 })
 	self.goal.Activated:Connect(function()
 		local goals = self.app.state.parts.goals
@@ -358,7 +360,7 @@ function Hud.refreshCells(self: any)
 		return
 	end
 	local active = round.state == "Contest" or round.state == "Recovery" or round.state == "Resolve"
-	Ui.show(cells.board, active or self.expanded)
+	Ui.show(cells.board, (active or self.expanded) and not self.choice.root.Visible)
 	if state.seat > 0 then
 		Ui.setBadge(cells.badge, state.seat)
 	end
@@ -509,6 +511,7 @@ function Hud.refreshActions(self: any)
 	end
 	Ui.enable(entry.root, weapon ~= nil)
 	local boss = self.app.state.events.boss
+	Ui.Glyph.set(self.actions.attack.icon, if boss then "bolt" else "bat", Theme.Buttons.primary.text)
 	Ui.setText(self.actions.attack.text, Locale.t(if boss then "Action.Tool" else "Action.Attack"))
 end
 
@@ -586,6 +589,22 @@ function Hud.buildStatus(self: any)
 	self.rotateTip = tip
 end
 
+-- The hint to turn the phone stays for ten quiet seconds, then never comes back in this visit.
+function Hud.stepRotateTip(self: any, now: number)
+	local app = self.app
+	local quiet = app.stage.portrait and not self.rotateClosed and not app.tutorialOpen and not app.screens:isOpen()
+	quiet = quiet and not (app.result and app.result.root.Visible) and not (app.asks and app.asks.isOpen())
+	if self.rotateTip.Visible then
+		self.rotateSeen += now - self.rotateAt
+		if self.rotateSeen > 10 then
+			self.rotateClosed = true
+			quiet = false
+		end
+	end
+	self.rotateAt = now
+	Ui.show(self.rotateTip, quiet == true)
+end
+
 function Hud.refreshStatus(self: any)
 	local state = self.app.state
 	local round = state.round
@@ -625,6 +644,7 @@ function Hud.buildChoice(self: any)
 			onTap = function()
 				self.app.net:manage("gearChoice", { key = id })
 				panel.Visible = false
+				self:refreshCells()
 			end,
 		})
 		Ui.picture(button:FindFirstChild("Face"), "weapon", id, nil, UDim2.fromOffset(60, 46), UDim2.fromOffset(19, 4), 65)
@@ -643,6 +663,8 @@ function Hud.openChoice(self: any, a: any)
 		end
 	end
 	self.choice.root.Visible = true
+	self:refreshHold()
+	self:refreshCells()
 end
 
 -- Frame updates ---------------------------------------------------------------------------------------------------------------------------
@@ -658,6 +680,9 @@ function Hud.step(self: any, now: number)
 		return
 	end
 	self.stepAt = now + 0.1
+	self:stepRotateTip(now)
+	-- The first-steps card and the open standings need the place of this button.
+	Ui.show(self.recall, not self.app.tutorialOpen and not (self.expanded and self.app.stage.portrait))
 	local state = self.app.state
 	local round = state.round
 	Ui.setText(self.wallet.coins, Format.short(state:coins(), Locale.Language))
@@ -696,6 +721,7 @@ function Hud.step(self: any, now: number)
 		local wait = self.choiceUntil - now
 		if wait <= 0 then
 			self.choice.root.Visible = false
+			self:refreshCells()
 		else
 			Ui.setText(self.choice.title, Locale.t("Node.Choose", { s = math.ceil(wait) }))
 		end
@@ -737,7 +763,7 @@ function Hud.layout(self: any)
 	put("weapon", -96, base)
 	put("hold", -10, base - 86)
 	put("jump", -130, base - 80)
-	self.recall.Position = UDim2.new(0, 10, 1, if touch then -170 else -12)
+	self.recall.Position = UDim2.new(0, 10, 1, if tall then -252 elseif touch then (if stage.height < 420 then -124 else -170) else -12)
 	-- My cells: bottom centre in landscape, above the buttons in portrait
 	local cellWidth = if tall then stage.width - 20 else math.clamp(stage.width - 470, 250, 340)
 	self.cells.board.Size = UDim2.fromOffset(cellWidth, 62)
@@ -753,8 +779,7 @@ function Hud.layout(self: any)
 	self.list.Size = UDim2.fromOffset(math.max(280, cellWidth), rowHeight * 8 + 11)
 	self.list.Position = UDim2.new(0.5, if tall then 0 else -16, 1, if tall then -262 else -98)
 	self.prompt.Position = UDim2.new(0.5, if tall then 0 else -16, 1, if tall then -268 else -100)
-	self.choice.root.Position = UDim2.new(0.5, if tall then 0 else -16, 1, if tall then -268 else -100)
-	Ui.show(self.rotateTip, tall and not self.rotateClosed)
+	self.choice.root.Position = UDim2.new(0.5, if tall then 0 else -16, 1, if tall then -268 else -8)
 	Ui.setText(self.rotateText, Locale.t("Hud.Rotate"))
 	self.rotateTip.Position = UDim2.fromOffset(8, walletTop + 78)
 	self:refreshWallet()

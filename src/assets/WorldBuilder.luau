@@ -255,9 +255,12 @@ local function buildBoards(root: Folder)
 end
 
 function WorldBuilder.build(parent: Instance): Folder
+	-- Only a map made here is replaced. Anything else with the same name is kept and moved out of the way.
 	local old = parent:FindFirstChild(WorldBuilder.Name)
-	if old then
+	if old and old:GetAttribute("Version") ~= nil then
 		old:Destroy()
+	elseif old then
+		old.Name = WorldBuilder.Name .. "_Original"
 	end
 	local root = folder(WorldBuilder.Name, parent)
 	root:SetAttribute("Version", WorldBuilder.Version)

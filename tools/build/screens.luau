@@ -22,7 +22,8 @@ if not fs.isDir(folder) then
 	fs.writeDir(folder)
 end
 local ready = {}
-Scenes.visit(Play, Scenes.Devices[device], language, function(name, play)
+local visit = Scenes[process.args[4] or "visit"]
+visit(Play, Scenes.Devices[device], language, function(name, play)
 	if next(only) == nil or only[name] then
 		-- Files are written at the end: lune's file calls yield and would leave the virtual clock.
 		ready[name] = serde.encode("json", Snapshot.take(play))

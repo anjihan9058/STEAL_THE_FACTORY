@@ -35,6 +35,13 @@ function Play.new(options)
 	server.Parent = engine:service("ServerScriptService")
 	engine:mountModules(server, rt.tree.__children.ServerScriptService.__children.STFServer)
 	self.serverFolder = server
+	-- The start script keeps its kernel to itself; checks that need to look inside get it here.
+	local Kernel = self:require("server", server:FindFirstChild("Kernel"))
+	local create = Kernel.new
+	Kernel.new = function(ports)
+		self.kernel = create(ports)
+		return self.kernel
+	end
 	if options.beforeServer then
 		options.beforeServer(self)
 	end
@@ -101,6 +108,17 @@ function Play:join(userId, name, isLocal)
 		end)
 	end
 	return player
+end
+
+-- Sends a request as any of the joined people.
+function Play:fire(player, name, payload)
+	for _, item in self.engine:service("ReplicatedStorage"):GetDescendants() do
+		if item:IsA("RemoteEvent") and item.Name == name then
+			self.engine:remote(item, "OnServerEvent", player, payload)
+			return
+		end
+	end
+	error("no remote named " .. name)
 end
 
 function Play:client(path)

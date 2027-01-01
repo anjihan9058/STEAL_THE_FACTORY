@@ -461,6 +461,16 @@ Methods.Instance = {
 		end
 		return nil
 	end,
+	FindFirstAncestor = function(self, name)
+		local at = rawget(self, "_parent")
+		while at do
+			if rawget(at, "_props").Name == name then
+				return at
+			end
+			at = rawget(at, "_parent")
+		end
+		return nil
+	end,
 	FindFirstAncestorWhichIsA = function(self, class)
 		local at = rawget(self, "_parent")
 		while at do

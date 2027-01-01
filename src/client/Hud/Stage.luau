@@ -3,6 +3,7 @@
 
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 local Prefs = require(script.Parent.Parent.Accessibility.Prefs)
 local Ui = require(script.Parent.Parent.Ui.Ui)
@@ -43,6 +44,7 @@ function Stage.new(app: any)
 		scale = 1,
 		portrait = false,
 		topInset = 44,
+		capIsAbsolute = false,
 		handlers = {} :: { () -> () },
 	}, Stage)
 	local tags = Instance.new("Folder")
@@ -72,7 +74,34 @@ function Stage.new(app: any)
 		self:measure()
 	end)
 	self:measure()
+	task.spawn(function()
+		self:probe(playerGui)
+	end)
 	return self
+end
+
+-- UITextSizeConstraint has limited the text before UIScale in some engine versions and after it in others. Two invisible
+-- labels at double scale show which one runs here: one capped at ten, one simply ten high.
+function Stage.probe(self: any, playerGui: Instance)
+	local gui = screen("STFProbe", 0, playerGui)
+	local box = Ui.box(gui, UDim2.fromOffset(200, 100))
+	Ui.make("UIScale", { Scale = 2 }, box)
+	local props = { BackgroundTransparency = 1, TextTransparency = 1, Text = "Hg", Font = Ui.Theme.Body, Size = UDim2.fromOffset(200, 60) }
+	local capped = Ui.make("TextLabel", props, box) :: TextLabel
+	capped.TextScaled = true
+	Ui.make("UITextSizeConstraint", { MaxTextSize = 10 }, capped)
+	local plain = Ui.make("TextLabel", props, box) :: TextLabel
+	plain.TextSize = 10
+	for _ = 1, 60 do
+		RunService.Heartbeat:Wait()
+		local a, b = capped.TextBounds.Y, plain.TextBounds.Y
+		if a > 0 and b > 0 then
+			self.capIsAbsolute = a / b < 0.75
+			break
+		end
+	end
+	gui:Destroy()
+	Prefs.setCapFactor(if self.capIsAbsolute then self.scale else 1)
 end
 
 function Stage.measure(self: any)
@@ -92,6 +121,7 @@ function Stage.measure(self: any)
 	self.hudScale.Scale = scale
 	self.windowScale.Scale = scale
 	self.topScale.Scale = scale
+	Prefs.setCapFactor(if self.capIsAbsolute then scale else 1)
 	for _, handler in self.handlers do
 		handler()
 	end
