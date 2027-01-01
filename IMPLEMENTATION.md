@@ -8,7 +8,7 @@ T01–T30 결과와 실측값은 [docs/QA_RESULTS.md](docs/QA_RESULTS.md)에 있
 | 구분 | 상태 |
 |---|---|
 | 게임 기능 01–24절 | 코드와 콘텐츠를 모두 넣었습니다. 빠진 기능은 없습니다 |
-| 자동 테스트 | 179개 통과, 실패 0개 (`docs/logs/check.txt`) |
+| 자동 테스트 | 184개 통과, 실패 0개 (`docs/logs/check.txt`) |
 | 실제 Roblox Studio 실행 | 하지 않았습니다. 이 작업 환경에는 Studio가 없습니다. 절차는 [tests/studio/README.md](tests/studio/README.md) |
 | 실제 기기 성능(T23의 30분 측정) | 하지 않았습니다. 기록 스크립트를 `tests/studio`에 넣었습니다 |
 | 소유자 계정 작업 | [docs/OWNER_SETUP.md](docs/OWNER_SETUP.md). 상품·사운드·메시 ID는 모두 0(미등록)입니다 |
@@ -71,7 +71,8 @@ T01–T30 결과와 실측값은 [docs/QA_RESULTS.md](docs/QA_RESULTS.md)에 있
 | R05-4 | 바닥 예고, 피해 숫자 없음 | `Effects/CombatView`, `Effects/Fx` | play_events |
 | R06-1 | 왕관, 현상금, 일일 한도 | `CrownService` | events "crowns and bounty" |
 | R06-2 | 연패 3·5·10 보조 | `StreakService` | events "losing streak" |
-| R06-3 | 의심 거래 기록, 단일 신호로 제재하지 않음 | `AnalyticsService`, `TradeService` | trade |
+| R06-3 | 고의 탈락, 교대 승리, 반복 송금 기록. 현상금과 거래를 그 두 사람 사이에서만 따로 30분 멈춤. 제재 없음 | `PatternService`, `CrownService` | events "falling on purpose", trade "quick repeated transfers" |
+| R06-4 | 계속 밀리는 사람에게 거점과 바위 안내 | `PatternService`, `Hud/Tutorial.lead` | events "falling on purpose", play_world "labelled as an example" |
 | R07-1 | NPC 수와 중앙 상한 표 | `BotService`, `Config.Bots` | rounds "robots fill" |
 | R07-2 | 성격, 반응, 조준 편차, 경로 | `BotBrain`, `Nav`, `BotBody` | 시뮬레이션 |
 | R07-3 | 회수전 8초 | `RoundService`, `CaptureMachine` | rounds T07, capture T07 |
@@ -86,6 +87,7 @@ T01–T30 결과와 실측값은 [docs/QA_RESULTS.md](docs/QA_RESULTS.md)에 있
 | R08-2 | 0.001C 정산, 10조 상한, 오프라인 10%·8시간 | `EconomyService`, `Balance` | economy T12, progress T11 |
 | R08-3 | 공장 8단계, 환생 10단계, 외관 소모처 | `GrowthOps`, `Decor`, `Cosmetics` | economy "rebirth", play_phone |
 | R08-4 | 손실 조작 확인창, 마지막 수익원 보존 | `Screens/Storage`, `Screens/Research`, `ItemOps` | economy "last producer" |
+| R08-5 | 돈과 수집 가운데 무엇이 성장을 막는지 1분마다 기록 | `EconomyService.growthWall` | progress "each minute the log says" |
 | R09-1 | 생산자 60종과 생산물 60종 | `Catalogs/Producers`(기획서에서 자동 생성), `assets/Producers`, `assets/Products` | catalog T10, models |
 | R09-2 | 확률표와 대기 상한 | `PrizeRules` | catalog T10 |
 | R10-1 | 별 진화, 변이 8종, 확정 연구 | `CraftOps` | economy T13, "mutation research" |
@@ -115,13 +117,14 @@ T01–T30 결과와 실측값은 [docs/QA_RESULTS.md](docs/QA_RESULTS.md)에 있
 |---|---|---|---|
 | R16-1 | 팔레트, 핵심 모델, 67종의 고유 형태와 동작 | `src/assets` | models |
 | R16-2 | 시작 카메라, 부지·레일 연출 | `CameraController`, `World/PlotView` | play_phone |
+| R16-3 | 첫 안내 동안 하늘에 뜨는 우주 고래와 "전시 예시" 표시 | `World/CenterView.showExample` | play_world "labelled as an example" |
 | R17-1 | 자산 대장과 권리 기록 | `AssetManifest`, `art/licenses/asset_register.csv` | `tools/catalog/registers.luau` |
 | R17-2 | Blender 팔레트·원점·LOD·삼각형 보고서·4stud 큐브 | `tools/blender` | `build_all.py`가 내보낸 뒤 다시 불러와 비교 |
 | R17-3 | 거리별 단순화, 생산물 48개, 저사양 입자 1/3 | `World/Animator`, `Effects/Products`, `Effects/Fx` | play_world T23(개수만) |
 | R17-4 | ID가 없을 때 절차형 대체 | `AssetAdapters` | play_world T25 |
 | R18-1 | Rojo 구조와 서비스 분리 | `default.project.json` | 빌드 |
 | R18-2 | 통신 계약, 속도 제한, 이상값 거절 | `Remotes`, `RateLimiter`, `MovementService` | network |
-| R19-1 | 임대, 직렬 큐, 재시도, 스키마 | `ProfileStore`, `ProfileSchema` | persistence T19 |
+| R19-1 | 임대, 직렬 큐, 재시도, 스키마(이전 버전 3종은 `tests/fixtures`) | `ProfileStore`, `ProfileSchema` | persistence T19 |
 | R19-2 | 라운드 저널과 중복 방지 | `RoundJournal`, `RewardService` | rounds T14 |
 | R19-3 | 종료 저장과 예산 | `Kernel.shutdown`, `SessionService` | progress T28 |
 | R20-1 | 운영 스위치, 범위 검사, 판 경계 적용 | `FlagService`, `ServerConfig` | rounds, progress |
@@ -137,9 +140,10 @@ T01–T30 결과와 실측값은 [docs/QA_RESULTS.md](docs/QA_RESULTS.md)에 있
 | R21-3 | 가격 추정 표시 없음, 조회 실패 처리 | `RobloxCommerce`, `Screens/Shop` | commerce T21 |
 | R21-4 | 라이브에서 모의 결제·QA 차단 | `MockCommerce`, `QaService`, `ServerConfig.environment` | commerce T30 |
 | R22-1 | 소개 문구와 장면 목록 | [docs/STORE_COPY.md](docs/STORE_COPY.md) | 해당 없음 |
-| R23-1 | 분석 이벤트 표, 개인정보 제외 | `AnalyticsService`, `RobloxAnalytics` | network, commerce |
+| R23-1 | 분석 이벤트 표, 개인정보 제외 | `Metrics/AnalyticsService`, `RobloxAnalytics` | network, commerce |
 | R23-2 | 서버 단위 실험 | `ServerConfig.Experiments`, `FlagService` | progress |
 | R24-1 | 점검 공지와 중단 순서 | `OpsService` | progress "planned maintenance" |
+| R24-2 | 28일 주간 강조(홈과 상점 맨 앞) | `Config.Season.Themes`, `Screens/Home`, `Screens/Shop` | play_world "each week of the season" |
 | R25 | T01–T30 | [docs/QA_RESULTS.md](docs/QA_RESULTS.md) | |
 | R26 | 소유자 작업 분리 | [docs/OWNER_SETUP.md](docs/OWNER_SETUP.md) | |
 

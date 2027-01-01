@@ -100,13 +100,26 @@ function EconomyService.step(self: any)
 	end
 end
 
--- Batches passive income into one analytics record per minute.
+-- What stands between this factory and its next rebirth: money, discoveries, both, or nothing.
+function EconomyService.growthWall(_self: any, profile: Types.Profile): (string, number)
+	local level = profile.upgrades.rebirth or 0
+	if level >= E.RebirthMax then
+		return "done", level
+	end
+	local unique, coins = Balance.rebirthNeed(level + 1)
+	local shortCoins, shortKinds = profile.coins < coins, Balance.uniqueCount(profile) < unique
+	return if shortCoins and shortKinds then "both" elseif shortCoins then "coins" elseif shortKinds then "collection" else "ready", level
+end
+
+-- Batches passive income into one analytics record per minute, and logs what holds growth back.
 function EconomyService.flushIncome(self: any)
 	for userId, meter in self.meters do
 		if meter.earned > 0 then
 			local session = self.ctx.sessions:get(userId)
 			if session then
 				self.ctx.analytics:economy(userId, "source", "coins", meter.earned, "production", session.profile.coins)
+				local cause, level = self:growthWall(session.profile)
+				self.ctx.analytics:log(userId, "growth_wall", { cause = cause, level = level })
 			end
 			meter.earned = 0
 		end

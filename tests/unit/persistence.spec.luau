@@ -1,4 +1,6 @@
 -- T19: leases, failures, migrations and "never overwrite what could not be read".
+local fs = require("@lune/fs")
+local serde = require("@lune/serde")
 local Runtime = require("../harness/Runtime")
 
 return function(t)
@@ -127,28 +129,11 @@ return function(t)
 	end)
 
 	t.test("T19 versions 1, 2 and 3 all read forward", function()
-		local rt, store, server, run = setup()
-		local Schema = rt:server("Persistence/ProfileSchema")
-		local function base()
-			return Schema.fresh(7, rt:utc(), function()
-				return "item"
-			end)
-		end
-		local one = base()
-		one.schema = 1
-		one.coins = nil
-		one.coinsMilli = 12_345_678
-		one.windows, one.appliedTrades, one.settings, one.arena, one.tickets, one.pendingUses = nil, nil, { shake = false }, nil, nil, nil
-		one.useSeq, one.roundRefs, one.legendaryWins, one.lossStreak, one.bountyPairs, one.equipped, one.entitlements = nil, nil, nil, nil, nil, nil, nil
-		one.season = { id = 1, stars = 40 }
-		local two = base()
-		two.schema = 2
-		two.coins = 50
-		two.settings = nil
-		two.tickets = nil
-		two.season = nil
-		local three = base()
-		for version, record in { one, two, three } do
+		-- Frozen records: a later change to the schema must still read what older servers saved.
+		local _, store, server, run = setup()
+		for version = 1, 3 do
+			local record = serde.decode("json", fs.readFile("tests/fixtures/profile_v" .. version .. ".json"))
+			t.eq(record.schema, version)
 			store.data["u:7"] = record
 			local session = run(function()
 				return server("S" .. version):load(7)

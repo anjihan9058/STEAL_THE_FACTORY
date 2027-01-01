@@ -1,0 +1,51 @@
+{
+  "appliedRewards": {},
+  "coinsMilli": 12345678,
+  "collection": {
+    "got:F01": true,
+    "placed:F01": true
+  },
+  "cosmetics": {},
+  "counters": {},
+  "dust": 0,
+  "flags": {},
+  "inbox": {},
+  "inventory": {
+    "item": {
+      "bound": true,
+      "catalogId": "F01",
+      "createdAt": 1798800000,
+      "favorite": false,
+      "mutation": "normal",
+      "noDust": true,
+      "source": "starter",
+      "stars": 1,
+      "uid": "item"
+    }
+  },
+  "lastSettledUtc": 1798800000,
+  "offlineRateMilli": 0,
+  "pendingTrades": {},
+  "receipts": {},
+  "revision": 0,
+  "schema": 1,
+  "season": {
+    "id": 1,
+    "stars": 40
+  },
+  "settings": {
+    "shake": false
+  },
+  "shards": {},
+  "slots": {
+    "1": "item"
+  },
+  "upgrades": {
+    "efficiency": 0,
+    "rebirth": 0,
+    "slots": 5,
+    "statue": 0,
+    "storage": 0
+  },
+  "userId": 7
+}

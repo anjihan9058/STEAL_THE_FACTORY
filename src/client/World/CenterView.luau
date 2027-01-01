@@ -10,6 +10,7 @@ local AssetAdapters = require(Prefabs.AssetAdapters)
 local Factory = require(Prefabs.ProceduralFactory)
 local Models = require(Prefabs.Models)
 local Palette = require(Prefabs.Palette)
+local Locale = require(Shared.Locale)
 local Ui = require(script.Parent.Parent.Ui.Ui)
 local Victory = require(script.Parent.Parent.Effects.Victory)
 
@@ -42,6 +43,7 @@ function CenterView.new(app: any, root: Instance)
 		craneLook = "",
 		flights = {} :: { any },
 		boss = nil :: any,
+		example = nil :: any,
 		beam = nil :: any,
 		shownCells = -1,
 		shownSeat = -1,
@@ -132,12 +134,12 @@ end
 -- Prize -------------------------------------------------------------------------------------------------
 
 -- A model scaled to fit a box and centred on its own middle.
-local function fitted(catalogId: string, mutation: string, space: number, at: CFrame): any
+local function fitted(catalogId: string, mutation: string, space: number, at: CFrame, ghost: number?): any
 	local body = Models.body(catalogId)
 	local size = body.high - body.low
-	local scale = math.min(1, space / math.max(size.X, size.Y, size.Z))
+	local scale = math.min(if ghost then 2 else 1, space / math.max(size.X, size.Y, size.Z))
 	local middle = (body.high + body.low) / 2
-	return Factory.build(Models.scaled(body, scale, -middle * scale), { mutation = if mutation ~= "normal" then mutation else nil }, at)
+	return Factory.build(Models.scaled(body, scale, -middle * scale), { mutation = if mutation ~= "normal" then mutation else nil, ghost = ghost }, at)
 end
 
 local function clearPrizes(self: any)
@@ -233,6 +235,43 @@ local function flightPoint(seat: number, u: number): (Vector3, Vector3)
 	local v = (u - 0.22) / 0.78
 	local eased = v * v * (3 - 2 * v)
 	return gate:Lerp(stop, eased), out
+end
+
+-- First visit ------------------------------------------------------------------------------------------------
+
+-- During the first steps a hologram of the space whale floats over the crane, labelled as an example.
+function CenterView.showExample(self: any, on: boolean)
+	local example = self.example
+	if on == (example ~= nil) then
+		return
+	end
+	if example then
+		self.example = nil
+		self.app.animator:remove(example.entry)
+		example.gui:Destroy()
+		return
+	end
+	-- In the sky of the first view, beside the round panel (above it on a tall screen) and sideways to this
+	-- person's factory, so the whole whale can be read at once.
+	local angle = WorldLayout.angle(self.app.state.seat or 1)
+	local right = Vector3.new(-math.cos(angle), 0, -math.sin(angle))
+	local stage = self.app.stage
+	local at = if stage.portrait
+		then Vector3.new(0, 46, 0)
+		elseif stage.height < 500 then right * 80 + Vector3.new(0, 42, 0)
+		else right * 52 + Vector3.new(0, 42, 0)
+	local rig = fitted("F57", "normal", 26, CFrame.new(at) * CFrame.Angles(0, math.rad(90) - angle, 0), 0.35)
+	local gui = Instance.new("BillboardGui")
+	gui.Name = "ExampleLabel"
+	gui.Size = UDim2.fromOffset(200, 24)
+	gui.StudsOffsetWorldSpace = Vector3.new(0, if stage.portrait then -7 else -9, 0)
+	gui.AlwaysOnTop = true
+	gui.LightInfluence = 0
+	gui.MaxDistance = 260
+	gui.Adornee = rig.parts[1]
+	gui.Parent = self.app.tagGui
+	Ui.text(gui, Locale.t("Tutorial.Example"), UDim2.fromScale(1, 1), nil, { px = 16, align = "center", bold = true, stroke = true })
+	self.example = { entry = self.app.animator:add(rig, self.folder, { always = true, reach = 40 }), gui = gui }
 end
 
 -- Raid ------------------------------------------------------------------------------------------------------
@@ -442,6 +481,7 @@ function CenterView.step(self: any, now: number, dt: number)
 	if round then
 		self:showPrizes(round)
 	end
+	self:showExample(self.app.tutorialOpen == true and not self.boss)
 	paintLights(self)
 	pulseRails(self, now)
 	local boss = state.events.boss

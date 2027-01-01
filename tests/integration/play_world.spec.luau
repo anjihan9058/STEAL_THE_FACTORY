@@ -216,6 +216,33 @@ return function(t)
 		end
 	end)
 
+	t.test("the whale over the crane is labelled as an example during the first steps only, and a beaten player gets arrows", function()
+		local play = start()
+		local app = play.app
+		local Locale = play:shared("Locale")
+		play:run(0.5)
+		local label = app.tagGui:FindFirstChild("ExampleLabel")
+		t.ok(label and app.world.center.example, "the hologram is there while the first steps are open")
+		t.eq(label:FindFirstChildWhichIsA("TextLabel").Text, Locale.t("Tutorial.Example"))
+		app.tutorial:close("skip")
+		play:run(0.5)
+		t.eq(app.world.center.example, nil)
+		t.eq(app.tagGui:FindFirstChild("ExampleLabel"), nil)
+		local function arrows()
+			local shown = 0
+			for _, arrow in app.tutorial.arrows do
+				shown += if arrow.Transparency < 1 then 1 else 0
+			end
+			return shown
+		end
+		t.eq(arrows(), 0)
+		app.state:fire("present:calmHint", { x = 0, z = -61 })
+		play:run(0.5)
+		t.ok(arrows() > 0, "arrows point the way")
+		play:run(21)
+		t.eq(arrows(), 0, "and go away again")
+	end)
+
 	t.test("T25 an approved imported model moves like the procedural one, changes detail and loses its scripts", function()
 		local play = start()
 		local Manifest = play:shared("AssetManifest")

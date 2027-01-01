@@ -33,7 +33,7 @@ Board.Arena,Arena,,,아레나,Arena
 Board.Event,Events,,,이벤트,Events
 Board.Income,My income,,,내 수익,My income
 Board.Odds,Prize odds,,,경품 확률,Prize odds
-Board.People,{humans} players · {bots} training bots,,,플레이어 {humans} · 연습 로봇 {bots},{humans} players · {bots} training bots
+Board.People,Players {humans} · Training bots {bots},,,플레이어 {humans} · 연습 로봇 {bots},Players {humans} · Training bots {bots}
 Board.Prize,Prize,,,다음 경품,Prize
 Boss.Core,Core open! Double damage for {s}s,,,코어가 열렸어요! {s}초 동안 피해 2배,Core open! Double damage for {s}s
 Boss.Lost,The crane held out. See you next time,,,크레인이 버텼어요. 다음에 다시 만나요,The crane held out. See you next time
@@ -730,6 +730,7 @@ TradeEnd.other,The trade had to close,,,거래를 계속할 수 없어 닫았어
 TradeEnd.pending,Checking the save. It will finish soon,,,저장을 확인하고 있어요. 곧 마무리돼요,Checking the save. It will finish soon
 Tutorial.BuySlot,Add a slot,,,자리 늘리기,Add a slot
 Tutorial.Done,All set! Grow your factory,,,준비 끝! 이제 내 공장을 키워 보세요,All set! Grow your factory
+Tutorial.Example,Display only,,,전시 예시,Display only
 Tutorial.Skip,Skip,,,건너뛰기,Skip
 Tutorial.Skipped,The practice gift stays at your lever,,,연습 레버 선물은 언제든 받을 수 있어요,The practice gift stays at your lever
 Tutorial.capture,Hold the lever for 10 seconds in total,,,"레버를 잡고

@@ -17,6 +17,7 @@ local ALLOWED = {
 	join_next = { "elapsed", "lastPlace" },
 	economy_source = { "currency", "amount", "category", "balanceBand" },
 	economy_sink = { "currency", "amount", "category", "balanceBand" },
+	growth_wall = { "cause", "level" },
 	trade_state = { "stage", "ageBand", "errorCode" },
 	shop_open = { "sku", "entry", "experiment" },
 	shop_preview = { "sku", "entry", "experiment" },

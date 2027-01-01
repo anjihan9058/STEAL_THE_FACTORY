@@ -1,0 +1,56 @@
+{
+  "appliedRewards": {},
+  "appliedTrades": {},
+  "arena": {},
+  "bountyPairs": {},
+  "coins": 50,
+  "coinsMilli": 0,
+  "collection": {
+    "got:F01": true,
+    "placed:F01": true
+  },
+  "cosmetics": {},
+  "counters": {},
+  "dust": 0,
+  "entitlements": {},
+  "equipped": {},
+  "flags": {},
+  "inbox": {},
+  "inventory": {
+    "item": {
+      "bound": true,
+      "catalogId": "F01",
+      "createdAt": 1798800000,
+      "favorite": false,
+      "mutation": "normal",
+      "noDust": true,
+      "source": "starter",
+      "stars": 1,
+      "uid": "item"
+    }
+  },
+  "lastSettledUtc": 1798800000,
+  "legendaryWins": {},
+  "lossStreak": 0,
+  "offlineRateMilli": 0,
+  "pendingTrades": {},
+  "pendingUses": {},
+  "receipts": {},
+  "revision": 0,
+  "roundRefs": {},
+  "schema": 2,
+  "shards": {},
+  "slots": {
+    "1": "item"
+  },
+  "upgrades": {
+    "efficiency": 0,
+    "rebirth": 0,
+    "slots": 5,
+    "statue": 0,
+    "storage": 0
+  },
+  "useSeq": 0,
+  "userId": 7,
+  "windows": {}
+}

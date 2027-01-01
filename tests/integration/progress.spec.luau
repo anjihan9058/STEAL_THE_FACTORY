@@ -126,6 +126,32 @@ return function(t)
 		t.code(g:manage(101, "sortPreset", { amount = 1, value = "rate" }), "not_owned")
 	end)
 
+	t.test("each minute the log says whether money or discoveries hold growth back", function()
+		local g = solo()
+		local ItemOps = g.rt:server("Domain/ItemOps")
+		local Catalogs = g.rt:shared("Catalogs")
+		local profile = g:profile(101)
+		local function cause()
+			g:run(61)
+			local last = nil
+			for _, event in g.events do
+				if event.name == "growth_wall" then
+					last = event.fields.cause
+				end
+			end
+			return last
+		end
+		t.eq(cause(), "both")
+		profile.coins = 5_000_000
+		t.eq(cause(), "collection")
+		for index = 1, 12 do
+			ItemOps.discover(profile, { catalogId = Catalogs.Producers[index].id, stars = 1, mutation = "normal" })
+		end
+		t.eq(cause(), "ready")
+		profile.coins = 0
+		t.eq(cause(), "coins")
+	end)
+
 	t.test("a confirmation made against an old inventory is refused", function()
 		local g = solo()
 		g:profile(101).coins = 50_000
