@@ -160,6 +160,14 @@ function RoundService.startContest(self: any, now: number)
 		mode = if round.kind == "everyone" then "everyone" else "single",
 		goalMs = round.goalMs,
 	}, round.kind ~= "chaos")
+	if round.kind == "everyone" then
+		-- Listing everybody now keeps the contest open until the last person has had their chance.
+		for _, actor in self.ctx.actors do
+			if actor.kind == "human" and actor.ready then
+				self.ctx.capture:enter(actor)
+			end
+		end
+	end
 	round.nextChaosAt = now
 	self:setState("Contest", now, R.ContestMs)
 	self.ctx.streaks:openingAid()
@@ -422,8 +430,8 @@ function RoundService.step(self: any, now: number, dt: number)
 		end
 	elseif state == "Contest" or state == "Recovery" then
 		if state == "Contest" then
-			noteHumans(self)
 			swapChaosWeapons(self, now)
+			noteHumans(self)
 		end
 		local events = self.ctx.capture:step(now, dt)
 		local machine: CaptureMachine.CaptureMachine = self.ctx.capture.machine

@@ -5,7 +5,7 @@ local Knock = {}
 
 -- A push starts at full speed and fades; total travel is speed * Tau.
 Knock.Tau = 0.28
-Knock.Stop = 1.5
+Knock.Stop = 0.25
 
 function Knock.decay(vx: number, vz: number, dt: number): (number, number)
 	local keep = math.exp(-dt / Knock.Tau)

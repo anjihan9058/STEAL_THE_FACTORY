@@ -208,12 +208,12 @@ function CaptureMachine.startHold(self: any, id: string, pad: number, now: numbe
 	if not env.active(id) or not env.canHold(id) then
 		return false, "out_of_reach"
 	end
-	if self.holds.holds[id] then
-		self.holds:keep(id, stamp(self, now))
-		return true, nil
-	end
+	-- A new press always starts a new second, so a lost release can never be turned into hold time.
+	local pressed = self.holds.holds[id] ~= nil
 	self.holds:start(id, pad, stamp(self, now))
-	push(self, { kind = "holdStart", id = id, at = self.t })
+	if not pressed then
+		push(self, { kind = "holdStart", id = id, at = self.t })
+	end
 	return true, nil
 end
 

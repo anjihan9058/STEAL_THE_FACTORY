@@ -22,7 +22,7 @@ end
 Remotes.ManageOps = {
 	"place", "unplace", "buySlot", "buyEfficiency", "buyStorage", "directCraft", "shardCraft", "recipeCraft", "evolve", "mutate",
 	"recycle", "recycleInbox", "claimInbox", "favorite", "buyShards", "rebirth", "track", "craftGoal", "buyCosmetic", "equip",
-	"setting", "practice", "recall", "recallCancel", "arenaLoadout", "arenaJoin", "arenaLeave", "arenaWatch", "ticketUse",
+	"setting", "recall", "recallCancel", "arenaLoadout", "arenaJoin", "arenaLeave", "arenaWatch", "ticketUse",
 	"promptSku", "shopOpen", "shopPreview", "sortPreset", "ranking", "gearChoice", "tutorial", "ready", "qa",
 } :: { string }
 

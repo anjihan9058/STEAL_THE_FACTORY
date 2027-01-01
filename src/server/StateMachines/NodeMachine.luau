@@ -56,10 +56,6 @@ function NodeMachine.startHold(self: any, id: string, now: number, can: boolean)
 	if not can then
 		return false, "out_of_reach"
 	end
-	if self.holds.holds[id] then
-		self.holds:keep(id, stamp(self, now))
-		return true, nil
-	end
 	if self.phase == "open" then
 		self.phase = "contest"
 		self.startedAt = self.t
