@@ -125,8 +125,10 @@ end
 
 export type Mark = "heart" | "lock" | "home" | "check" | "swap" | nil
 
-function Cards.fill(card: any, item: Shown, options: { selected: boolean?, mark: Mark, count: number?, faded: boolean?, hideRate: boolean?, rateText: string? }?)
-	local o = options or {}
+export type FillOptions = { selected: boolean?, mark: Mark, count: number?, faded: boolean?, hideRate: boolean?, rateText: string? }
+
+function Cards.fill(card: any, item: Shown, options: FillOptions?)
+	local o: FillOptions = options or {}
 	local producer = Catalogs.producer(item.catalogId)
 	local tier = if producer then producer.tier else "common"
 	Ui.setPicture(card.view, "producer", item.catalogId, item.mutation)

@@ -17,7 +17,7 @@ function Notices.new(app: any)
 	local self = setmetatable({
 		app = app,
 		toasts = {} :: { any },
-		list = Ui.box(stage.hud, UDim2.fromOffset(340, 120), UDim2.new(0.5, 0, 0, 132), Vector2.new(0.5, 0)),
+		list = Ui.box(stage.top, UDim2.fromOffset(340, 120), UDim2.new(0.5, 0, 0, 132), Vector2.new(0.5, 0)),
 		banner = nil :: any,
 		bannerToken = 0,
 		caption = nil :: any,

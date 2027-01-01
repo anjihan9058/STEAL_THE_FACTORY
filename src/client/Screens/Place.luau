@@ -55,7 +55,7 @@ return function(app: any, body: Frame, window: any)
 		end)
 	end
 
-	local grid
+	local grid: any = nil
 	grid = Ui.grid(left, UDim2.fromScale(1, 1), nil, Vector2.new(104, 126), 6, function()
 		local card = Cards.item(function(card: any)
 			local picked = card.slot

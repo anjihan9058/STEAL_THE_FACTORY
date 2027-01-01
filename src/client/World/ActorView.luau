@@ -458,7 +458,8 @@ local function placeWeapon(self: any, view: View)
 	end
 	local actor = self.app.state.actors[tostring(view.seat)]
 	local scale = if actor and actor.giant then 1.4 else 1
-	weapon.rig.origin = if hand and not view.hidden then hand * GRIP * CFrame.new(0, 0, -(scale - 1)) else AWAY
+	local held: CFrame = hand or AWAY
+	weapon.rig.origin = if hand and not view.hidden then held * GRIP * CFrame.new(0, 0, -(scale - 1)) else AWAY
 end
 
 -- Bubbles, ice and similar shapes that follow someone for as long as the server says the state lasts.

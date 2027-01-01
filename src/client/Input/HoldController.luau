@@ -20,7 +20,7 @@ export type Target = {
 	label: string,
 }
 
-local DESK, KIOSK = Vector2.new(-22, 19), Vector2.new(22, 19)
+local STATIONS: { [string]: Vector2 } = { desk = Vector2.new(-22, 19), kiosk = Vector2.new(22, 19) }
 local STATION_REACH = 7
 
 function HoldController.new(app: any)
@@ -121,7 +121,7 @@ function HoldController.find(self: any): Target?
 			return { kind = "mine", id = "mine:" .. rock, index = rock, needMs = Config.Mine.HoldMs, ready = ready, label = if ready then "Hold.Mine" else "Hold.MineEmpty" }
 		end
 	end
-	for kind, offset in { desk = DESK, kiosk = KIOSK } do
+	for kind, offset in STATIONS do
 		local x, z = WorldLayout.plotPoint(seat, offset.X, offset.Y)
 		if planar(at.X, at.Z, x, z) <= STATION_REACH then
 			return { kind = kind, id = kind, index = 1, needMs = 0, ready = true, label = if kind == "desk" then "Hold.Desk" else "Hold.Kiosk" }

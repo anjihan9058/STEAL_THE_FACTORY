@@ -90,8 +90,9 @@ function Fx.step(self: any, now: number, parts: { BasePart }, frames: { CFrame }
 			table.insert(parts, entry.part)
 			table.insert(frames, HIDDEN)
 			table.insert(self.free, entry.part)
-			if entry.done then
-				entry.done()
+			local done = entry.done :: (() -> ())?
+			if done then
+				done()
 			end
 		else
 			local frame = entry.update(entry.part, math.max(0, u), now - entry.born)

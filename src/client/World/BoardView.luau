@@ -28,7 +28,7 @@ end
 
 function BoardView.new(app: any, root: Instance)
 	local boards = root:WaitForChild("Boards")
-	local self = setmetatable({ app = app, faces = {} :: { [string]: { any } }, rows = {} :: any, stepAt = 0, rankAt = 0 }, BoardView)
+	local self = setmetatable({ app = app, faces = {} :: { [string]: { any } }, stepAt = 0 }, BoardView)
 	for _, name in { "Prize", "Odds", "Ranking", "Event" } do
 		local part = boards:WaitForChild("Board" .. name) :: BasePart
 		self.faces[name] = {}
@@ -100,22 +100,15 @@ function BoardView.step(self: any, now: number)
 	table.insert(eventRows, { Locale.t("Board.Arena"), Format.clock(events.arenaIn or 0) })
 	table.insert(eventRows, { Locale.t("Board.People", { humans = state.humans, bots = state.bots }), "" })
 	fill(self, "Event", Locale.t("Board.Event"), eventRows)
-	self:ranking(now)
+	self:ranking()
 end
 
--- The ranking board refreshes every five minutes, like the server cache.
-function BoardView.ranking(self: any, now: number)
-	if now >= self.rankAt and self.app.state.ready then
-		self.rankAt = now + 300
-		self.app.net:manage("ranking", { key = "wins" }, function(ok: boolean, _code: string?, data: any)
-			if ok and data then
-				self.rows = data.rows
-			end
-		end)
-	end
+-- The wins ranking, five lines.
+function BoardView.ranking(self: any)
+	local known = self.app.rankings:get("wins") or {}
 	local rows = {}
 	for index = 1, 5 do
-		local row = self.rows[index]
+		local row = known[index]
 		if row then
 			table.insert(rows, { index .. ". " .. self.app.names:get(row.userId), Format.group(row.score) })
 		end

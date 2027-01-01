@@ -65,7 +65,8 @@ function Manager.new(app: any)
 			if self.dirty and self.current.refresh then
 				self.dirty = false
 				self:headline()
-				self.current.refresh()
+				local refresh = self.current.refresh :: () -> ()
+				refresh()
 			end
 			if now >= self.tickAt then
 				self.tickAt = now + 0.25
@@ -89,8 +90,9 @@ function Manager.top(self: any): string?
 end
 
 local function tear(self: any)
-	if self.current and self.current.close then
-		self.current.close()
+	local close = (if self.current then self.current.close else nil) :: (() -> ())?
+	if close then
+		close()
 	end
 	self.current = nil
 	if self.window then
@@ -166,8 +168,9 @@ local function build(self: any)
 	self.current = draw(self.app, body, window)
 	self.dirty = false
 	self.openedAt = os.clock()
-	if self.current.refresh then
-		self.current.refresh()
+	local refresh = self.current.refresh :: (() -> ())?
+	if refresh then
+		refresh()
 	end
 	if self.app.input and self.app.input.kind == "gamepad" then
 		Ui.focus(body)

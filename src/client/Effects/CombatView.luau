@@ -62,7 +62,7 @@ Shots.W10 = function(app, _weapon, from, aim, reach, color)
 	app.fx:tracer(from, from + aim * reach, color, 1.4, 0.18)
 	app.fx:ring(from + aim * reach - CHEST, 3, color, 0.3)
 end
-Shots.W11 = function(app, _weapon, from, aim, reach, color)
+Shots.W11 = function(app: any, _weapon: any, from: Vector3, aim: Vector3, reach: number, color: Color3)
 	app.fx:tracer(from, from + aim * reach, color, 0.35, 0.3)
 	app.fx:ring(from - CHEST, 3.6, color, 0.5)
 	app.fx:ring(from + aim * reach - CHEST, 3.6, color, 0.5)
@@ -216,8 +216,7 @@ function CombatView.recall(self: any, a: any)
 			end
 		end
 	end
-	table.insert(links, self.app.state:on("present:recallEnd", stop))
-	table.insert(links, self.app.state:on("present:recallDone", stop))
+	links = { self.app.state:on("present:recallEnd", stop), self.app.state:on("present:recallDone", stop) }
 	self.app.fx:spawn({ shape = Enum.PartType.Cylinder, size = Vector3.new(1, 5, 5), color = Theme.Cyan, alpha = 0.6 }, seconds, function(part: Part, u: number): CFrame?
 		local spot = self.app.actors:spot(a.seat)
 		if stopped or not spot then

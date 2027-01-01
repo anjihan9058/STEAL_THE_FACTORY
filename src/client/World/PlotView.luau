@@ -12,7 +12,6 @@ local Locale = require(Shared.Locale)
 local AssetAdapters = require(Prefabs.AssetAdapters)
 local Factory = require(Prefabs.ProceduralFactory)
 local Models = require(Prefabs.Models)
-local Palette = require(Prefabs.Palette)
 local Ui = require(script.Parent.Parent.Ui.Ui)
 local Prefs = require(script.Parent.Parent.Accessibility.Prefs)
 
@@ -305,9 +304,11 @@ local function fillSlot(self: any, slot: number, item: any, arriving: boolean)
 	clearSlot(self, slot)
 	local frame = slotFrame(self, slot)
 	local rig = AssetAdapters.build("producer", item.c, { mutation = if item.m ~= "normal" then item.m else nil, seat = Ui.seatColor(self.seat) }, frame)
-	local held = { item = item, rig = rig, entry = self.app.animator:add(rig, self.folder), stars = {} }
+	local stars: { any } = {}
+	local held = { item = item, rig = rig, entry = self.app.animator:add(rig, self.folder), stars = stars }
 	for star = 2, item.s do
-		table.insert(held.stars, self.app.animator:add(AssetAdapters.build("decor", "star_" .. star, nil, frame), self.folder))
+		local entry = self.app.animator:add(AssetAdapters.build("decor", "star_" .. star, nil, frame), self.folder)
+		table.insert(stars, entry)
 	end
 	if arriving then
 		Factory.arrive(rig, os.clock())
@@ -336,8 +337,9 @@ local function paintSky(self: any)
 	self.shown.sky = key
 	self.app.animator:remove(self.sky)
 	self.sky = nil
-	if self.skyWatch then
-		self.skyWatch()
+	local stopWatch = self.skyWatch :: (() -> ())?
+	if stopWatch then
+		stopWatch()
 		self.skyWatch = nil
 	end
 	if best then

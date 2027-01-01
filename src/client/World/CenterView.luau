@@ -103,8 +103,9 @@ function CenterView.paintCrane(self: any, id: string)
 	end
 	self.craneLook = id
 	self.app.animator:remove(self.hub)
-	if self.hubWatch then
-		self.hubWatch()
+	local stopWatch = self.hubWatch :: (() -> ())?
+	if stopWatch then
+		stopWatch()
 	end
 	local cosmetic = Catalogs.Cosmetics.get(id) or Catalogs.Cosmetics.get("crane_classic")
 	local rig = AssetAdapters.build("landmark", "Hub01", nil, CFrame.new())

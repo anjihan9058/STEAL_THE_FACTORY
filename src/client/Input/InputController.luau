@@ -18,6 +18,7 @@ InputController.Keys = {
 	[Enum.KeyCode.H] = "recall",
 	[Enum.KeyCode.Tab] = "menu",
 	[Enum.KeyCode.Escape] = "back",
+	[Enum.KeyCode.Backspace] = "back",
 	[Enum.KeyCode.ButtonR2] = "attack",
 	[Enum.KeyCode.ButtonR1] = "weapon",
 	[Enum.KeyCode.ButtonX] = "hold",

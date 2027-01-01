@@ -36,6 +36,7 @@ function Stage.new(app: any)
 		app = app,
 		hudGui = screen("STFHud", 5, playerGui),
 		windowGui = screen("STFWindows", 20, playerGui),
+		topGui = screen("STFTop", 30, playerGui),
 		tagGui = nil :: any,
 		width = 900,
 		height = 430,
@@ -55,8 +56,13 @@ function Stage.new(app: any)
 	self.windows = Ui.box(self.windowGui, UDim2.fromScale(1, 1))
 	self.windows.Name = "Windows"
 	self.windowScale = Ui.make("UIScale", { Scale = 1 }, self.windows)
+	-- Short messages and small questions stay readable above an open window.
+	self.top = Ui.box(self.topGui, UDim2.fromScale(1, 1))
+	self.top.Name = "Top"
+	self.topScale = Ui.make("UIScale", { Scale = 1 }, self.top)
 	Prefs.watchText(self.hud)
 	Prefs.watchText(self.windows)
+	Prefs.watchText(self.top)
 	Prefs.watchText(tags)
 	self.hudGui:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
 		self:measure()
@@ -80,11 +86,12 @@ function Stage.measure(self: any)
 	self.width, self.height = size.X / scale, size.Y / scale
 	self.portrait = size.Y > size.X
 	self.topInset = math.max(36, inset.Y) / scale
-	for _, target in { self.hud, self.windows } do
+	for _, target in { self.hud, self.windows, self.top } do
 		target.Size = UDim2.fromScale(1 / scale, 1 / scale)
 	end
 	self.hudScale.Scale = scale
 	self.windowScale.Scale = scale
+	self.topScale.Scale = scale
 	for _, handler in self.handlers do
 		handler()
 	end

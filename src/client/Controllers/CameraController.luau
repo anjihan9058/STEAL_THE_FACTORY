@@ -18,6 +18,7 @@ function CameraController.new(app: any)
 		shakeLeft = 0,
 		shakePower = 0,
 		checkAt = 0,
+		looking = nil :: any,
 		bulky = {} :: { { center: Vector3, radius: number, fade: (number) -> () } },
 	}, CameraController)
 	local camera = Workspace.CurrentCamera
@@ -45,6 +46,23 @@ function CameraController.frameStart(self: any)
 	local away = if out.Magnitude > 1 then out.Unit else Vector3.new(0, 0, 1)
 	local eye = feet + away * 13 + Vector3.new(0, CameraController.IntroHeight, 0)
 	camera.CFrame = CFrame.lookAt(eye, feet + Vector3.new(0, 4.5, 0) - away * 6)
+end
+
+-- Shows one place for a few seconds. Returns a function that ends it early.
+function CameraController.look(self: any, from: Vector3, at: Vector3, seconds: number): () -> ()
+	local camera = Workspace.CurrentCamera
+	local token = {}
+	self.looking = token
+	camera.CameraType = Enum.CameraType.Scriptable
+	camera.CFrame = CFrame.lookAt(from, at)
+	local function stop()
+		if self.looking == token then
+			self.looking = nil
+			camera.CameraType = Enum.CameraType.Custom
+		end
+	end
+	task.delay(seconds, stop)
+	return stop
 end
 
 function CameraController.shake(self: any, power: number, seconds: number)

@@ -26,17 +26,18 @@ function NodeView.new(app: any, root: Instance)
 	local folder = Instance.new("Folder")
 	folder.Name = "NodeView"
 	folder.Parent = app.worldFolder
+	local turn: number = (root:GetAttribute("NodeTurn") :: number?) or 0
 	local self = setmetatable({
 		app = app,
 		root = root,
 		folder = folder,
 		nodes = {} :: { any },
-		turn = root:GetAttribute("NodeTurn") or 0,
+		turn = turn,
 		coins = {} :: { [number]: { x: number, z: number, born: number } },
 		stepAt = 0,
 	}, NodeView)
 	for index = 1, 3 do
-		local rig = AssetAdapters.build("landmark", "Node" .. index, nil, frameFor(index, self.turn))
+		local rig = AssetAdapters.build("landmark", "Node" .. index, nil, frameFor(index, turn))
 		local entry = app.animator:add(rig, folder, { reach = 20 })
 		local gui = Instance.new("BillboardGui")
 		gui.Name = "NodeLabel" .. index
@@ -57,7 +58,7 @@ function NodeView.new(app: any, root: Instance)
 		}
 	end
 	root:GetAttributeChangedSignal("NodeTurn"):Connect(function()
-		self:rotate(root:GetAttribute("NodeTurn") or 0)
+		self:rotate((root:GetAttribute("NodeTurn") :: number?) or 0)
 	end)
 	local state = app.state
 	state:on("present:coinDrop", function(a: any)
@@ -70,7 +71,7 @@ function NodeView.new(app: any, root: Instance)
 		self.coins = {}
 	end)
 	state:on("present:nodeWon", function(a: any)
-		local x, z = WorldLayout.node(a.node, self.turn)
+		local x, z = WorldLayout.node(a.node, self.turn :: number)
 		app.fx:ring(Vector3.new(x, 0.3, z), Config.Nodes.KeepRadius, Ui.seatColor(a.seat), 0.7)
 		app.fx:burst(Vector3.new(x, 4, z), { Ui.seatColor(a.seat), Theme.Brass }, 20, 9)
 	end)

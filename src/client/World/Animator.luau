@@ -36,8 +36,10 @@ function Animator.new()
 	return self
 end
 
-function Animator.add(self: any, rig: Factory.Rig, parent: Instance?, options: { reach: number?, always: boolean? }?): Entry
-	local o = options or {}
+export type AddOptions = { reach: number?, always: boolean? }
+
+function Animator.add(self: any, rig: Factory.Rig, parent: Instance?, options: AddOptions?): Entry
+	local o: AddOptions = options or {}
 	local entry: Entry = { rig = rig, reach = o.reach or 0, always = o.always == true, dead = false }
 	table.insert(self.entries, entry)
 	rig.model.Parent = parent

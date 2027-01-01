@@ -45,7 +45,7 @@ end
 
 -- Mirrors the server's allowance so a fast clicker is slowed here instead of being dropped there.
 local function take(self: any, name: string): boolean
-	local rate = Config.Net.PerSecond[name] or 4
+	local rate = (Config.Net.PerSecond :: { [string]: number })[name] or 4
 	local full = rate * Config.Net.BurstSeconds * 0.9
 	local now = os.clock()
 	local bucket = self.tokens[name]
@@ -162,11 +162,13 @@ function Network.step(self: any)
 		if entry.sentAt > 0 and now - entry.sentAt > ANSWER_WAIT * entry.tries and not table.find(self.queue, id) then
 			if entry.tries >= MAX_TRIES then
 				self.pending[id] = nil
-				if self.onDropped then
-					self.onDropped(entry.op)
+				local dropped = self.onDropped :: ((string) -> ())?
+				if dropped then
+					dropped(entry.op)
 				end
-				if entry.done then
-					entry.done(false, "no_answer", nil)
+				local done = entry.done :: ((boolean, string?, any) -> ())?
+				if done then
+					done(false, "no_answer", nil)
 				end
 			else
 				table.insert(self.queue, id)
