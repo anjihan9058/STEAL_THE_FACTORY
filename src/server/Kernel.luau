@@ -33,6 +33,7 @@ local RoundService = require(Services.RoundService)
 local RewardService = require(Services.RewardService)
 local StreakService = require(Services.StreakService)
 local CrownService = require(Services.CrownService)
+local PatternService = require(Services.PatternService)
 local BotService = require(Services.BotService)
 local NodeService = require(Services.NodeService)
 local EventService = require(Services.EventService)
@@ -112,6 +113,7 @@ local function makeHooks(ctx: any): any
 	end
 
 	function hooks.hurt(attacker: Actor, target: Actor, _dealt: number)
+		ctx.patterns:hurt(attacker, target)
 		if ctx.capture.machine and ctx.capture.machine.mode ~= "recovery" then
 			ctx.capture:tallyOf(attacker.actorId).dealt = true
 		end
@@ -121,6 +123,7 @@ local function makeHooks(ctx: any): any
 	end
 
 	function hooks.down(actor: Actor, by: Actor?)
+		ctx.patterns:down(actor, by)
 		if actor.userId and by then
 			ctx.net:presentTo(actor.userId, "youDown", { by = by.name, seat = by.seatId })
 		end
@@ -298,6 +301,7 @@ function Kernel.new(ports: Ports)
 	ctx.rewards = RewardService.new(ctx)
 	ctx.streaks = StreakService.new(ctx)
 	ctx.crowns = CrownService.new(ctx)
+	ctx.patterns = PatternService.new(ctx)
 	ctx.bots = BotService.new(ctx)
 	ctx.nodes = NodeService.new(ctx)
 	ctx.events = EventService.new(ctx)
@@ -400,6 +404,7 @@ function Kernel.playerRemoving(self: any, userId: number): boolean
 	ctx.trade:playerLeft(userId)
 	ctx.arena:leave(userId)
 	ctx.crowns:forget(userId)
+	ctx.patterns:forget(userId)
 	ctx.plots:vacate(userId, now)
 	self.limits[userId] = nil
 	local session = ctx.sessions:get(userId)

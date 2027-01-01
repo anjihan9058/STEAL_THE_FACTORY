@@ -82,6 +82,12 @@ function State.utcNow(self: any): number
 	return self.utc + (os.clock() - self.utcAt)
 end
 
+-- Week 1 to 4 of the season, for the highlight on the factory menu.
+function State.themeWeek(self: any): number
+	local limits = self.parts.limits
+	return Balance.themeWeek(if limits and limits.seasonEnds then limits.seasonEnds - self:utcNow() else 0)
+end
+
 -- Streams -------------------------------------------------------------------------------------
 
 function State.applyRound(self: any, delta: any)

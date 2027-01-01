@@ -3,6 +3,7 @@
 
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local Catalogs = require(Shared.Catalogs)
+local Config = require(Shared.Config)
 local Skus = require(Shared.Catalogs.Skus)
 local Format = require(Shared.Format)
 local Locale = require(Shared.Locale)
@@ -20,6 +21,7 @@ return function(app: any, body: Frame, window: any)
 	local args = window.args
 	local chosen: string? = args.key
 	local picks: { string } = args.picks or {}
+	local weekly = Config.Season.Themes[state:themeWeek()].skus
 	local rows: { [string]: any } = {}
 	local loading = true
 	local redraw: () -> ()
@@ -78,6 +80,9 @@ return function(app: any, body: Frame, window: any)
 			Ui.text(row, Locale.pick(sku.detailKo, sku.detailEn), UDim2.new(1, -196, 0, 24), UDim2.fromOffset(76, 47), { px = 12, color = Theme.Muted, body = true, valign = "top" })
 		else
 			Ui.text(row, Locale.pick(sku.detailKo, sku.detailEn), UDim2.new(1, -196, 0, 38), UDim2.fromOffset(76, 31), { px = 13, color = Theme.Muted, body = true, valign = "top" })
+		end
+		if table.find(weekly, key) then
+			Ui.text(row, Locale.t("Home.Week"), UDim2.fromOffset(104, 16), UDim2.new(1, -10, 0, 4), { px = 12, align = "right", bold = true, anchor = Vector2.new(1, 0), color = Theme.Mint })
 		end
 		local text, live = priceText(key)
 		Ui.text(row, text, UDim2.fromOffset(104, 40), UDim2.new(1, -10, 0, 18), { px = 15, align = "right", bold = true, anchor = Vector2.new(1, 0), color = if owns(key) then Theme.Mint elseif live then Theme.Brass else Theme.Muted })

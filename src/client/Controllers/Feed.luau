@@ -99,6 +99,10 @@ function Feed.start(app: any)
 			app.toast.code(a.code)
 		end
 	end)
+	state:on("present:calmHint", function(a: any)
+		app.toast.show(Locale.t("Hint.Calm"), "plain")
+		app.tutorial:lead(Vector3.new(a.x, 0, a.z), 20)
+	end)
 	state:on("present:recallDone", function(a: any)
 		if a.seat == state.seat then
 			app.sound:play("arrive", 0.6)

@@ -39,10 +39,10 @@ if(p.a>0){mat.transparent=true;mat.opacity=1-p.a;mat.depthWrite=false}
 const mesh=new T.Mesh(geo[p.s],mat);const q=p.m;const M=new T.Matrix4().set(q[3],q[4],q[5],q[0],q[6],q[7],q[8],q[1],q[9],q[10],q[11],q[2],0,0,0,1);
 M.multiply(new T.Matrix4().makeScale(...p.z));mesh.matrixAutoUpdate=false;mesh.matrix.copy(M);s.add(mesh);}
 const lo=new T.Vector3(...m.low),hi=new T.Vector3(...m.high),mid=lo.clone().add(hi).multiplyScalar(.5),size=hi.clone().sub(lo).length();
-const cam=new T.PerspectiveCamera(26,1,.1,500);const y=${yaw}*Math.PI/180,pi=${pitch}*Math.PI/180,dist=size*1.95;
+const cam=new T.PerspectiveCamera(26,1,.1,500);const y=${yaw}*Math.PI/180,pi=${pitch}*Math.PI/180,dist=size*${Number(process.env.REACH || 1.95)};
 cam.position.set(mid.x+Math.sin(y)*Math.cos(pi)*dist,mid.y+Math.sin(pi)*dist,mid.z-Math.cos(y)*Math.cos(pi)*dist);cam.lookAt(mid);
 const x=(i%cols)*cell,yy=H-(Math.floor(i/cols)+1)*cell;r.setViewport(x,yy,cell,cell);r.setScissor(x,yy,cell,cell);r.render(s,cam);
-const e=document.createElement('div');e.textContent=m.id;e.style.cssText='position:absolute;font:bold 14px sans-serif;color:#17283b;left:'+(x+6)+'px;top:'+(Math.floor(i/cols)*cell+4)+'px';document.body.append(e);});
+if(${process.env.LABELS === '0'})return;const e=document.createElement('div');e.textContent=m.id;e.style.cssText='position:absolute;font:bold 14px sans-serif;color:#17283b;left:'+(x+6)+'px;top:'+(Math.floor(i/cols)*cell+4)+'px';document.body.append(e);});
 window.done=true;
 </script>`;
 const server = http.createServer((q, s) => {

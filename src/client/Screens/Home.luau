@@ -28,9 +28,11 @@ local TILES = {
 return function(app: any, body: Frame, window: any)
 	local state = app.state
 	local strip = Ui.panel(body, UDim2.new(1, 0, 0, 62), nil, Theme.InkSoft, 0, 12)
+	-- On wide screens the weekly highlight shares the strip, so the tiles keep their height.
+	local share = if window.portrait then 0.25 else 0.165
 	local facts = {}
 	for index, glyph in { "chart", "home", "book", "box" } do
-		local cell = Ui.box(strip, UDim2.new(0.25, 0, 1, 0), UDim2.fromScale((index - 1) * 0.25, 0))
+		local cell = Ui.box(strip, UDim2.new(share, 0, 1, 0), UDim2.fromScale((index - 1) * share, 0))
 		Ui.Glyph.draw(glyph, Theme.Mint, { Size = UDim2.fromOffset(18, 18), Position = UDim2.fromOffset(10, 9), Parent = cell })
 		facts[index] = {
 			name = Ui.text(cell, "", UDim2.new(1, -40, 0, 18), UDim2.fromOffset(34, 9), { px = 13, color = Theme.Muted }),
@@ -39,7 +41,20 @@ return function(app: any, body: Frame, window: any)
 	end
 	local columns = if window.portrait then 3 else 4
 	local rows = math.ceil(#TILES / columns)
-	local top = 70
+	local week = state:themeWeek()
+	local theme = Config.Season.Themes[week]
+	local banner = Ui.button(if window.portrait then body else strip, "", if window.portrait then UDim2.new(1, 0, 0, 54) else UDim2.new(1 - share * 4, -12, 1, -12), if window.portrait then UDim2.fromOffset(0, 68) else UDim2.new(share * 4, 6, 0, 6), {
+		style = "primary",
+		onTap = function()
+			app.screens:open(theme.screen, table.clone(theme.args))
+		end,
+	})
+	banner.Name = "WeekTheme"
+	local ink = Theme.Buttons.primary.text
+	Ui.Glyph.draw(theme.glyph, ink, { Size = UDim2.fromOffset(24, 24), Position = UDim2.new(0, 10, 0.5, -12), Parent = banner, ZIndex = 3 })
+	Ui.text(banner, Locale.t("Home.Week"), UDim2.new(1, -52, 0, 16), UDim2.fromOffset(44, if window.portrait then 8 else 5), { px = 12, bold = true, color = ink, z = 3 })
+	Ui.text(banner, Locale.t("Theme." .. week), UDim2.new(1, -52, 0, 20), UDim2.fromOffset(44, if window.portrait then 25 else 22), { px = 15, bold = true, color = ink, z = 3 })
+	local top = if window.portrait then 128 else 70
 	local cell = math.min(108, math.floor((window.height - top) / rows))
 	local dots: { [string]: TextLabel } = {}
 	for index, tile in TILES do

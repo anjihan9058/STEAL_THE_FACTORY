@@ -1,0 +1,5 @@
+id,file_prefix,class,target_triangles,lod0,lod1,lod2,lod0_meshes,joints,size_x,size_y,size_z,lowest_point_y,checks
+F43,F043B_01,flagship,7000,5008,2004,988,8,7,8.71,9.07,8.66,0.05,ok
+F57,F057B_01,flagship,7000,4952,1784,468,19,12,12.47,7.8,16.9,-0.463,ok
+F58,F058B_01,flagship,7000,3988,1060,1000,10,8,8.46,7.97,7.7,0.5,ok
+F60,F060B_01,flagship,7000,5552,1536,672,17,13,14.36,7.6,19.01,0.65,ok

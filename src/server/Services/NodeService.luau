@@ -66,6 +66,25 @@ function NodeService.zoneAt(self: any, x: number, z: number): number?
 	return nil
 end
 
+-- The outpost nearest to where this person comes back, for the "earn somewhere calmer" hint.
+function NodeService.calmSpot(self: any, actor: Actor): (number?, number?)
+	if self.paused then
+		return nil, nil
+	end
+	local fromX, fromZ = WorldLayout.respawn(actor.seatId)
+	local bestX: number?, bestZ: number?, best = nil, nil, math.huge
+	for _, node in self.nodes do
+		if node.machine and node.machine.phase ~= "done" then
+			local x, z = self:position(node.index)
+			local gap = (x - fromX) ^ 2 + (z - fromZ) ^ 2
+			if gap < best then
+				bestX, bestZ, best = x, z, gap
+			end
+		end
+	end
+	return bestX, bestZ
+end
+
 function NodeService.isOwner(self: any, actorId: string): boolean
 	for _, node in self.nodes do
 		if node.machine and node.machine.owner == actorId then

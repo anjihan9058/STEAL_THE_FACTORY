@@ -1,0 +1,52 @@
+file,group,id,joint
+TOOL_01_model.fbx,weapons,TOOL,(all parts)
+TOOL_01_root.fbx,weapons,TOOL,root
+W000_01_model.fbx,weapons,W00,(all parts)
+W000_01_root.fbx,weapons,W00,root
+W001_01_model.fbx,weapons,W01,(all parts)
+W001_01_root.fbx,weapons,W01,root
+W002_01_model.fbx,weapons,W02,(all parts)
+W002_01_root.fbx,weapons,W02,root
+W003_01_model.fbx,weapons,W03,(all parts)
+W003_01_root.fbx,weapons,W03,root
+W004_01_model.fbx,weapons,W04,(all parts)
+W004_01_root.fbx,weapons,W04,root
+W004_01_blade.fbx,weapons,W04,blade
+W005_01_model.fbx,weapons,W05,(all parts)
+W005_01_root.fbx,weapons,W05,root
+W006_01_model.fbx,weapons,W06,(all parts)
+W006_01_root.fbx,weapons,W06,root
+W007_01_model.fbx,weapons,W07,(all parts)
+W007_01_root.fbx,weapons,W07,root
+W007_01_ring.fbx,weapons,W07,ring
+W008_01_model.fbx,weapons,W08,(all parts)
+W008_01_root.fbx,weapons,W08,root
+W009_01_model.fbx,weapons,W09,(all parts)
+W009_01_root.fbx,weapons,W09,root
+W010_01_model.fbx,weapons,W10,(all parts)
+W010_01_root.fbx,weapons,W10,root
+W011_01_model.fbx,weapons,W11,(all parts)
+W011_01_root.fbx,weapons,W11,root
+W011_01_arrows.fbx,weapons,W11,arrows
+W012_01_model.fbx,weapons,W12,(all parts)
+W012_01_root.fbx,weapons,W12,root
+W012_01_balloon.fbx,weapons,W12,balloon
+W013_01_model.fbx,weapons,W13,(all parts)
+W013_01_root.fbx,weapons,W13,root
+W014_01_model.fbx,weapons,W14,(all parts)
+W014_01_root.fbx,weapons,W14,root
+W014_01_wind.fbx,weapons,W14,wind
+W015_01_model.fbx,weapons,W15,(all parts)
+W015_01_root.fbx,weapons,W15,root
+W015_01_hand.fbx,weapons,W15,hand
+W016_01_model.fbx,weapons,W16,(all parts)
+W016_01_root.fbx,weapons,W16,root
+W016_01_disc.fbx,weapons,W16,disc
+W017_01_model.fbx,weapons,W17,(all parts)
+W017_01_root.fbx,weapons,W17,root
+W018_01_model.fbx,weapons,W18,(all parts)
+W018_01_root.fbx,weapons,W18,root
+W019_01_model.fbx,weapons,W19,(all parts)
+W019_01_root.fbx,weapons,W19,root
+W020_01_model.fbx,weapons,W20,(all parts)
+W020_01_root.fbx,weapons,W20,root

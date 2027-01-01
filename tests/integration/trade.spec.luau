@@ -87,6 +87,28 @@ return function(t)
 		t.eq(g:profile(101).windows.trades.used, 1)
 	end)
 
+	t.test("quick repeated transfers between two people pause trades for that pair only", function()
+		local g = ready()
+		local patterns = g.ctx.patterns
+		for _ = 1, 3 do
+			patterns:traded(101, 102, false)
+		end
+		t.ok(patterns:tradeAllowed(101, 102))
+		patterns:traded(102, 101, false)
+		t.no(patterns:tradeAllowed(101, 102))
+		t.ok(patterns:bountyAllowed(101, 102), "bounties are a separate pause")
+		t.ok(patterns:tradeAllowed(101, 103))
+		g:trade(101, { op = "request", target = 102 })
+		g:run(0.6)
+		t.eq(g:last("refused").code, "trade_pause")
+		g.rt.time += 1_801
+		t.ok(patterns:tradeAllowed(101, 102), "the pause ends by itself")
+		for _ = 1, 3 do
+			patterns:traded(101, 102, true)
+		end
+		t.no(patterns:tradeAllowed(101, 102), "three gifts are enough")
+	end)
+
 	t.test("changing an offer cancels both confirmations, and review lasts five seconds", function()
 		local g, uids = ready()
 		g:trade(101, { op = "request", target = 102 })

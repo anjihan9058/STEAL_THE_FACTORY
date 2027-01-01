@@ -165,6 +165,9 @@ function TradeService.request(self: any, userId: number, target: number?): (bool
 	if self.byUser[userId] or self.byUser[target] then
 		return false, "trade_busy"
 	end
+	if not self.ctx.patterns:tradeAllowed(userId, target) then
+		return false, "trade_pause"
+	end
 	local now = self.ctx.clock.now()
 	local key = userId .. ">" .. target
 	if now < (self.asked[key] or 0) then
@@ -461,6 +464,7 @@ function TradeService.settle(self: any, deal: Deal)
 			for side = 1, 2 do
 				self:applySide(record, side)
 			end
+			self.ctx.patterns:traded(a, b, #record.items[1] == 0 or #record.items[2] == 0)
 			close(self, deal, "done")
 		elseif state == "abort" then
 			for _, userId in deal.users do

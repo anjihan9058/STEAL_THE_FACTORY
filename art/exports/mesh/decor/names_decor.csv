@@ -1,0 +1,115 @@
+file,group,id,joint
+badge_bolt_01_model.fbx,decor,badge_bolt,(all parts)
+badge_bolt_01_root.fbx,decor,badge_bolt,root
+badge_diamond_01_model.fbx,decor,badge_diamond,(all parts)
+badge_diamond_01_root.fbx,decor,badge_diamond,root
+badge_flake_01_model.fbx,decor,badge_flake,(all parts)
+badge_flake_01_root.fbx,decor,badge_flake,root
+badge_heart_01_model.fbx,decor,badge_heart,(all parts)
+badge_heart_01_root.fbx,decor,badge_heart,root
+badge_leaf_01_model.fbx,decor,badge_leaf,(all parts)
+badge_leaf_01_root.fbx,decor,badge_leaf,root
+badge_moon_01_model.fbx,decor,badge_moon,(all parts)
+badge_moon_01_root.fbx,decor,badge_moon,root
+badge_star_01_model.fbx,decor,badge_star,(all parts)
+badge_star_01_root.fbx,decor,badge_star,root
+badge_triangle_01_model.fbx,decor,badge_triangle,(all parts)
+badge_triangle_01_root.fbx,decor,badge_triangle,root
+dock_classic_01_model.fbx,decor,dock_classic,(all parts)
+dock_classic_01_root.fbx,decor,dock_classic,root
+dock_classic_01_tooth1.fbx,decor,dock_classic,tooth1
+dock_classic_01_tooth2.fbx,decor,dock_classic,tooth2
+dock_classic_01_tooth3.fbx,decor,dock_classic,tooth3
+dock_classic_01_tooth4.fbx,decor,dock_classic,tooth4
+dock_cloud_01_model.fbx,decor,dock_cloud,(all parts)
+dock_cloud_01_root.fbx,decor,dock_cloud,root
+dock_cloud_01_puffs.fbx,decor,dock_cloud,puffs
+dock_gear_01_model.fbx,decor,dock_gear,(all parts)
+dock_gear_01_root.fbx,decor,dock_gear,root
+dock_gear_01_gear.fbx,decor,dock_gear,gear
+dock_ship_01_model.fbx,decor,dock_ship,(all parts)
+dock_ship_01_root.fbx,decor,dock_ship,root
+dock_ship_01_clampm1.fbx,decor,dock_ship,clamp-1
+dock_ship_01_clamp1.fbx,decor,dock_ship,clamp1
+env_observatory_01_model.fbx,decor,env_observatory,(all parts)
+env_observatory_01_root.fbx,decor,env_observatory,root
+env_observatory_01_scope.fbx,decor,env_observatory,scope
+railDecor_candycanes_01_model.fbx,decor,railDecor_candycanes,(all parts)
+railDecor_candycanes_01_root.fbx,decor,railDecor_candycanes,root
+railDecor_crystals_01_model.fbx,decor,railDecor_crystals,(all parts)
+railDecor_crystals_01_root.fbx,decor,railDecor_crystals,root
+railDecor_ducks_01_model.fbx,decor,railDecor_ducks,(all parts)
+railDecor_ducks_01_root.fbx,decor,railDecor_ducks,root
+railDecor_ducks_01_duck.fbx,decor,railDecor_ducks,duck
+railDecor_fireflies_01_model.fbx,decor,railDecor_fireflies,(all parts)
+railDecor_fireflies_01_root.fbx,decor,railDecor_fireflies,root
+railDecor_fireflies_01_bugs.fbx,decor,railDecor_fireflies,bugs
+railDecor_flags_01_model.fbx,decor,railDecor_flags,(all parts)
+railDecor_flags_01_root.fbx,decor,railDecor_flags,root
+railDecor_flags_01_flag.fbx,decor,railDecor_flags,flag
+railDecor_flowers_01_model.fbx,decor,railDecor_flowers,(all parts)
+railDecor_flowers_01_root.fbx,decor,railDecor_flowers,root
+railDecor_gears_01_model.fbx,decor,railDecor_gears,(all parts)
+railDecor_gears_01_root.fbx,decor,railDecor_gears,root
+railDecor_gears_01_gear.fbx,decor,railDecor_gears,gear
+railDecor_lantern_01_model.fbx,decor,railDecor_lantern,(all parts)
+railDecor_lantern_01_root.fbx,decor,railDecor_lantern,root
+railDecor_mushrooms_01_model.fbx,decor,railDecor_mushrooms,(all parts)
+railDecor_mushrooms_01_root.fbx,decor,railDecor_mushrooms,root
+railDecor_planets_01_model.fbx,decor,railDecor_planets,(all parts)
+railDecor_planets_01_root.fbx,decor,railDecor_planets,root
+railDecor_planets_01_planet.fbx,decor,railDecor_planets,planet
+railDecor_shells_01_model.fbx,decor,railDecor_shells,(all parts)
+railDecor_shells_01_root.fbx,decor,railDecor_shells,root
+railDecor_stars_01_model.fbx,decor,railDecor_stars,(all parts)
+railDecor_stars_01_root.fbx,decor,railDecor_stars,root
+railDecor_stars_01_star.fbx,decor,railDecor_stars,star
+season_light_01_model.fbx,decor,season_light,(all parts)
+season_light_01_root.fbx,decor,season_light,root
+season_seller_01_model.fbx,decor,season_seller,(all parts)
+season_seller_01_root.fbx,decor,season_seller,root
+season_seller_01_sign.fbx,decor,season_seller,sign
+season_trophy_01_model.fbx,decor,season_trophy,(all parts)
+season_trophy_01_root.fbx,decor,season_trophy,root
+season_trophy_01_whale.fbx,decor,season_trophy,whale
+seller_classic_01_model.fbx,decor,seller_classic,(all parts)
+seller_classic_01_root.fbx,decor,seller_classic,root
+seller_classic_01_sign.fbx,decor,seller_classic,sign
+stage_1_01_model.fbx,decor,stage_1,(all parts)
+stage_1_01_root.fbx,decor,stage_1,root
+stage_2_01_model.fbx,decor,stage_2,(all parts)
+stage_2_01_root.fbx,decor,stage_2,root
+stage_2_01_gear.fbx,decor,stage_2,gear
+stage_3_01_model.fbx,decor,stage_3,(all parts)
+stage_3_01_root.fbx,decor,stage_3,root
+stage_4_01_model.fbx,decor,stage_4,(all parts)
+stage_4_01_root.fbx,decor,stage_4,root
+stage_4_01_atom.fbx,decor,stage_4,atom
+stage_5_01_model.fbx,decor,stage_5,(all parts)
+stage_5_01_root.fbx,decor,stage_5,root
+stage_5_01_isle1.fbx,decor,stage_5,isle1
+stage_5_01_isle2.fbx,decor,stage_5,isle2
+stage_5_01_isle3.fbx,decor,stage_5,isle3
+stage_6_01_model.fbx,decor,stage_6,(all parts)
+stage_6_01_root.fbx,decor,stage_6,root
+stage_6_01_wheel.fbx,decor,stage_6,wheel
+stage_7_01_model.fbx,decor,stage_7,(all parts)
+stage_7_01_root.fbx,decor,stage_7,root
+stage_7_01_world.fbx,decor,stage_7,world
+stage_7_01_moon.fbx,decor,stage_7,moon
+stage_8_01_model.fbx,decor,stage_8,(all parts)
+stage_8_01_root.fbx,decor,stage_8,root
+stage_8_01_galaxy.fbx,decor,stage_8,galaxy
+stage_8_01_stars.fbx,decor,stage_8,stars
+star_2_01_model.fbx,decor,star_2,(all parts)
+star_2_01_root.fbx,decor,star_2,root
+star_3_01_model.fbx,decor,star_3,(all parts)
+star_3_01_root.fbx,decor,star_3,root
+star_3_01_puffm1.fbx,decor,star_3,puff-1
+star_3_01_puff1.fbx,decor,star_3,puff1
+star_4_01_model.fbx,decor,star_4,(all parts)
+star_4_01_root.fbx,decor,star_4,root
+star_4_01_crest.fbx,decor,star_4,crest
+star_5_01_model.fbx,decor,star_5,(all parts)
+star_5_01_root.fbx,decor,star_5,root
+star_5_01_comet.fbx,decor,star_5,comet

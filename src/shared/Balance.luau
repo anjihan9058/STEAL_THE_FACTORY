@@ -227,4 +227,9 @@ function Balance.mutationWeights(rainbow: boolean): { { id: string, weight: numb
 	return rows
 end
 
+-- Week 1 to 4 of the running season, from the seconds that are left.
+function Balance.themeWeek(secondsLeft: number): number
+	return math.clamp(5 - math.ceil(secondsLeft / (7 * 86_400)), 1, #Config.Season.Themes)
+end
+
 return Balance

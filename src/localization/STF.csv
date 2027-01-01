@@ -33,7 +33,7 @@ Board.Arena,Arena,,,아레나,Arena
 Board.Event,Events,,,이벤트,Events
 Board.Income,My income,,,내 수익,My income
 Board.Odds,Prize odds,,,경품 확률,Prize odds
-Board.People,{humans} people · {bots} bots,,,사람 {humans}명 · 로봇 {bots}대,{humans} people · {bots} bots
+Board.People,{humans} players · {bots} training bots,,,플레이어 {humans} · 연습 로봇 {bots},{humans} players · {bots} training bots
 Board.Prize,Prize,,,다음 경품,Prize
 Boss.Core,Core open! Double damage for {s}s,,,코어가 열렸어요! {s}초 동안 피해 2배,Core open! Double damage for {s}s
 Boss.Lost,The crane held out. See you next time,,,크레인이 버텼어요. 다음에 다시 만나요,The crane held out. See you next time
@@ -140,6 +140,7 @@ Code.trade_gone,That trade is over,,,이미 끝난 거래예요,That trade is ov
 Code.trade_items,That can't be traded,,,거래할 수 없는 생산자예요,That can't be traded
 Code.trade_off,Trading is closed,,,지금은 거래가 닫혀 있어요,Trading is closed
 Code.trade_opt_in,Turn on trade requests first,,,거래 요청 받기를 먼저 켜세요,Turn on trade requests first
+Code.trade_pause,You can trade with this player again a little later,,,이 사람과는 조금 뒤에 다시 거래할 수 있어요,You can trade with this player again a little later
 Code.trade_playtime,Play for 60 minutes to trade,,,60분 활동하면 거래할 수 있어요,Play for 60 minutes to trade
 Code.trade_policy,Trading isn't available for this account,,,이 계정은 거래를 쓸 수 없어요,Trading isn't available for this account
 Code.trade_review,Look a little longer first,,,조금 더 살펴본 뒤 누르세요,Look a little longer first
@@ -256,6 +257,7 @@ HelpText.safe,Nobody can take producers or coins in your factory. After you take
 HelpText.shards,Take part and you get shards of that prize by rank. Collect enough and make the one you want.,,,참여하면 순위에 따라 그 경품의 조각을 받아요. 조각을 모으면 원하는 생산자를 만들 수 있어요.,Take part and you get shards of that prize by rank. Collect enough and make the one you want.
 HelpText.stars,"Combine three of a kind for a star, and use dust for mutations. It never fails.",,,"같은 생산자 3개로 별을 늘리고, 가루로 변이를 바꿔요. 실패하지 않아요.","Combine three of a kind for a star, and use dust for mutations. It never fails."
 HelpText.weapons,Your first capture each round gives one weapon. The bat is always with you.,,,이번 판에 레버를 처음 잡으면 무기를 하나 받아요. 배트는 언제나 쓸 수 있어요.,Your first capture each round gives one weapon. The bat is always with you.
+Hint.Calm,You can also earn at the outposts or your own rocks,,,바깥 거점이나 내 공장 바위에서도 모을 수 있어요,You can also earn at the outposts or your own rocks
 Hold.Broken,Broken. Hold again,,,끊겼어요. 다시 누르세요,Broken. Hold again
 Hold.Capture,Hold 1s to connect,,,1초 눌러 연결,Hold 1s to connect
 Hold.Capture.Short,Hold,,,연결,Hold
@@ -289,6 +291,7 @@ Home.Income,Income,,,초당 수익,Income
 Home.Now,Active,,,진행 중,Active
 Home.Slots,Placed,,,배치,Placed
 Home.Stage,Stage,,,공장 단계,Stage
+Home.Week,This week,,,이번 주,This week
 Hud.AidUsed,Your shield blocked a hit,,,보호막이 한 번 막아줬어요,Your shield blocked a hit
 Hud.All,All,,,전체,All
 Hud.CapShards,Win gives {n} shards now · {s},,,지금 이기면 조각 {n}개 · {s},Win gives {n} shards now · {s}
@@ -674,6 +677,10 @@ Storage.Recycle,Recycle +{dust}D,,,재활용 +{dust}D,Recycle +{dust}D
 Storage.RecycleN,Recycle {n} +{dust}D,,,{n}개 재활용 +{dust}D,Recycle {n} +{dust}D
 Storage.Unfavorite,Remove favorite,,,즐겨찾기 해제,Remove favorite
 Store.Unavailable,Purchase unavailable,,,현재 구매할 수 없어요,Purchase unavailable
+Theme.1,Bring a Space Whale home,,,우주 고래를 데려와요,Bring a Space Whale home
+Theme.2,Combine the Storm God,,,폭풍의 신을 조합해요,Combine the Storm God
+Theme.3,Build an arena team,,,아레나 팀을 짜요,Build an arena team
+Theme.4,Collect season decorations,,,시즌 장식을 모아요,Collect season decorations
 Tier.common,Common,,,일반,Common
 Tier.epic,Epic,,,에픽,Epic
 Tier.legendary,Legendary,,,전설,Legendary

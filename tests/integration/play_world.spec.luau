@@ -194,6 +194,28 @@ return function(t)
 		end
 	end)
 
+	t.test("each week of the season puts its own theme first on the factory menu and in the shop", function()
+		local want = { { "dex", "P01" }, { "research", "P02" }, { "arena", "P05" }, { "season", "D02" } }
+		for week, expected in want do
+			local options = table.clone(Scenes.Devices.phone)
+			options.utc = 1_798_761_600 + (week - 1) * 7 * 86_400 + 3_600
+			local play = Play.new(options)
+			play:join(101, "One", true)
+			play:until_(function()
+				return play.app and play.app.state.ready
+			end, 20)
+			play.app.tutorial:close("skip")
+			play:run(1)
+			local Locale = play:shared("Locale")
+			play.app.screens:open("home")
+			play:run(0.3)
+			play:tap(Locale.t("Theme." .. week))
+			local stack = play.app.screens.stack
+			t.eq(stack[#stack].id, expected[1], "week " .. week)
+			t.ok(table.find(play:shared("Config").Season.Themes[play.app.state:themeWeek()].skus, expected[2]), "shop item of week " .. week)
+		end
+	end)
+
 	t.test("T25 an approved imported model moves like the procedural one, changes detail and loses its scripts", function()
 		local play = start()
 		local Manifest = play:shared("AssetManifest")

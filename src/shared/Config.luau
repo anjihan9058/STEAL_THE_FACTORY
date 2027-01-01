@@ -281,6 +281,26 @@ Config.Season = {
 	WeeklyStars = 30,
 	Daily = { rounds = 3, place = 1, mine = 5 },
 	Weekly = { kinds = 5, raid = 1, arena = 3 },
+	-- What the factory menu puts first in each week of a season. Everything stays open all the time.
+	Themes = {
+		{ screen = "dex", args = { id = "F57" }, glyph = "book", skus = { "P01" } },
+		{ screen = "research", args = { tab = "recipe", key = "X06" }, glyph = "flask", skus = { "P02", "P03" } },
+		{ screen = "arena", args = {}, glyph = "swords", skus = { "P05" } },
+		{ screen = "season", args = {}, glyph = "flag", skus = { "D02" } },
+	} :: { { screen: string, args: { [string]: string }, glyph: string, skus: { string } } },
+}
+
+-- Habits between two people that are logged and pause bounties or trades for that pair only.
+Config.Patterns = {
+	Falls = 5, -- knocked out by the same person this often without hitting back
+	FallWindowMs = 300_000,
+	Trades = 4,
+	Gifts = 3, -- trades where one side gives nothing
+	TradeWindowMs = 1_800_000,
+	PauseMs = 1_800_000,
+	Beaten = 4, -- knocked out this often: show calmer ways to earn
+	BeatenWindowMs = 180_000,
+	HintGapMs = 600_000,
 }
 
 Config.Trade = {

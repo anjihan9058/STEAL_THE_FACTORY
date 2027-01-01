@@ -1,0 +1,68 @@
+file,group,id,joint
+Boss01_01_model.fbx,landmarks,Boss01,(all parts)
+Boss01_01_root.fbx,landmarks,Boss01,root
+Boss01_01_arm1.fbx,landmarks,Boss01,arm1
+Boss01_01_arm2.fbx,landmarks,Boss01,arm2
+Boss01_01_arm3.fbx,landmarks,Boss01,arm3
+Boss01_01_arm4.fbx,landmarks,Boss01,arm4
+Boss01_01_panel1.fbx,landmarks,Boss01,panel1
+Boss01_01_panel2.fbx,landmarks,Boss01,panel2
+Boss01_01_panel3.fbx,landmarks,Boss01,panel3
+Boss01_01_core.fbx,landmarks,Boss01,core
+Boss01_01_beams.fbx,landmarks,Boss01,beams
+Bot01_01_model.fbx,landmarks,Bot01,(all parts)
+Bot01_01_root.fbx,landmarks,Bot01,root
+Bot01_01_legL.fbx,landmarks,Bot01,legL
+Bot01_01_legR.fbx,landmarks,Bot01,legR
+Bot01_01_body.fbx,landmarks,Bot01,body
+Bot01_01_head.fbx,landmarks,Bot01,head
+Bot01_01_eyem1.fbx,landmarks,Bot01,eye-1
+Bot01_01_eye1.fbx,landmarks,Bot01,eye1
+Bot01_01_armL.fbx,landmarks,Bot01,armL
+Bot01_01_armR.fbx,landmarks,Bot01,armR
+Cover01_01_model.fbx,landmarks,Cover01,(all parts)
+Cover01_01_root.fbx,landmarks,Cover01,root
+Desk01_01_model.fbx,landmarks,Desk01,(all parts)
+Desk01_01_root.fbx,landmarks,Desk01,root
+Dock01_01_model.fbx,landmarks,Dock01,(all parts)
+Dock01_01_root.fbx,landmarks,Dock01,root
+Dock01_01_tooth1.fbx,landmarks,Dock01,tooth1
+Dock01_01_tooth2.fbx,landmarks,Dock01,tooth2
+Dock01_01_tooth3.fbx,landmarks,Dock01,tooth3
+Dock01_01_tooth4.fbx,landmarks,Dock01,tooth4
+Hub01_01_model.fbx,landmarks,Hub01,(all parts)
+Hub01_01_root.fbx,landmarks,Hub01,root
+Hub01_01_ring.fbx,landmarks,Hub01,ring
+Hub01_01_jawm1.fbx,landmarks,Hub01,jaw-1
+Hub01_01_jaw1.fbx,landmarks,Hub01,jaw1
+Hub01_01_sphere.fbx,landmarks,Hub01,sphere
+Kiosk01_01_model.fbx,landmarks,Kiosk01,(all parts)
+Kiosk01_01_root.fbx,landmarks,Kiosk01,root
+Lever01_01_model.fbx,landmarks,Lever01,(all parts)
+Lever01_01_root.fbx,landmarks,Lever01,root
+Lever01_01_handle.fbx,landmarks,Lever01,handle
+Node1_01_model.fbx,landmarks,Node1,(all parts)
+Node1_01_root.fbx,landmarks,Node1,root
+Node1_01_handle.fbx,landmarks,Node1,handle
+Node1_01_coin.fbx,landmarks,Node1,coin
+Node2_01_model.fbx,landmarks,Node2,(all parts)
+Node2_01_root.fbx,landmarks,Node2,root
+Node2_01_handle.fbx,landmarks,Node2,handle
+Node2_01_target.fbx,landmarks,Node2,target
+Node3_01_model.fbx,landmarks,Node3,(all parts)
+Node3_01_root.fbx,landmarks,Node3,root
+Node3_01_handle.fbx,landmarks,Node3,handle
+Node3_01_scope.fbx,landmarks,Node3,scope
+Node3_01_star.fbx,landmarks,Node3,star
+Practice01_01_model.fbx,landmarks,Practice01,(all parts)
+Practice01_01_root.fbx,landmarks,Practice01,root
+Practice01_01_handle.fbx,landmarks,Practice01,handle
+Practice01_01_arrow.fbx,landmarks,Practice01,arrow
+Rail01_01_model.fbx,landmarks,Rail01,(all parts)
+Rail01_01_root.fbx,landmarks,Rail01,root
+Rock01_01_model.fbx,landmarks,Rock01,(all parts)
+Rock01_01_root.fbx,landmarks,Rock01,root
+Shed01_01_model.fbx,landmarks,Shed01,(all parts)
+Shed01_01_root.fbx,landmarks,Shed01,root
+Statue01_01_model.fbx,landmarks,Statue01,(all parts)
+Statue01_01_root.fbx,landmarks,Statue01,root

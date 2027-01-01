@@ -429,6 +429,40 @@ return function(t)
 		t.eq(g:profile(102).dust - before, 30, "same pair, same round: nothing more")
 	end)
 
+	t.test("falling on purpose is logged and pauses bounties for that pair only", function()
+		local g = start(4)
+		t.ok(g:untilState("Contest", 60))
+		local seen = {}
+		local signal = g.ctx.analytics.signal
+		g.ctx.analytics.signal = function(self, kind, count)
+			table.insert(seen, kind)
+			return signal(self, kind, count)
+		end
+		local function fall(loser, winner)
+			g.ctx.combat:knockOut(g:actor(loser), g:actor(winner), g.ctx.clock.now(), "test")
+			g:run(3.2)
+		end
+		for _ = 1, 4 do
+			fall(101, 102)
+		end
+		t.eq(#seen, 0)
+		t.eq(g:count("calmHint"), 1, "a calmer way to earn is shown after four falls")
+		-- Hitting back once makes it an ordinary fight again.
+		g.ctx.hooks.hurt(g:actor(101), g:actor(102), 5)
+		for _ = 1, 4 do
+			fall(101, 102)
+		end
+		t.eq(#seen, 0)
+		fall(101, 102)
+		t.eq(seen[1], "falls_without_fight")
+		t.no(g.ctx.patterns:bountyAllowed(101, 102))
+		t.ok(g.ctx.patterns:bountyAllowed(101, 103), "other people are not affected")
+		t.ok(g.ctx.patterns:tradeAllowed(101, 102), "trades are a separate pause")
+		t.eq(g:count("calmHint"), 1, "the hint is not repeated")
+		g.rt.time += 1_801
+		t.ok(g.ctx.patterns:bountyAllowed(101, 102), "the pause ends by itself")
+	end)
+
 	t.test("losing streak aid fires once at 3, 5 and 10", function()
 		local g = start(2)
 		local streaks = g.ctx.streaks

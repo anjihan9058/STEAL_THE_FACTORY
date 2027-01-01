@@ -1,0 +1,45 @@
+file,group,id,joint
+F043B_01_model.fbx,bodies,F43,(all parts)
+F043B_01_root.fbx,bodies,F43,root
+F043B_01_body.fbx,bodies,F43,body
+F043B_01_tail.fbx,bodies,F43,tail
+F043B_01_head.fbx,bodies,F43,head
+F043B_01_wingm1.fbx,bodies,F43,wing-1
+F043B_01_wing1.fbx,bodies,F43,wing1
+F043B_01_egg.fbx,bodies,F43,egg
+F057B_01_model.fbx,bodies,F57,(all parts)
+F057B_01_root.fbx,bodies,F57,root
+F057B_01_body.fbx,bodies,F57,body
+F057B_01_finm1.fbx,bodies,F57,fin-1
+F057B_01_fin1.fbx,bodies,F57,fin1
+F057B_01_star1.fbx,bodies,F57,star1
+F057B_01_star2.fbx,bodies,F57,star2
+F057B_01_star3.fbx,bodies,F57,star3
+F057B_01_star4.fbx,bodies,F57,star4
+F057B_01_star5.fbx,bodies,F57,star5
+F057B_01_tail1.fbx,bodies,F57,tail1
+F057B_01_tail2.fbx,bodies,F57,tail2
+F057B_01_spout.fbx,bodies,F57,spout
+F058B_01_model.fbx,bodies,F58,(all parts)
+F058B_01_root.fbx,bodies,F58,root
+F058B_01_core.fbx,bodies,F58,core
+F058B_01_discA.fbx,bodies,F58,discA
+F058B_01_discB.fbx,bodies,F58,discB
+F058B_01_fall1.fbx,bodies,F58,fall1
+F058B_01_fall2.fbx,bodies,F58,fall2
+F058B_01_fall3.fbx,bodies,F58,fall3
+F058B_01_out.fbx,bodies,F58,out
+F060B_01_model.fbx,bodies,F60,(all parts)
+F060B_01_root.fbx,bodies,F60,root
+F060B_01_body.fbx,bodies,F60,body
+F060B_01_jaw.fbx,bodies,F60,jaw
+F060B_01_stars.fbx,bodies,F60,stars
+F060B_01_glass.fbx,bodies,F60,glass
+F060B_01_finm1.fbx,bodies,F60,fin-1
+F060B_01_swingm1.fbx,bodies,F60,swing-1
+F060B_01_fin1.fbx,bodies,F60,fin1
+F060B_01_swing1.fbx,bodies,F60,swing1
+F060B_01_dial0.fbx,bodies,F60,dial0
+F060B_01_dial1.fbx,bodies,F60,dial1
+F060B_01_dial2.fbx,bodies,F60,dial2
+F060B_01_dial3.fbx,bodies,F60,dial3

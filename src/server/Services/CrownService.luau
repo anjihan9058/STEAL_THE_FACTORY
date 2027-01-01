@@ -109,7 +109,7 @@ function CrownService.captured(self: any, actor: any, now: number)
 	local utc = self.ctx.clock.utc()
 	local last = session.profile.bountyPairs[pairKey]
 	local low, high = math.min(owner, actor.userId), math.max(owner, actor.userId)
-	if self.paid[roundKey] or (last and utc - last < K.PairCooldownSec) or (self.signals[low .. ":" .. high] or 0) >= 3 then
+	if self.paid[roundKey] or (last and utc - last < K.PairCooldownSec) or (self.signals[low .. ":" .. high] or 0) >= 3 or not self.ctx.patterns:bountyAllowed(low, high) then
 		return
 	end
 	local humans = 0

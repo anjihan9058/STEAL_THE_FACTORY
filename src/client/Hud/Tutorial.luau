@@ -82,6 +82,8 @@ function Tutorial.new(app: any)
 		captured = false,
 		rewarded = false,
 		arrows = {} :: { Part },
+		leadTo = nil :: Vector3?,
+		leadUntil = 0,
 	}, Tutorial)
 	local card = Ui.panel(app.stage.hud, UDim2.fromOffset(300, 74), nil, Theme.Ink, 0.06, 14)
 	card.Name = "Tutorial"
@@ -220,9 +222,23 @@ local function guide(self: any, goal: Vector3?, now: number)
 	end
 end
 
+-- Shows the way to one place for a while, outside the first steps.
+function Tutorial.lead(self: any, goal: Vector3, seconds: number)
+	if self.index == 0 then
+		self.leadTo, self.leadUntil = goal, os.clock() + seconds
+	end
+end
+
 function Tutorial.step(self: any, now: number)
 	local step = STEPS[self.index]
 	if not step then
+		local goal: Vector3? = self.leadTo
+		if goal then
+			if os.clock() > self.leadUntil or near(self, goal, 8) then
+				self.leadTo = nil
+			end
+			guide(self, if self.app.screens:isOpen() then nil else self.leadTo, now)
+		end
 		return
 	end
 	if step.done(self, now - self.since) then

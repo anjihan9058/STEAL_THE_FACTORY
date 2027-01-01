@@ -1,0 +1,500 @@
+file,group,id,joint
+F001_01_model.fbx,producers,F01,(all parts)
+F001_01_root.fbx,producers,F01,root
+F001_01_body.fbx,producers,F01,body
+F001_01_wingm1.fbx,producers,F01,wing-1
+F001_01_wing1.fbx,producers,F01,wing1
+F001_01_press.fbx,producers,F01,press
+F002_01_model.fbx,producers,F02,(all parts)
+F002_01_root.fbx,producers,F02,root
+F002_01_body.fbx,producers,F02,body
+F002_01_log.fbx,producers,F02,log
+F002_01_tail.fbx,producers,F02,tail
+F002_01_saw.fbx,producers,F02,saw
+F003_01_model.fbx,producers,F03,(all parts)
+F003_01_root.fbx,producers,F03,root
+F003_01_body.fbx,producers,F03,body
+F003_01_nose.fbx,producers,F03,nose
+F003_01_clawm1.fbx,producers,F03,claw-1
+F003_01_claw1.fbx,producers,F03,claw1
+F004_01_model.fbx,producers,F04,(all parts)
+F004_01_root.fbx,producers,F04,root
+F004_01_drip.fbx,producers,F04,drip
+F004_01_handle.fbx,producers,F04,handle
+F004_01_bee.fbx,producers,F04,bee
+F005_01_model.fbx,producers,F05,(all parts)
+F005_01_root.fbx,producers,F05,root
+F005_01_body.fbx,producers,F05,body
+F005_01_head.fbx,producers,F05,head
+F005_01_puff.fbx,producers,F05,puff
+F005_01_spindle.fbx,producers,F05,spindle
+F006_01_model.fbx,producers,F06,(all parts)
+F006_01_root.fbx,producers,F06,root
+F006_01_body.fbx,producers,F06,body
+F006_01_head.fbx,producers,F06,head
+F006_01_leaf.fbx,producers,F06,leaf
+F006_01_armR.fbx,producers,F06,armR
+F006_01_armL.fbx,producers,F06,armL
+F007_01_model.fbx,producers,F07,(all parts)
+F007_01_root.fbx,producers,F07,root
+F007_01_body.fbx,producers,F07,body
+F007_01_armm1.fbx,producers,F07,arm-1
+F007_01_arm1.fbx,producers,F07,arm1
+F007_01_cake.fbx,producers,F07,cake
+F008_01_model.fbx,producers,F08,(all parts)
+F008_01_root.fbx,producers,F08,root
+F008_01_duck.fbx,producers,F08,duck
+F008_01_wand.fbx,producers,F08,wand
+F009_01_model.fbx,producers,F09,(all parts)
+F009_01_root.fbx,producers,F09,root
+F009_01_body.fbx,producers,F09,body
+F009_01_earm1.fbx,producers,F09,ear-1
+F009_01_ear1.fbx,producers,F09,ear1
+F009_01_sails.fbx,producers,F09,sails
+F010_01_model.fbx,producers,F10,(all parts)
+F010_01_root.fbx,producers,F10,root
+F010_01_can.fbx,producers,F10,can
+F010_01_straw.fbx,producers,F10,straw
+F010_01_fizz.fbx,producers,F10,fizz
+F011_01_model.fbx,producers,F11,(all parts)
+F011_01_root.fbx,producers,F11,root
+F011_01_body.fbx,producers,F11,body
+F011_01_neck.fbx,producers,F11,neck
+F011_01_legm1m0_8.fbx,producers,F11,leg-1-0.8
+F011_01_legm11_5.fbx,producers,F11,leg-11.5
+F011_01_leg1m0_8.fbx,producers,F11,leg1-0.8
+F011_01_leg11_5.fbx,producers,F11,leg11.5
+F011_01_smoke.fbx,producers,F11,smoke
+F012_01_model.fbx,producers,F12,(all parts)
+F012_01_root.fbx,producers,F12,root
+F012_01_top.fbx,producers,F12,top
+F012_01_spatula.fbx,producers,F12,spatula
+F013_01_model.fbx,producers,F13,(all parts)
+F013_01_root.fbx,producers,F13,root
+F013_01_body.fbx,producers,F13,body
+F013_01_head.fbx,producers,F13,head
+F013_01_tail.fbx,producers,F13,tail
+F013_01_arm.fbx,producers,F13,arm
+F014_01_model.fbx,producers,F14,(all parts)
+F014_01_root.fbx,producers,F14,root
+F014_01_body.fbx,producers,F14,body
+F014_01_wingm1.fbx,producers,F14,wing-1
+F014_01_wing1.fbx,producers,F14,wing1
+F014_01_bag.fbx,producers,F14,bag
+F014_01_flag.fbx,producers,F14,flag
+F015_01_model.fbx,producers,F15,(all parts)
+F015_01_root.fbx,producers,F15,root
+F015_01_wheel.fbx,producers,F15,wheel
+F015_01_sweet.fbx,producers,F15,sweet
+F016_01_model.fbx,producers,F16,(all parts)
+F016_01_root.fbx,producers,F16,root
+F016_01_neck.fbx,producers,F16,neck
+F016_01_stalkm1.fbx,producers,F16,stalk-1
+F016_01_stalk1.fbx,producers,F16,stalk1
+F016_01_shell.fbx,producers,F16,shell
+F016_01_sparks.fbx,producers,F16,sparks
+F017_01_model.fbx,producers,F17,(all parts)
+F017_01_root.fbx,producers,F17,root
+F017_01_body.fbx,producers,F17,body
+F017_01_legm11.fbx,producers,F17,leg-11
+F017_01_legm12.fbx,producers,F17,leg-12
+F017_01_leg11.fbx,producers,F17,leg11
+F017_01_leg12.fbx,producers,F17,leg12
+F017_01_collar.fbx,producers,F17,collar
+F017_01_head.fbx,producers,F17,head
+F017_01_earm1.fbx,producers,F17,ear-1
+F017_01_ear1.fbx,producers,F17,ear1
+F017_01_tail.fbx,producers,F17,tail
+F017_01_tailgear.fbx,producers,F17,tailgear
+F018_01_model.fbx,producers,F18,(all parts)
+F018_01_root.fbx,producers,F18,root
+F018_01_launch.fbx,producers,F18,launch
+F018_01_loop.fbx,producers,F18,loop
+F018_01_sock.fbx,producers,F18,sock
+F019_01_model.fbx,producers,F19,(all parts)
+F019_01_root.fbx,producers,F19,root
+F019_01_wheel.fbx,producers,F19,wheel
+F019_01_otter.fbx,producers,F19,otter
+F019_01_cell.fbx,producers,F19,cell
+F020_01_model.fbx,producers,F20,(all parts)
+F020_01_root.fbx,producers,F20,root
+F020_01_egg.fbx,producers,F20,egg
+F020_01_orbitA.fbx,producers,F20,orbitA
+F020_01_orbitB.fbx,producers,F20,orbitB
+F020_01_rollerm1.fbx,producers,F20,roller-1
+F020_01_roller1.fbx,producers,F20,roller1
+F021_01_model.fbx,producers,F21,(all parts)
+F021_01_root.fbx,producers,F21,root
+F021_01_gem.fbx,producers,F21,gem
+F021_01_sparkle.fbx,producers,F21,sparkle
+F021_01_orbit.fbx,producers,F21,orbit
+F021_01_arm1.fbx,producers,F21,arm1
+F021_01_arm2.fbx,producers,F21,arm2
+F021_01_arm3.fbx,producers,F21,arm3
+F022_01_model.fbx,producers,F22,(all parts)
+F022_01_root.fbx,producers,F22,root
+F022_01_puff.fbx,producers,F22,puff
+F022_01_car.fbx,producers,F22,car
+F022_01_crane.fbx,producers,F22,crane
+F023_01_model.fbx,producers,F23,(all parts)
+F023_01_root.fbx,producers,F23,root
+F023_01_bolt.fbx,producers,F23,bolt
+F023_01_orbitA.fbx,producers,F23,orbitA
+F023_01_orbitB.fbx,producers,F23,orbitB
+F024_01_model.fbx,producers,F24,(all parts)
+F024_01_root.fbx,producers,F24,root
+F024_01_cloud.fbx,producers,F24,cloud
+F024_01_drop1.fbx,producers,F24,drop1
+F024_01_drop2.fbx,producers,F24,drop2
+F024_01_drop3.fbx,producers,F24,drop3
+F024_01_drop4.fbx,producers,F24,drop4
+F024_01_orbit.fbx,producers,F24,orbit
+F024_01_vane.fbx,producers,F24,vane
+F025_01_model.fbx,producers,F25,(all parts)
+F025_01_root.fbx,producers,F25,root
+F025_01_sea.fbx,producers,F25,sea
+F025_01_wave.fbx,producers,F25,wave
+F025_01_tail.fbx,producers,F25,tail
+F025_01_fish.fbx,producers,F25,fish
+F025_01_orbit.fbx,producers,F25,orbit
+F025_01_clam.fbx,producers,F25,clam
+F026_01_model.fbx,producers,F26,(all parts)
+F026_01_root.fbx,producers,F26,root
+F026_01_body.fbx,producers,F26,body
+F026_01_armm1.fbx,producers,F26,arm-1
+F026_01_jetm1.fbx,producers,F26,jet-1
+F026_01_arm1.fbx,producers,F26,arm1
+F026_01_jet1.fbx,producers,F26,jet1
+F027_01_model.fbx,producers,F27,(all parts)
+F027_01_root.fbx,producers,F27,root
+F027_01_donut.fbx,producers,F27,donut
+F027_01_core.fbx,producers,F27,core
+F027_01_panelm1.fbx,producers,F27,panel-1
+F027_01_panel1.fbx,producers,F27,panel1
+F027_01_dish.fbx,producers,F27,dish
+F027_01_orbit.fbx,producers,F27,orbit
+F028_01_model.fbx,producers,F28,(all parts)
+F028_01_root.fbx,producers,F28,root
+F028_01_body.fbx,producers,F28,body
+F028_01_finm1.fbx,producers,F28,fin-1
+F028_01_fin1.fbx,producers,F28,fin1
+F028_01_prop.fbx,producers,F28,prop
+F029_01_model.fbx,producers,F29,(all parts)
+F029_01_root.fbx,producers,F29,root
+F029_01_body.fbx,producers,F29,body
+F029_01_mask.fbx,producers,F29,mask
+F029_01_arm1.fbx,producers,F29,arm1
+F029_01_arm2.fbx,producers,F29,arm2
+F029_01_arm3.fbx,producers,F29,arm3
+F029_01_arm4.fbx,producers,F29,arm4
+F029_01_arm5.fbx,producers,F29,arm5
+F029_01_arm6.fbx,producers,F29,arm6
+F029_01_torch.fbx,producers,F29,torch
+F029_01_flame.fbx,producers,F29,flame
+F030_01_model.fbx,producers,F30,(all parts)
+F030_01_root.fbx,producers,F30,root
+F030_01_body.fbx,producers,F30,body
+F030_01_head.fbx,producers,F30,head
+F030_01_tails.fbx,producers,F30,tails
+F030_01_tail1.fbx,producers,F30,tail1
+F030_01_tail2.fbx,producers,F30,tail2
+F030_01_tail3.fbx,producers,F30,tail3
+F031_01_model.fbx,producers,F31,(all parts)
+F031_01_root.fbx,producers,F31,root
+F031_01_balloon.fbx,producers,F31,balloon
+F031_01_ribbon.fbx,producers,F31,ribbon
+F031_01_star.fbx,producers,F31,star
+F031_01_drip1.fbx,producers,F31,drip1
+F031_01_drip2.fbx,producers,F31,drip2
+F031_01_drip3.fbx,producers,F31,drip3
+F031_01_drip4.fbx,producers,F31,drip4
+F032_01_model.fbx,producers,F32,(all parts)
+F032_01_root.fbx,producers,F32,root
+F032_01_body.fbx,producers,F32,body
+F032_01_jaw.fbx,producers,F32,jaw
+F032_01_tail.fbx,producers,F32,tail
+F032_01_magnet.fbx,producers,F32,magnet
+F032_01_scrap.fbx,producers,F32,scrap
+F033_01_model.fbx,producers,F33,(all parts)
+F033_01_root.fbx,producers,F33,root
+F033_01_body.fbx,producers,F33,body
+F033_01_head.fbx,producers,F33,head
+F033_01_armm1.fbx,producers,F33,arm-1
+F033_01_arm1.fbx,producers,F33,arm1
+F034_01_model.fbx,producers,F34,(all parts)
+F034_01_root.fbx,producers,F34,root
+F034_01_body.fbx,producers,F34,body
+F034_01_tail.fbx,producers,F34,tail
+F034_01_neck.fbx,producers,F34,neck
+F034_01_jaw.fbx,producers,F34,jaw
+F034_01_armm1.fbx,producers,F34,arm-1
+F034_01_arm1.fbx,producers,F34,arm1
+F035_01_model.fbx,producers,F35,(all parts)
+F035_01_root.fbx,producers,F35,root
+F035_01_bombs.fbx,producers,F35,bombs
+F035_01_smoke.fbx,producers,F35,smoke
+F035_01_ladle.fbx,producers,F35,ladle
+F036_01_model.fbx,producers,F36,(all parts)
+F036_01_root.fbx,producers,F36,root
+F036_01_crown.fbx,producers,F36,crown
+F036_01_orbitA.fbx,producers,F36,orbitA
+F036_01_orbitB.fbx,producers,F36,orbitB
+F037_01_model.fbx,producers,F37,(all parts)
+F037_01_root.fbx,producers,F37,root
+F037_01_bubbles.fbx,producers,F37,bubbles
+F037_01_scope.fbx,producers,F37,scope
+F038_01_model.fbx,producers,F38,(all parts)
+F038_01_root.fbx,producers,F38,root
+F038_01_body.fbx,producers,F38,body
+F038_01_hour.fbx,producers,F38,hour
+F038_01_minute.fbx,producers,F38,minute
+F038_01_head.fbx,producers,F38,head
+F038_01_wingm1.fbx,producers,F38,wing-1
+F038_01_wing1.fbx,producers,F38,wing1
+F038_01_key.fbx,producers,F38,key
+F038_01_pendulum.fbx,producers,F38,pendulum
+F039_01_model.fbx,producers,F39,(all parts)
+F039_01_root.fbx,producers,F39,root
+F039_01_body.fbx,producers,F39,body
+F039_01_head.fbx,producers,F39,head
+F039_01_earm1.fbx,producers,F39,ear-1
+F039_01_ear1.fbx,producers,F39,ear1
+F039_01_trunk.fbx,producers,F39,trunk
+F040_01_model.fbx,producers,F40,(all parts)
+F040_01_root.fbx,producers,F40,root
+F040_01_car.fbx,producers,F40,car
+F040_01_die.fbx,producers,F40,die
+F041_01_model.fbx,producers,F41,(all parts)
+F041_01_root.fbx,producers,F41,root
+F041_01_isle.fbx,producers,F41,isle
+F041_01_cap.fbx,producers,F41,cap
+F041_01_palm.fbx,producers,F41,palm
+F041_01_orbitA.fbx,producers,F41,orbitA
+F041_01_dream.fbx,producers,F41,dream
+F042_01_model.fbx,producers,F42,(all parts)
+F042_01_root.fbx,producers,F42,root
+F042_01_train.fbx,producers,F42,train
+F042_01_wheelm11.fbx,producers,F42,wheel-11
+F042_01_wheelm12.fbx,producers,F42,wheel-12
+F042_01_wheelm13.fbx,producers,F42,wheel-13
+F042_01_wheel11.fbx,producers,F42,wheel11
+F042_01_wheel12.fbx,producers,F42,wheel12
+F042_01_wheel13.fbx,producers,F42,wheel13
+F042_01_star.fbx,producers,F42,star
+F042_01_tail.fbx,producers,F42,tail
+F043_01_model.fbx,producers,F43,(all parts)
+F043_01_root.fbx,producers,F43,root
+F043_01_b_root.fbx,producers,F43,b:root
+F043_01_b_body.fbx,producers,F43,b:body
+F043_01_b_tail.fbx,producers,F43,b:tail
+F043_01_b_head.fbx,producers,F43,b:head
+F043_01_b_wingm1.fbx,producers,F43,b:wing-1
+F043_01_b_wing1.fbx,producers,F43,b:wing1
+F043_01_b_egg.fbx,producers,F43,b:egg
+F044_01_model.fbx,producers,F44,(all parts)
+F044_01_root.fbx,producers,F44,root
+F044_01_sun.fbx,producers,F44,sun
+F044_01_raysA.fbx,producers,F44,raysA
+F044_01_raysB.fbx,producers,F44,raysB
+F044_01_orbit.fbx,producers,F44,orbit
+F045_01_model.fbx,producers,F45,(all parts)
+F045_01_root.fbx,producers,F45,root
+F045_01_moon.fbx,producers,F45,moon
+F045_01_rabbit.fbx,producers,F45,rabbit
+F045_01_pestle.fbx,producers,F45,pestle
+F045_01_orbitA.fbx,producers,F45,orbitA
+F045_01_orbitB.fbx,producers,F45,orbitB
+F046_01_model.fbx,producers,F46,(all parts)
+F046_01_root.fbx,producers,F46,root
+F046_01_rods.fbx,producers,F46,rods
+F046_01_steamm1.fbx,producers,F46,steam-1
+F046_01_steam1.fbx,producers,F46,steam1
+F046_01_halo.fbx,producers,F46,halo
+F047_01_model.fbx,producers,F47,(all parts)
+F047_01_root.fbx,producers,F47,root
+F047_01_body.fbx,producers,F47,body
+F047_01_head.fbx,producers,F47,head
+F047_01_armm1.fbx,producers,F47,arm-1
+F047_01_arm1.fbx,producers,F47,arm1
+F047_01_orb.fbx,producers,F47,orb
+F048_01_model.fbx,producers,F48,(all parts)
+F048_01_root.fbx,producers,F48,root
+F048_01_bell.fbx,producers,F48,bell
+F048_01_arm1.fbx,producers,F48,arm1
+F048_01_tip1.fbx,producers,F48,tip1
+F048_01_arm2.fbx,producers,F48,arm2
+F048_01_tip2.fbx,producers,F48,tip2
+F048_01_arm3.fbx,producers,F48,arm3
+F048_01_tip3.fbx,producers,F48,tip3
+F048_01_arm4.fbx,producers,F48,arm4
+F048_01_tip4.fbx,producers,F48,tip4
+F048_01_arm5.fbx,producers,F48,arm5
+F048_01_tip5.fbx,producers,F48,tip5
+F048_01_arm6.fbx,producers,F48,arm6
+F048_01_tip6.fbx,producers,F48,tip6
+F048_01_orbitA.fbx,producers,F48,orbitA
+F048_01_orbitB.fbx,producers,F48,orbitB
+F049_01_model.fbx,producers,F49,(all parts)
+F049_01_root.fbx,producers,F49,root
+F049_01_body.fbx,producers,F49,body
+F049_01_door.fbx,producers,F49,door
+F049_01_wheel.fbx,producers,F49,wheel
+F049_01_armm1.fbx,producers,F49,arm-1
+F049_01_arm1.fbx,producers,F49,arm1
+F050_01_model.fbx,producers,F50,(all parts)
+F050_01_root.fbx,producers,F50,root
+F050_01_funnel.fbx,producers,F50,funnel
+F050_01_body.fbx,producers,F50,body
+F050_01_wingm1.fbx,producers,F50,wing-1
+F050_01_wing1.fbx,producers,F50,wing1
+F050_01_tail.fbx,producers,F50,tail
+F050_01_storm.fbx,producers,F50,storm
+F051_01_model.fbx,producers,F51,(all parts)
+F051_01_root.fbx,producers,F51,root
+F051_01_bloom.fbx,producers,F51,bloom
+F051_01_petal1.fbx,producers,F51,petal1
+F051_01_petal2.fbx,producers,F51,petal2
+F051_01_petal3.fbx,producers,F51,petal3
+F051_01_petal4.fbx,producers,F51,petal4
+F051_01_petal5.fbx,producers,F51,petal5
+F051_01_petal6.fbx,producers,F51,petal6
+F051_01_fall.fbx,producers,F51,fall
+F052_01_model.fbx,producers,F52,(all parts)
+F052_01_root.fbx,producers,F52,root
+F052_01_ore.fbx,producers,F52,ore
+F052_01_ship.fbx,producers,F52,ship
+F052_01_lights.fbx,producers,F52,lights
+F052_01_orbit.fbx,producers,F52,orbit
+F053_01_model.fbx,producers,F53,(all parts)
+F053_01_root.fbx,producers,F53,root
+F053_01_glass.fbx,producers,F53,glass
+F053_01_ringA.fbx,producers,F53,ringA
+F053_01_ringB.fbx,producers,F53,ringB
+F053_01_hand.fbx,producers,F53,hand
+F053_01_lever.fbx,producers,F53,lever
+F054_01_model.fbx,producers,F54,(all parts)
+F054_01_root.fbx,producers,F54,root
+F054_01_swirl.fbx,producers,F54,swirl
+F054_01_shards.fbx,producers,F54,shards
+F054_01_orbit.fbx,producers,F54,orbit
+F055_01_model.fbx,producers,F55,(all parts)
+F055_01_root.fbx,producers,F55,root
+F055_01_fire.fbx,producers,F55,fire
+F055_01_body.fbx,producers,F55,body
+F055_01_wingm1.fbx,producers,F55,wing-1
+F055_01_wing1.fbx,producers,F55,wing1
+F055_01_tail.fbx,producers,F55,tail
+F055_01_ribbon1.fbx,producers,F55,ribbon1
+F055_01_ribbon2.fbx,producers,F55,ribbon2
+F055_01_ribbon3.fbx,producers,F55,ribbon3
+F056_01_model.fbx,producers,F56,(all parts)
+F056_01_root.fbx,producers,F56,root
+F056_01_body.fbx,producers,F56,body
+F056_01_head.fbx,producers,F56,head
+F056_01_hammer.fbx,producers,F56,hammer
+F056_01_tongs.fbx,producers,F56,tongs
+F056_01_world.fbx,producers,F56,world
+F057_01_model.fbx,producers,F57,(all parts)
+F057_01_root.fbx,producers,F57,root
+F057_01_b_root.fbx,producers,F57,b:root
+F057_01_b_body.fbx,producers,F57,b:body
+F057_01_b_finm1.fbx,producers,F57,b:fin-1
+F057_01_b_fin1.fbx,producers,F57,b:fin1
+F057_01_b_star1.fbx,producers,F57,b:star1
+F057_01_b_star2.fbx,producers,F57,b:star2
+F057_01_b_star3.fbx,producers,F57,b:star3
+F057_01_b_star4.fbx,producers,F57,b:star4
+F057_01_b_star5.fbx,producers,F57,b:star5
+F057_01_b_tail1.fbx,producers,F57,b:tail1
+F057_01_b_tail2.fbx,producers,F57,b:tail2
+F057_01_b_spout.fbx,producers,F57,b:spout
+F058_01_model.fbx,producers,F58,(all parts)
+F058_01_root.fbx,producers,F58,root
+F058_01_b_root.fbx,producers,F58,b:root
+F058_01_b_core.fbx,producers,F58,b:core
+F058_01_b_discA.fbx,producers,F58,b:discA
+F058_01_b_discB.fbx,producers,F58,b:discB
+F058_01_b_fall1.fbx,producers,F58,b:fall1
+F058_01_b_fall2.fbx,producers,F58,b:fall2
+F058_01_b_fall3.fbx,producers,F58,b:fall3
+F058_01_b_out.fbx,producers,F58,b:out
+F059_01_model.fbx,producers,F59,(all parts)
+F059_01_root.fbx,producers,F59,root
+F059_01_crown.fbx,producers,F59,crown
+F059_01_fruit1.fbx,producers,F59,fruit1
+F059_01_fruit2.fbx,producers,F59,fruit2
+F059_01_fruit3.fbx,producers,F59,fruit3
+F059_01_fruit4.fbx,producers,F59,fruit4
+F059_01_orbitA.fbx,producers,F59,orbitA
+F059_01_orbitB.fbx,producers,F59,orbitB
+F060_01_model.fbx,producers,F60,(all parts)
+F060_01_root.fbx,producers,F60,root
+F060_01_b_root.fbx,producers,F60,b:root
+F060_01_b_body.fbx,producers,F60,b:body
+F060_01_b_jaw.fbx,producers,F60,b:jaw
+F060_01_b_stars.fbx,producers,F60,b:stars
+F060_01_b_glass.fbx,producers,F60,b:glass
+F060_01_b_finm1.fbx,producers,F60,b:fin-1
+F060_01_b_swingm1.fbx,producers,F60,b:swing-1
+F060_01_b_fin1.fbx,producers,F60,b:fin1
+F060_01_b_swing1.fbx,producers,F60,b:swing1
+F060_01_b_dial0.fbx,producers,F60,b:dial0
+F060_01_b_dial1.fbx,producers,F60,b:dial1
+F060_01_b_dial2.fbx,producers,F60,b:dial2
+F060_01_b_dial3.fbx,producers,F60,b:dial3
+X001_01_model.fbx,producers,X01,(all parts)
+X001_01_root.fbx,producers,X01,root
+X001_01_body.fbx,producers,X01,body
+X001_01_halo.fbx,producers,X01,halo
+X001_01_head.fbx,producers,X01,head
+X001_01_wingm1.fbx,producers,X01,wing-1
+X001_01_wing1.fbx,producers,X01,wing1
+X001_01_tail.fbx,producers,X01,tail
+X002_01_model.fbx,producers,X02,(all parts)
+X002_01_root.fbx,producers,X02,root
+X002_01_body.fbx,producers,X02,body
+X002_01_core.fbx,producers,X02,core
+X002_01_head.fbx,producers,X02,head
+X002_01_jaw.fbx,producers,X02,jaw
+X002_01_podm1.fbx,producers,X02,pod-1
+X002_01_armm1.fbx,producers,X02,arm-1
+X002_01_pod1.fbx,producers,X02,pod1
+X002_01_arm1.fbx,producers,X02,arm1
+X002_01_tail.fbx,producers,X02,tail
+X003_01_model.fbx,producers,X03,(all parts)
+X003_01_root.fbx,producers,X03,root
+X003_01_galaxy.fbx,producers,X03,galaxy
+X003_01_sun.fbx,producers,X03,sun
+X003_01_moon.fbx,producers,X03,moon
+X003_01_jet.fbx,producers,X03,jet
+X004_01_model.fbx,producers,X04,(all parts)
+X004_01_root.fbx,producers,X04,root
+X004_01_flagm1m1_5.fbx,producers,X04,flag-1-1.5
+X004_01_flagm11_6.fbx,producers,X04,flag-11.6
+X004_01_flag1m1_5.fbx,producers,X04,flag1-1.5
+X004_01_flag11_6.fbx,producers,X04,flag11.6
+X004_01_keep.fbx,producers,X04,keep
+X004_01_gem.fbx,producers,X04,gem
+X004_01_crown.fbx,producers,X04,crown
+X005_01_model.fbx,producers,X05,(all parts)
+X005_01_root.fbx,producers,X05,root
+X005_01_ship.fbx,producers,X05,ship
+X005_01_lights.fbx,producers,X05,lights
+X005_01_city.fbx,producers,X05,city
+X005_01_guard.fbx,producers,X05,guard
+X005_01_orbit.fbx,producers,X05,orbit
+X006_01_model.fbx,producers,X06,(all parts)
+X006_01_root.fbx,producers,X06,root
+X006_01_waves.fbx,producers,X06,waves
+X006_01_body.fbx,producers,X06,body
+X006_01_crown.fbx,producers,X06,crown
+X006_01_armm1.fbx,producers,X06,arm-1
+X006_01_arm1.fbx,producers,X06,arm1
+X007_01_model.fbx,producers,X07,(all parts)
+X007_01_root.fbx,producers,X07,root
+X007_01_veilm1.fbx,producers,X07,veil-1
+X007_01_veil1.fbx,producers,X07,veil1
+X007_01_core.fbx,producers,X07,core
+X007_01_clock.fbx,producers,X07,clock
+X007_01_hands.fbx,producers,X07,hands
+X007_01_top.fbx,producers,X07,top

@@ -387,7 +387,7 @@ return function(app: any, body: Frame, window: any)
 			for index, family in FAMILIES do
 				local stats = A.Families[family]
 				Cards.fact(rows, 1 + index, Locale.t("Family." .. family) .. " · " .. stats.cost, Locale.t("Arena.Stats", { hp = stats.hp, attack = stats.attack, count = stats.count }), FAMILY_COLOR[family])
-				Parts.note(rows, 1 + index, Locale.t("FamilyInfo." .. family), nil, 20)
+				Parts.note(rows, 1 + index, Locale.t("FamilyInfo." .. family), nil, if window.portrait then 34 else 20)
 			end
 			local limits = state.parts.limits or {}
 			Parts.note(rows, 20, Locale.t("Arena.Rewards", { used = limits.arenaRewards or 0, max = A.RewardsPerDay }), Theme.Brass, 40)
