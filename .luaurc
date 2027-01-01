@@ -1,0 +1,1 @@
+{ "languageMode": "strict", "lint": { "*": true, "FunctionUnused": false, "LocalShadow": false, "ForRange": false } }
