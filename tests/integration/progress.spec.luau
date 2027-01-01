@@ -273,7 +273,6 @@ return function(t)
 		local here = {}
 		local visits = {}
 		local peak = 0
-		local samples = {}
 		for minute = 1, 60 do
 			for id = 1, 14 do
 				if here[id] and rng:chance(0.25) then
@@ -295,7 +294,6 @@ return function(t)
 				sessions += 1
 			end
 			peak = math.max(peak, queued)
-			table.insert(samples, queued)
 			t.ok(actors <= 8, "actors at minute " .. minute .. ": " .. actors)
 			t.eq(sessions, g.ctx.plots:humans())
 			local meters, limits, ledgers, dirty = 0, 0, 0, 0

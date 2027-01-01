@@ -47,6 +47,7 @@ return function(app: any, body: Frame, window: any)
 		{ "+500 D", { key = "dust", value = 500 } },
 		{ "+5000 D", { key = "dust", value = 5_000 } },
 		{ Locale.t("Screen.arena"), { key = "arena", value = true } },
+		{ Locale.t("Qa.Fill"), { key = "fill", value = true } },
 	})
 	local weapons = {}
 	for _, weapon in Catalogs.Weapons do

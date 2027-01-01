@@ -474,7 +474,7 @@ function Scenes.dealsPart(play, take, wants, qa, confirmScreen, _me, other, late
 
 	-- Questions before anything that cannot be taken back, and the chosen cards.
 	local spare
-	for uid, item in state.items do
+	for _, item in state.items do
 		if item.catalogId == "F03" and item.source == "central" then
 			spare = table.concat({ item.catalogId, item.stars, item.mutation, item.source, tostring(item.bound), tostring(item.favorite), tostring(item.noDust), item.tradeHold or "" }, "|")
 		end

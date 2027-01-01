@@ -97,6 +97,20 @@ return function(t)
 		t.ok(heard >= 8, "remotes are connected")
 	end)
 
+	t.test("T01 the checks for the real Studio run and agree with the stand-in engine", function()
+		local play = start()
+		local lines = {}
+		play.onPrint = function(text)
+			table.insert(lines, text)
+		end
+		play:extra("server", "tests/studio/EngineChecks.server.luau")
+		play:run(8)
+		t.eq(#lines, 5, "lines")
+		for _, line in lines do
+			t.ok(string.find(line, "STF_CHECK PASS", 1, true) == 1, line)
+		end
+	end)
+
 	t.test("T24 keyboard, gamepad, touch and tap-to-hold all drive the same one second hold", function()
 		local play, me = start()
 		local app, state = play.app, play.app.state
@@ -178,6 +192,92 @@ return function(t)
 			t.no(seen[shape], "seat " .. seat .. " repeats a shape")
 			seen[shape] = seat
 		end
+	end)
+
+	t.test("T25 an approved imported model moves like the procedural one, changes detail and loses its scripts", function()
+		local play = start()
+		local Manifest = play:shared("AssetManifest")
+		local storage = play.engine:service("ReplicatedStorage")
+		local adapters, kit
+		for _, item in storage:GetDescendants() do
+			if item.Name == "AssetAdapters" then
+				adapters = play:require("client", item)
+			elseif item.Name == "Kit" then
+				kit = play:require("client", item)
+			end
+		end
+		local function make(class, name, parent)
+			local item = play.engine:globals().Instance.new(class)
+			item.Name = name
+			item.Parent = parent
+			return item
+		end
+		local folder = make("Folder", "producer", make("Folder", "STFImported", storage))
+		local model = make("Model", "F58", folder)
+		local blueprint = adapters.blueprint("producer", "F58")
+		local rest = kit.pose(blueprint, 0, 0, 1)
+		-- The file was exported around its own origin, then dropped somewhere else in the place.
+		local offset = CFrame.new(40, 3, -7)
+		model.WorldPivot = offset
+		for index, joint in blueprint.joints do
+			for _, ending in { "", "__L1", "__L2" } do
+				local part = make("MeshPart", adapters.meshName(joint.name) .. ending, model)
+				part.Size = Vector3.new(1, 1, 1)
+				part.CFrame = offset * rest[index] * CFrame.new(0, 0.5, 0)
+			end
+		end
+		make("MeshPart", "root__seat__neon", model).CFrame = offset * rest[1]
+		make("Script", "Surprise", model)
+		make("MeshPart", "unknownname", model)
+		Manifest.Models["producer/F58"] = { id = "F58", source = "internal", author = "project", license = "original", file = "F058_01_model.fbx", assetId = 1, status = "verified", fallback = "procedural" }
+		local place = CFrame.new(10, 0, 20)
+		local rig = adapters.build("producer", "F58", { seat = roblox.Color3.fromRGB(1, 2, 3) }, place)
+		t.eq(adapters.Report.imported, 1, "imported")
+		local joints = #blueprint.joints
+		t.eq(#rig.parts, joints * 3 + 1, "known meshes only")
+		t.eq(count(rig.model, function(item)
+			return item:IsA("LuaSourceContainer")
+		end), 0, "scripts")
+		local function visible()
+			return count(rig.model, function(item)
+				return item:IsA("BasePart")
+			end)
+		end
+		t.eq(visible(), joints + 1, "near meshes")
+		for index, entry in rig.blueprint.parts do
+			if rig.parts[index].Name == "root" then
+				t.near((rig.parts[index].Position - (place * rest[1] * CFrame.new(0, 0.5, 0)).Position).Magnitude, 0, 0.001, "placed")
+				t.eq(entry.joint, 1, "joint")
+			end
+		end
+		local Factory
+		for _, item in storage:GetDescendants() do
+			if item.Name == "ProceduralFactory" then
+				Factory = play:require("client", item)
+			end
+		end
+		-- Same joint frames as the procedural body at the same moment.
+		local twin = Factory.build(blueprint, nil, place)
+		twin.seed = rig.seed
+		local moved, frames = {}, {}
+		Factory.pose(rig, 3.3, moved, frames, true)
+		Factory.pose(twin, 3.3, {}, {}, true)
+		for index, entry in rig.blueprint.parts do
+			if rig.shown[index] and entry.joint == joints then
+				local want = place * twin.frames[joints] * entry.cf
+				local at = table.find(moved, rig.parts[index])
+				t.near((frames[at].Position - want.Position).Magnitude, 0, 0.001, "same motion")
+			end
+		end
+		Factory.setLevel(rig, 2)
+		t.eq(visible(), joints, "middle meshes")
+		Factory.setLevel(rig, 3)
+		t.eq(visible(), joints, "far meshes")
+		Factory.setLevel(rig, 1)
+		t.eq(visible(), joints + 1, "near again")
+		-- A mutation needs every small part, so it stays procedural.
+		t.ok(#adapters.build("producer", "F58", { mutation = "gold" }, place).parts > joints * 3 + 1, "mutation")
+		t.eq(adapters.Report.imported, 1, "not imported for a mutation")
 	end)
 
 	t.test("T25 without any outside file every model is the procedural one, and a lost approved file falls back", function()
@@ -267,38 +367,8 @@ return function(t)
 		end
 		play:run(1)
 		local ctx = play.kernel.ctx
-		local Catalogs = play:shared("Catalogs")
-		local ItemOps = play:require("server", play.serverFolder:FindFirstChild("Domain"):FindFirstChild("ItemOps"))
-		for index = 1, 8 do
-			local session = ctx.sessions:get(100 + index)
-			ctx.sessions:transact(session, function(profile)
-				profile.upgrades.slots = 12
-				for slot = 1, 12 do
-					local producer = Catalogs.Producers[(index * 12 + slot * 5) % 67 + 1]
-					ItemOps.grant(profile, { catalogId = producer.id, source = "central" }, { uid = ctx.uid, utc = ctx.clock.utc() })
-				end
-				return true, nil
-			end, true)
-		end
-		play:run(1)
-		for index = 1, 8 do
-			local profile = ctx.sessions:get(100 + index).profile
-			local placed, slot = {}, 1
-			for _, uid in profile.slots do
-				placed[uid] = true
-			end
-			for uid in profile.inventory do
-				if slot <= 12 and not placed[uid] then
-					if index == 1 then
-						net:manage("place", { uidList = { uid }, slot = slot })
-					else
-						play:fire(play.engine:service("Players"):GetPlayerByUserId(100 + index), "Manage", { requestId = "crowd-" .. index .. "-" .. slot, op = "place", uidList = { uid }, slot = slot })
-					end
-					slot += 1
-					play:run(0.35)
-				end
-			end
-		end
+		net:manage("qa", { key = "fill", value = true })
+		play:run(3)
 		local full = 0
 		for index = 1, 8 do
 			for _ in ctx.sessions:get(100 + index).profile.slots do

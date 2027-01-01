@@ -1,12 +1,12 @@
 --!strict
 -- Chooses between an approved imported mesh and the procedural model of the same id.
--- An imported model is one MeshPart per joint, so it moves with exactly the same motions.
+-- An imported model has its own MeshParts for every joint, so it moves with exactly the same motions.
+-- tools/blender/build_meshes.py names them: joint[__seat|__a|__b][__neon|__glass][__L1|__L2].
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AssetManifest = require(Shared.AssetManifest)
 local Kit = require(script.Parent.Kit)
-local Palette = require(script.Parent.Palette)
 local Models = require(script.Parent.Models)
 local Factory = require(script.Parent.ProceduralFactory)
 
@@ -64,30 +64,62 @@ local function strip(model: Instance)
 	end
 end
 
+-- The same spelling as in tools/blender/build_meshes.py.
+function AssetAdapters.meshName(joint: string): string
+	return (string.gsub(string.gsub(joint, "-", "m"), "[^%w]", "_"))
+end
+
+local FINISH: { [string]: Enum.Material } = { neon = Enum.Material.Neon, glass = Enum.Material.Glass }
+
 local function adopt(source: Instance, blueprint: Kit.Blueprint, look: Factory.Look, at: CFrame): Factory.Rig?
 	local clone = source:Clone()
 	strip(clone)
 	local jointOf: { [string]: number } = {}
 	for index, joint in blueprint.joints do
-		jointOf[joint.name] = index
+		jointOf[AssetAdapters.meshName(joint.name)] = index
 	end
-	local rest = Kit.pose(blueprint, 0, 0, 0)
+	-- Exported in the resting pose, so every mesh is stored relative to its resting joint.
+	local rest = Kit.pose(blueprint, 0, 0, 1)
 	local pivot = if clone:IsA("PVInstance") then clone:GetPivot() else CFrame.new()
 	local model = Instance.new("Model")
 	model.Name = blueprint.id
-	local skin = if look.mutation then Palette.Skins[look.mutation] else nil
-	local entries, parts, shown, base = {}, {}, {}, {}
+	local entries: { any }, parts: { BasePart }, shown: { boolean }, base: { Color3 } = {}, {}, {}, {}
+	local last = 1
 	for _, child in clone:GetDescendants() do
 		if child:IsA("BasePart") then
-			local joint = jointOf[child.Name] or 1
+			local words = string.split(child.Name, "__")
+			local joint = jointOf[words[1]]
+			if not joint then
+				continue
+			end
 			local index = #parts + 1
+			local level, tint, finish = 1, nil :: string?, nil :: string?
+			for word = 2, #words do
+				local text = words[word]
+				if text == "L1" or text == "L2" then
+					level = if text == "L1" then 2 else 3
+				elseif FINISH[text] then
+					finish = text
+				else
+					tint = text
+				end
+			end
+			last = math.max(last, level)
 			child.Anchored = true
 			child.CanCollide = false
 			child.CanTouch = false
 			child.CanQuery = false
 			child.CastShadow = look.shadows == true
-			child.Color = Palette.skinned(child.Color, skin, index)
-			child.Transparency = math.clamp(child.Transparency + (look.ghost or 0), 0, 1)
+			if finish then
+				child.Material = FINISH[finish]
+			end
+			if tint then
+				child.Color = Factory.resolve(tint, look)
+				if child:IsA("MeshPart") then
+					child.TextureID = ""
+				end
+			end
+			child.Transparency = math.clamp((if finish == "glass" then 0.35 else child.Transparency) + (look.ghost or 0), 0, 1)
 			entries[index] = {
 				shape = "box",
 				size = child.Size,
@@ -96,26 +128,31 @@ local function adopt(source: Instance, blueprint: Kit.Blueprint, look: Factory.L
 				mat = "plastic",
 				alpha = child.Transparency,
 				joint = joint,
-				detail = child:GetAttribute("Detail") == true,
+				detail = false,
 				keep = false,
+				from = level,
 			}
-			parts[index], shown[index], base[index] = child, true, child.Color
+			parts[index], shown[index], base[index] = child, level == 1, child.Color
 		end
 	end
 	if #parts == 0 then
 		return nil
 	end
-	local shape: Kit.Blueprint = { id = blueprint.id, parts = entries :: any, joints = blueprint.joints, low = blueprint.low, high = blueprint.high }
-	for index, part in parts do
-		part.CFrame = at * rest[(entries[index] :: any).joint] * (entries[index] :: any).cf
-		part.Parent = model
+	for index, entry in entries do
+		-- A file without simpler meshes keeps showing what it has.
+		entry.to = if entry.from == last then 3 else entry.from
+		local part = parts[index]
+		part.CFrame = at * rest[entry.joint] * entry.cf
+		part.Parent = if shown[index] then model else nil
 	end
-	return Factory.wrap(shape, model, parts, shown, base, skin, at)
+	local shape: Kit.Blueprint = { id = blueprint.id, parts = entries, joints = blueprint.joints, low = blueprint.low, high = blueprint.high }
+	return Factory.wrap(shape, model, parts, shown, base, nil, at)
 end
 
 function AssetAdapters.build(group: Group, id: string, look: Factory.Look?, origin: CFrame?): Factory.Rig
 	local blueprint = AssetAdapters.blueprint(group, id)
-	local source = imported(group, id)
+	-- Mutations recolour and animate every small part, which one shared colour sheet cannot do.
+	local source = if look and look.mutation then nil else imported(group, id)
 	if source then
 		local rig = adopt(source, blueprint, look or {}, origin or CFrame.new())
 		if rig then

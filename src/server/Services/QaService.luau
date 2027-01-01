@@ -2,6 +2,7 @@
 -- Development commands. The kernel creates this service only when the environment allows test tools.
 
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+local Config = require(Shared.Config)
 local Types = require(Shared.Types)
 local ItemOps = require(script.Parent.Parent.Domain.ItemOps)
 
@@ -35,6 +36,29 @@ function QaService.run(self: any, session: any, p: { [string]: any }): (boolean,
 			end
 			return true, nil
 		end, true)
+	elseif key == "fill" then
+		-- Every factory on the server gets twelve working machines: the load case of acceptance test T23.
+		local producers = self.ctx.catalogs.Producers
+		local index = 0
+		for _, other in self.ctx.sessions:all() do
+			index += 1
+			local first = index * 12
+			self.ctx.sessions:transact(other, function(profile: Types.Profile): (boolean, string?)
+				profile.upgrades.slots = Config.Economy.MaxSlots
+				for slot = 1, Config.Economy.MaxSlots do
+					if not profile.slots[tostring(slot)] then
+						local producer = producers[(first + slot * 5) % #producers + 1]
+						local where, uid = ItemOps.grant(profile, { catalogId = producer.id, source = "central" }, { uid = self.ctx.uid, utc = self.ctx.clock.utc() })
+						if where == "storage" and uid then
+							ItemOps.place(profile, uid, slot)
+						end
+					end
+				end
+				return true, nil
+			end, true)
+		end
+		self.ctx.plots:publishAll()
+		return true, nil, nil
 	elseif key == "arena" then
 		self.ctx.arena:run()
 		return true, nil, nil

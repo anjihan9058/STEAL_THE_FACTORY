@@ -42,7 +42,7 @@ return function(t)
 	end
 
 	t.test("T19 a second server waits for the lease and the first keeps its writes", function()
-		local rt, store, server, run = setup()
+		local _, store, server, run = setup()
 		local a, b = server("A"), server("B")
 		local one = run(function()
 			return a:load(7)

@@ -706,6 +706,7 @@ add({
 	["Credits.SoundsOwn"] = { "효과음 10개를 직접 합성했어요. 배경 음악은 없어요", "Ten effects, synthesized for this game. There is no music" },
 	["Credits.Roblox"] = { "글꼴과 재질은 Roblox 기본 제공 항목이에요", "Fonts and materials are provided by Roblox" },
 	["Qa.Info"] = { "개발용 서버에서만 보여요. 공개 서버에는 없어요", "Development servers only. Never on a live server" },
+	["Qa.Fill"] = { "모든 공장 12칸 채우기", "Fill every factory" },
 	["Qa.Done"] = { "실행했어요", "Done" },
 	["Qa.Events"] = { "이벤트", "Events" },
 	["Qa.Wallet"] = { "재화·아레나", "Wallet and arena" },

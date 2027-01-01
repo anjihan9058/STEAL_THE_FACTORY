@@ -66,7 +66,7 @@ end
 function Play:load(side, script, path)
 	local env = self.engine:globals()
 	env.script = script
-	env.print = if self.options.print then print else function() end
+	env.print = self.onPrint or (if self.options.print then print else function() end)
 	env.warn = function(...)
 		local words = {}
 		for index = 1, select("#", ...) do
@@ -86,6 +86,14 @@ function Play:script(side, instance)
 	local path = rawget(node, "__path")
 	self.rt.task.spawn(function()
 		self:load(side, instance, path)
+	end)
+end
+
+-- Runs a script that is not part of the normal build, such as the Studio checks.
+function Play:extra(side, path)
+	Runtime.source(path) -- read now: reading inside a virtual thread would leave virtual time
+	self.rt.task.spawn(function()
+		self:load(side, self.serverFolder, path)
 	end)
 end
 

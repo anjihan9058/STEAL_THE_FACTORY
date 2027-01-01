@@ -591,6 +591,10 @@ Methods.PVInstance = {
 		if isA(self, "BasePart") then
 			return self.CFrame
 		end
+		local own = rawget(self, "_props").WorldPivot
+		if own and not self.PrimaryPart then
+			return own
+		end
 		local main = self.PrimaryPart or self:FindFirstChildWhichIsA("BasePart")
 		return if main then main.CFrame else CFrame.new()
 	end,
@@ -682,7 +686,34 @@ Methods.Workspace = {
 	GetServerTimeNow = function(self)
 		return rawget(self, "_engine").rt.time
 	end,
-	Raycast = function()
+	-- Only "does something solid lie in this folder below the point": a ray against boxes and upright cylinders.
+	Raycast = function(_, from, direction, params)
+		if not params or params.FilterType ~= Enum.RaycastFilterType.Include then
+			return nil
+		end
+		for _, folder in params.FilterDescendantsInstances or {} do
+			for _, part in descendants(folder, {}) do
+				if isA(part, "BasePart") and part.CanCollide then
+					local a, d = part.CFrame:PointToObjectSpace(from), part.CFrame:VectorToObjectSpace(direction)
+					local half = part.Size / 2
+					local enter, leave = 0, 1
+					for _, axis in { "X", "Y", "Z" } do
+						if math.abs(d[axis]) < 1e-6 then
+							if math.abs(a[axis]) > half[axis] then
+								enter = 2
+							end
+						else
+							local one, two = (-half[axis] - a[axis]) / d[axis], (half[axis] - a[axis]) / d[axis]
+							enter = math.max(enter, math.min(one, two))
+							leave = math.min(leave, math.max(one, two))
+						end
+					end
+					if enter <= leave then
+						return { Instance = part, Position = from + direction * enter }
+					end
+				end
+			end
+		end
 		return nil
 	end,
 }
@@ -733,10 +764,10 @@ Methods.GuiService = {
 }
 Methods.StarterGui = {
 	SetCoreGuiEnabled = function(_, kind, on)
-		assert(kindOf(kind) == "EnumItem" and type(on) == "boolean")
+		assert(kindOf(kind) == "EnumItem" and type(on) == "boolean", "SetCoreGuiEnabled takes an item and a boolean")
 	end,
 	SetCore = function(_, name)
-		assert(type(name) == "string")
+		assert(type(name) == "string", "SetCore takes a name")
 	end,
 }
 Methods.Sound = {

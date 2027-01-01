@@ -180,6 +180,9 @@ function Factory.setLevel(rig: Rig, level: number)
 	rig.level = level
 	for index, entry in rig.blueprint.parts do
 		local show = level == 1 or not entry.detail
+		if entry.from and entry.to then
+			show = level >= entry.from and level <= entry.to
+		end
 		if rig.shown[index] ~= show then
 			rig.shown[index] = show
 			rig.parts[index].Parent = if show then rig.model else nil

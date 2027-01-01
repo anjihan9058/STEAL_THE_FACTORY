@@ -43,14 +43,13 @@ function Game.new(options)
 		end
 		return person.pos.X, person.pos.Y, person.pos.Z
 	end
-	function platform.teleport(_, userId, x, y, z, lookX, lookZ)
+	function platform.teleport(_, userId, x, y, z)
 		local person = self.people[userId]
 		if person then
 			person.pos = rt.env.Vector3.new(x, y, z)
 			person.teleports += 1
 			person.body.kx, person.body.kz, person.body.vy = 0, 0, 0
 			self.BotBody.stop(person.body)
-			local _ = lookX, lookZ
 		end
 	end
 	function platform.setMobility(_, userId, factor)

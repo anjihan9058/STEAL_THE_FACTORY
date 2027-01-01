@@ -15,6 +15,8 @@ export type Part = {
 	joint: number,
 	detail: boolean, -- left out on low detail
 	keep: boolean, -- eyes, screens and lights keep their own colour in every mutation
+	from: number?, -- imported meshes only: first and last distance level that shows this mesh
+	to: number?,
 }
 export type Motion = {
 	kind: string, -- bob | spin | rock | sway | press | kick

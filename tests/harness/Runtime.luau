@@ -41,7 +41,7 @@ local function makeTask(rt)
 	function task.wait(seconds)
 		local start = rt.time
 		local thread = coroutine.running()
-		table.insert(rt.queue, { at = rt.time + math.max(seconds or 0, 1 / 60), thread = thread, args = table.pack(), n = rt:serial() })
+		table.insert(rt.queue, { at = rt.time + math.max(seconds or 0, 1 / 60), thread = thread, args = { n = 0 }, n = rt:serial() })
 		coroutine.yield()
 		return rt.time - start
 	end

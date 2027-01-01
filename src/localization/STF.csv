@@ -417,6 +417,7 @@ Purchase.owned,{name} is yours. You can equip it now,,,{name} 구매를 확인�
 Purchase.ticket,You got 1 {name} ticket,,,{name} 이용권 1장을 받았어요,You got 1 {name} ticket
 Qa.Done,Done,,,실행했어요,Done
 Qa.Events,Events,,,이벤트,Events
+Qa.Fill,Fill every factory,,,모든 공장 12칸 채우기,Fill every factory
 Qa.Flags,Switches,,,기능 스위치,Switches
 Qa.Info,Development servers only. Never on a live server,,,개발용 서버에서만 보여요. 공개 서버에는 없어요,Development servers only. Never on a live server
 Qa.Producers,Producers,,,생산자 지급,Producers
