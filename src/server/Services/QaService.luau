@@ -48,11 +48,12 @@ function QaService.run(self: any, session: any, p: { [string]: any }): (boolean,
 		end
 		return true, nil, nil
 	elseif key == "receipt" and type(value) == "string" and self.ctx.env.name == "dev" then
-		local simulate = self.ctx.commercePort.simulate :: any
-		if not simulate then
+		local port: any = self.ctx.commercePort
+		local simulate: ((any, number, any) -> boolean)? = port.simulate
+		if simulate == nil then
 			return false, "bad_op", nil
 		end
-		return simulate(self.ctx.commercePort, session.userId, value), nil, nil
+		return simulate(port, session.userId, value), nil, nil
 	end
 	return false, "bad_op", nil
 end

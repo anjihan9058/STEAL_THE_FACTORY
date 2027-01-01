@@ -237,6 +237,10 @@ function Runtime:server(path)
 	return self:require(walk(self.tree.__children.ServerScriptService.__children.STFServer, path))
 end
 
+function Runtime:assets(path)
+	return self:require(walk(self.tree.__children.ReplicatedStorage.__children.Prefabs, path))
+end
+
 Runtime.encode = function(value)
 	return serde.encode("json", value)
 end
