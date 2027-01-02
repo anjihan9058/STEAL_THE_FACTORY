@@ -56,7 +56,7 @@ lune run tests/spec integration/rounds            # 파일 하나
 | T29 | i/events | 규칙 | 전설 3회 뒤 제한, 서버를 옮겨도 유지, 10분 뒤 정상 | 모두 일치, 초과분은 조각으로 지급 | PASS | |
 | T30 | i/commerce | 규칙 | 라이브에서 가짜 지급·테스트 도구 차단 | 모의 상점 생성 불가, QA 명령 거절, 상품 0개 | PASS | 라이브 장소에서 한 번 확인 |
 
-합계: 29개 통과, T23은 일부만 측정했습니다. 전체 자동 검사는 184개 통과, 실패 0개입니다.
+합계: 29개 통과, T23은 일부만 측정했습니다. 전체 자동 검사는 185개 통과, 실패 0개입니다.
 
 ## 그 밖의 검사
 
@@ -78,5 +78,5 @@ lune run tests/spec integration/rounds            # 파일 하나
 | T23의 FPS·메모리·서버 시간 30분 | 실제 기기가 필요 | 같은 문서 4번 |
 | 실제 DataStore, 실제 영수증 | 소유자 계정이 필요 | 같은 문서 5번, [OWNER_SETUP.md](OWNER_SETUP.md) |
 | FBX의 Studio 가져오기 | 소유자 계정이 필요 | [OWNER_SETUP.md](OWNER_SETUP.md) 4번 |
-| CC0 팩 적용 | 원본 파일 내려받기가 거절됨 | [ASSET_REGISTER.md](ASSET_REGISTER.md) |
+| CC0 환경 모델 16개를 게임 화면에서 보기 | 올리려면 소유자 계정이 필요. 파일, 이름, 교체 동작은 자동 검사함 | [OWNER_SETUP.md](OWNER_SETUP.md) 4번 |
 | 부팅 실패 화면의 그림 | 문구와 배치는 자동 검사했지만 그림으로 검토하지는 않음 | 저장소를 끈 채 실행 |

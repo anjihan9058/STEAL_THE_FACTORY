@@ -1,0 +1,17 @@
+id,group,file_prefix,target_triangles,lod0,lod1,lod2,modules,objects,checks
+Shed01,landmarks,Shed01_02,2500,1776,244,132,Column_1 DoorDouble_Wall_SideB ThreeWindows_Wall_SideB,root root__L1 root__L2 root__a root__a__L1 root__a__L2 root__b root__b__L1 root__b__L2 root__neon,ok
+Cover01,landmarks,Cover01_02,2500,2459,60,60,Props_CrateLong,root root__L1 root__L2,ok
+Desk01,landmarks,Desk01_02,2500,2467,140,104,Props_CrateLong Props_Vessel_Short,root root__L1 root__L2 root__glass root__glass__L1 root__glass__L2 root__neon root__neon__L1 root__neon__L2,ok
+Kiosk01,landmarks,Kiosk01_02,2500,508,132,48,Props_ComputerSmall,root root__L1 root__L2 root__neon root__neon__L1 root__neon__L2,ok
+Node1,landmarks,Node1_02,2500,2471,336,192,Props_Base Props_CrateLong,coin coin__L1 coin__L2 handle handle__L1 root root__L1 root__L2,ok
+Node2,landmarks,Node2_02,2500,2176,476,224,Props_Base Props_Shelf_Tall,handle handle__L1 root root__L1 root__L2 target target__L1 target__L2,ok
+Node3,landmarks,Node3_02,2500,2348,436,216,Props_Base Props_Teleporter_1,handle handle__L1 root root__L1 root__L2 scope scope__L1 scope__L2 star__neon star__neon__L1,ok
+Practice01,landmarks,Practice01_02,2500,884,196,148,Props_Base,arrow__neon arrow__neon__L1 arrow__neon__L2 handle handle__L1 handle__L2 root root__L1 root__L2,ok
+stage_1,decor,stage_1_02,2500,2476,24,24,Details_Cylinder_Long Props_Vessel_Tall RoofTile_Vents,root root__a root__a__L1 root__a__L2 root__b root__b__L1 root__b__L2,ok
+stage_2,decor,stage_2_02,2500,1329,184,152,Column_3 Props_Vessel_Tall,gear gear__L1 gear__L2 gear__b gear__b__L1 gear__b__L2 root root__a root__a__L1 root__a__L2 root__b root__b__L1 root__b__L2,ok
+stage_3,decor,stage_3_02,2500,1578,196,64,LongWindow_Wall_SideB ThreeWindows_Wall_SideB,root root__L1 root__a root__a__L1 root__a__L2 root__b root__b__L1 root__b__L2 root__neon,ok
+stage_4,decor,stage_4_02,2500,2475,508,372,Props_Pod Props_Vessel_Tall,atom__neon atom__neon__L1 atom__neon__L2 root root__a root__a__L1 root__a__L2 root__b root__b__L1 root__b__L2 root__b__glass__L1 root__b__glass__L2 root__glass root__neon root__neon__L1 root__neon__L2,ok
+stage_5,decor,stage_5_02,2500,2466,744,480,Props_Base,isle1 isle1__L1 isle1__L2 isle1__a isle1__a__L1 isle1__a__L2 isle1__b isle1__b__L1 isle1__b__L2 isle2 isle2__L1 isle2__L2 isle2__a isle2__a__L1 isle2__a__L2 isle2__b isle2__b__L1 isle2__b__L2 isle3 isle3__L1 isle3__L2 isle3__a isle3__a__L1 isle3__a__L2 isle3__b isle3__b__L1 isle3__b__L2 root__b root__b__L1 root__b__L2,ok
+stage_6,decor,stage_6_02,2500,2500,460,372,Column_3 Props_Base,root root__L1 root__L2 root__a root__a__L1 root__a__L2 root__b root__b__L1 root__b__L2 root__neon root__neon__L1 wheel__a wheel__a__L1 wheel__a__L2 wheel__b wheel__b__L1 wheel__b__L2 wheel__neon wheel__neon__L1 wheel__neon__L2,ok
+stage_7,decor,stage_7_02,2500,2320,564,416,Props_Teleporter_1,moon moon__L1 moon__L2 root root__b root__b__L1 root__b__L2 world world__L1 world__L2 world__a world__a__L1 world__a__L2 world__b world__b__L1 world__b__L2,ok
+stage_8,decor,stage_8_02,2500,2484,1500,704,Props_Teleporter_2,galaxy__b__neon galaxy__b__neon__L1 galaxy__b__neon__L2 galaxy__neon galaxy__neon__L1 galaxy__neon__L2 root root__a root__a__L1 root__a__L2 root__b stars__neon stars__neon__L1,ok

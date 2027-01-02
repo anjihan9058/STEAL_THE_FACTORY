@@ -1,5 +1,5 @@
 --!strict
--- Who made what. Every registered third-party file is listed here; procedural models are our own.
+-- Who made what. Every outside pack the game really loads is listed once; procedural models are our own.
 
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local AssetManifest = require(Shared.AssetManifest)
@@ -14,12 +14,18 @@ return function(_app: any, body: Frame, _window: any)
 	Cards.heading(list, 1, "STEAL THE FACTORY")
 	Parts.note(list, 2, Locale.t("Credits.Own"), Ui.Theme.Text, 60)
 	Cards.heading(list, 3, Locale.t("Credits.Outside"))
-	local count = 0
-	for key, row in AssetManifest.Models :: { [string]: any } do
-		count += 1
-		Cards.fact(list, 10 + count, key, tostring(row.author or "") .. " · " .. tostring(row.license or ""))
+	local packs: { [string]: string }, names: { string } = {}, {}
+	for _, row in AssetManifest.Models do
+		if row.source ~= "internal" and AssetManifest.usable(row) and not packs[row.source] then
+			packs[row.source] = row.author .. " · " .. row.license
+			table.insert(names, row.source)
+		end
 	end
-	if count == 0 then
+	table.sort(names)
+	for index, name in names do
+		Cards.fact(list, 10 + index, name, packs[name])
+	end
+	if #names == 0 then
 		Parts.note(list, 4, Locale.t("Credits.None"), nil, 40)
 	end
 	Cards.heading(list, 200, Locale.t("Credits.Sounds"))

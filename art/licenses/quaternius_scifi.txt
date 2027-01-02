@@ -1,0 +1,26 @@
+Ultimate Modular Sci-Fi Pack, by Quaternius
+Retrieved 2027-01-02
+
+1. Pack page: https://quaternius.com/packs/ultimatemodularscifi.html
+   The page shows "License: CC0" and says:
+   "This pack contains a huge set of modular sci-fi interior assets and props. All in FBX, OBJ and Blend formats,
+   free to use in personal and commercial projects."
+
+2. License.txt delivered with the files, word for word:
+
+   ------------------------------------------------------
+   LowPoly Models by @Quaternius
+   Consider supporting me on Patreon, even $1 helps me a lot!
+
+   https://www.patreon.com/quaternius
+   -------------------------------------------------------
+
+   License:
+   CC0 1.0 Universal (CC0 1.0)
+   Public Domain Dedication
+   https://creativecommons.org/publicdomain/zero/1.0/
+
+
+The two agree. The download is the free version of the pack; the paid "Source" version was not used.
+Changes made: resized, recoloured with the project palette, simplified and joined with the project's own parts
+(tools/blender/build_kit.py). None of the models shows a logo, a brand or a real person.

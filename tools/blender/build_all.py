@@ -12,15 +12,16 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "art", "exports", "mesh")
-GROUPS = ["producers", "products", "decor", "landmarks", "weapons", "bodies"]
+GROUPS = ["producers", "products", "decor", "landmarks", "weapons", "bodies", "kit"]
 VERSION = sys.argv[1] if len(sys.argv) > 1 else "1"
 
 
 def work(group):
     folder = os.path.abspath(os.path.join(OUT, group))
     lines = []
-    for script, extra in (("build_meshes.py", ["--out", folder, "--version", VERSION]), ("check_meshes.py", ["--dir", folder])):
-        done = subprocess.run([sys.executable, os.path.join(HERE, script), "--group", group, *extra], capture_output=True, text=True)
+    build = ["build_kit.py"] if group == "kit" else ["build_meshes.py", "--group", group, "--version", VERSION]
+    for script, *extra in ([*build, "--out", folder], ["check_meshes.py", "--group", group, "--dir", folder]):
+        done = subprocess.run([sys.executable, os.path.join(HERE, script), *extra], capture_output=True, text=True)
         text = done.stdout + done.stderr
         lines += [line for line in text.splitlines() if line.startswith(group + ":") or "differs" in line or "rror" in line or "missing" in line]
         if done.returncode:

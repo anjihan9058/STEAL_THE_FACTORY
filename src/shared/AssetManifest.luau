@@ -51,6 +51,27 @@ AssetManifest.Sounds = {
 -- per joint named after the joint. Anything missing falls back to the procedural model of the same id.
 AssetManifest.Models = {} :: { [string]: Entry }
 
+-- Environment models assembled from a free pack by tools/blender/build_kit.py. They wait here as "pending":
+-- after the upload, put the number in assetId and change the status to "verified".
+local function kit(group: string, id: string)
+	AssetManifest.Models[group .. "/" .. id] = {
+		id = id,
+		source = "Ultimate Modular Sci-Fi Pack",
+		author = "Quaternius",
+		license = "CC0-1.0",
+		file = "art/exports/mesh/kit/" .. id .. "_02_model.fbx",
+		assetId = 0,
+		status = "pending",
+		fallback = "procedural",
+	}
+end
+for _, id in { "Cover01", "Desk01", "Kiosk01", "Node1", "Node2", "Node3", "Practice01", "Shed01" } do
+	kit("landmark", id)
+end
+for level = 1, 8 do
+	kit("decor", "stage_" .. level)
+end
+
 function AssetManifest.usable(entry: Entry?): boolean
 	return entry ~= nil and entry.status == "verified" and entry.assetId > 0
 end

@@ -8,11 +8,11 @@ T01–T30 결과와 실측값은 [docs/QA_RESULTS.md](docs/QA_RESULTS.md)에 있
 | 구분 | 상태 |
 |---|---|
 | 게임 기능 01–24절 | 코드와 콘텐츠를 모두 넣었습니다. 빠진 기능은 없습니다 |
-| 자동 테스트 | 184개 통과, 실패 0개 (`docs/logs/check.txt`) |
+| 자동 테스트 | 185개 통과, 실패 0개 (`docs/logs/check.txt`) |
 | 실제 Roblox Studio 실행 | 하지 않았습니다. 이 작업 환경에는 Studio가 없습니다. 절차는 [tests/studio/README.md](tests/studio/README.md) |
 | 실제 기기 성능(T23의 30분 측정) | 하지 않았습니다. 기록 스크립트를 `tests/studio`에 넣었습니다 |
 | 소유자 계정 작업 | [docs/OWNER_SETUP.md](docs/OWNER_SETUP.md). 상품·사운드·메시 ID는 모두 0(미등록)입니다 |
-| CC0 외부 에셋 | 0%. 원본 파일을 내려받지 못해 모든 모델을 직접 만들었습니다 ([이유](docs/ASSET_REGISTER.md)) |
+| CC0 외부 에셋 | 반복 환경 모듈 24개 중 16개(67%)의 교체용 파일을 준비했습니다. 소유자가 올리기 전이라 지금 화면에는 직접 만든 모델이 나옵니다 ([자산 대장](docs/ASSET_REGISTER.md)) |
 
 이어서 작업할 때의 다음 순서는 Studio 점검 → 기기 측정 → 상품·사운드 등록입니다. 실패 중인 테스트는 없습니다.
 
@@ -118,10 +118,11 @@ T01–T30 결과와 실측값은 [docs/QA_RESULTS.md](docs/QA_RESULTS.md)에 있
 | R16-1 | 팔레트, 핵심 모델, 67종의 고유 형태와 동작 | `src/assets` | models |
 | R16-2 | 시작 카메라, 부지·레일 연출 | `CameraController`, `World/PlotView` | play_phone |
 | R16-3 | 첫 안내 동안 하늘에 뜨는 우주 고래와 "전시 예시" 표시 | `World/CenterView.showExample` | play_world "labelled as an example" |
-| R17-1 | 자산 대장과 권리 기록 | `AssetManifest`, `art/licenses/asset_register.csv` | `tools/catalog/registers.luau` |
+| R17-1 | 자산 대장과 권리 기록 | `AssetManifest`, `art/licenses` | `tools/catalog/registers.luau` |
 | R17-2 | Blender 팔레트·원점·LOD·삼각형 보고서·4stud 큐브 | `tools/blender` | `build_all.py`가 내보낸 뒤 다시 불러와 비교 |
 | R17-3 | 거리별 단순화, 생산물 48개, 저사양 입자 1/3 | `World/Animator`, `Effects/Products`, `Effects/Fx` | play_world T23(개수만) |
 | R17-4 | ID가 없을 때 절차형 대체 | `AssetAdapters` | play_world T25 |
+| R17-5 | 검수한 CC0 모듈로 조립한 환경 모델 16개 | `tools/blender/build_kit.py`, `art/source/quaternius_scifi` | play_world T25 "prepared CC0 models" |
 | R18-1 | Rojo 구조와 서비스 분리 | `default.project.json` | 빌드 |
 | R18-2 | 통신 계약, 속도 제한, 이상값 거절 | `Remotes`, `RateLimiter`, `MovementService` | network |
 | R19-1 | 임대, 직렬 큐, 재시도, 스키마(이전 버전 3종은 `tests/fixtures`) | `ProfileStore`, `ProfileSchema` | persistence T19 |

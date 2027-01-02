@@ -299,12 +299,6 @@ function Factory.destroy(rig: Rig)
 end
 
 -- Static copy for map pieces and icons.
-function Factory.still(blueprint: Blueprint, look: Look?, origin: CFrame, parent: Instance): Model
-	local rig = Factory.build(blueprint, look, origin)
-	rig.model.Parent = parent
-	return rig.model
-end
-
 Factory.Models = Models
 
 return Factory

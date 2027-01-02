@@ -124,7 +124,7 @@ local function adopt(source: Instance, blueprint: Kit.Blueprint, look: Factory.L
 				shape = "box",
 				size = child.Size,
 				cf = rest[joint]:Inverse() * pivot:Inverse() * child.CFrame,
-				color = "white",
+				color = if tint == "a" or tint == "b" then "env:" .. tint else "white",
 				mat = "plastic",
 				alpha = child.Transparency,
 				joint = joint,
@@ -160,6 +160,27 @@ function AssetAdapters.build(group: Group, id: string, look: Factory.Look?, orig
 		end
 	end
 	return Factory.build(blueprint, look, origin)
+end
+
+local TONES: { [string]: string } = { ["env:a"] = "a", ["env:b"] = "b" }
+
+-- Scenery that never moves: one level of detail. Parts that follow the factory theme carry the "Tone" attribute.
+function AssetAdapters.still(group: Group, id: string, look: Factory.Look?, origin: CFrame, parent: Instance): Model
+	local rig = AssetAdapters.build(group, id, look, origin)
+	local themed = false
+	for _, entry in AssetAdapters.blueprint(group, id).parts do
+		themed = themed or TONES[entry.color] ~= nil
+	end
+	for index, entry in rig.blueprint.parts do
+		local part = rig.parts[index]
+		if part.Parent == nil and (entry.from or 1) > 1 then
+			part:Destroy()
+		elseif themed then
+			part:SetAttribute("Tone", TONES[entry.color])
+		end
+	end
+	rig.model.Parent = parent
+	return rig.model
 end
 
 return AssetAdapters

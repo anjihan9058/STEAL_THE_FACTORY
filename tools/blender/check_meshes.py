@@ -71,7 +71,7 @@ def main():
     parser.add_argument("--picture", default="", help="folder for one picture per model")
     options = parser.parse_args()
     with open(options.models, encoding="utf-8") as source:
-        models = json.load(source)[options.group]
+        data = json.load(source)
     wanted = set(filter(None, options.ids.split(",")))
     low, high = box(load(os.path.join(options.dir, "TEST_cube_4stud.fbx")))
     size = high - low
@@ -80,6 +80,8 @@ def main():
     table = f"names_{options.group}{'_partial' if wanted else ''}.csv"
     with open(os.path.join(options.dir, table), newline="", encoding="utf-8") as source:
         whole = {row["id"]: row["file"] for row in csv.DictReader(source) if row["joint"] == "(all parts)"}
+    # The kit replaces some models of two groups.
+    models = data[options.group] if options.group in data else [model for group in ("landmarks", "decor") for model in data[group] if model["id"] in whole]
     bad = checked = 0
     for model in models:
         if wanted and model["id"] not in wanted:

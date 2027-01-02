@@ -5,8 +5,7 @@
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local Config = require(Shared.Config)
 local WorldLayout = require(Shared.WorldLayout)
-local Factory = require(script.Parent.ProceduralFactory)
-local Models = require(script.Parent.Models)
+local AssetAdapters = require(script.Parent.AssetAdapters)
 local Palette = require(script.Parent.Palette)
 
 local W = Config.World
@@ -65,15 +64,6 @@ local function outward(angle: number, radius: number, y: number): CFrame
 	return CFrame.lookAt(at, at + Vector3.new(ox, 0, oz))
 end
 
-local function tone(model: Model, blueprint: any)
-	for index, child in model:GetChildren() do
-		local entry = blueprint.parts[index]
-		if entry and (entry.color == "env:a" or entry.color == "env:b") then
-			child:SetAttribute("Tone", string.sub(entry.color, 5))
-		end
-	end
-end
-
 local function buildGround(root: Folder)
 	local ground = folder("Ground", root)
 	disc("Floor", ground, 152, 0, 6, Palette.color("slate"):Lerp(Palette.color("mint"), 0.45), true)
@@ -120,18 +110,16 @@ end
 
 local function buildCovers(root: Folder)
 	local covers = folder("Covers", root)
-	local blueprint = Models.landmark("Cover01")
 	for index, box in WorldLayout.Covers do
 		local cf = outward(box.angle, W.CoverRadius, 0)
 		local solid = slab("Cover" .. index, covers, Vector3.new(W.CoverWidth, W.CoverHeight, W.CoverDepth), cf * CFrame.new(0, W.CoverHeight / 2, 0), Palette.color("porcelain"), true)
 		solid.Transparency = 1
-		Factory.still(blueprint, nil, cf, covers).Name = "CoverModel" .. index
+		AssetAdapters.still("landmark", "Cover01", nil, cf, covers).Name = "CoverModel" .. index
 	end
 end
 
 local function buildRails(root: Folder)
 	local rails = folder("Rails", root)
-	local blueprint = Models.landmark("Rail01")
 	local length = (W.RailEnd - W.RailStart) / 10
 	for seat = 1, 8 do
 		local rail = folder("Rail" .. seat, rails)
@@ -140,7 +128,7 @@ local function buildRails(root: Folder)
 		for segment = 1, 10 do
 			-- The segment's arrow points along +Z, so it is turned to face outward.
 			local cf = outward(angle, W.RailStart + length * (segment - 0.5), 0.2) * CFrame.Angles(0, math.pi, 0)
-			local piece = Factory.still(blueprint, { seat = Palette.Seats[seat].color }, cf, rail)
+			local piece = AssetAdapters.still("landmark", "Rail01", { seat = Palette.Seats[seat].color }, cf, rail)
 			piece.Name = "Segment" .. segment
 			piece:SetAttribute("Segment", segment)
 		end
@@ -158,7 +146,6 @@ end
 
 local function buildPlots(root: Folder)
 	local plots = folder("Plots", root)
-	local shed, desk, kiosk = Models.landmark("Shed01"), Models.landmark("Desk01"), Models.landmark("Kiosk01")
 	for seat = 1, 8 do
 		local style = Palette.Seats[seat]
 		local plot = Instance.new("Model")
@@ -196,14 +183,12 @@ local function buildPlots(root: Folder)
 		anchor("Trophy", plot, at(-27, 0, 0.25) * CFrame.Angles(0, math.pi, 0), "Trophy")
 		anchor("Sky", plot, at(0, 8, 27) * CFrame.Angles(0, math.pi, 0), "Sky")
 		local shedFrame = at(0, 20.3, 0.2) * CFrame.Angles(0, math.pi, 0)
-		local shedModel = Factory.still(shed, nil, shedFrame, plot)
-		shedModel.Name = "Shed"
-		tone(shedModel, shed)
+		AssetAdapters.still("landmark", "Shed01", nil, shedFrame, plot).Name = "Shed"
 		local block = slab("ShedBlock", plot, Vector3.new(30.6, 10, 5.4), shedFrame * CFrame.new(0, 5, 0), Palette.color("porcelain"), true)
 		block.Transparency = 1
 		anchor("Stage", plot, shedFrame, "Stage")
-		Factory.still(desk, nil, at(-22, 19, 0.2) * CFrame.Angles(0, math.pi, 0), plot).Name = "Desk"
-		Factory.still(kiosk, nil, at(22, 19, 0.2) * CFrame.Angles(0, math.pi, 0), plot).Name = "Kiosk"
+		AssetAdapters.still("landmark", "Desk01", nil, at(-22, 19, 0.2) * CFrame.Angles(0, math.pi, 0), plot).Name = "Desk"
+		AssetAdapters.still("landmark", "Kiosk01", nil, at(22, 19, 0.2) * CFrame.Angles(0, math.pi, 0), plot).Name = "Kiosk"
 	end
 end
 

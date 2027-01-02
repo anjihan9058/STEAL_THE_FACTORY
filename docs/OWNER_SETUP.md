@@ -65,6 +65,13 @@ AssetManifest.Models = {
 }
 ```
 
+**환경 모델 16개는 CC0 버전부터 쓰세요.** `art/exports/mesh/kit`에 있고, 위의 1–4번을 똑같이 따릅니다.
+
+- `Shed01_02_model.fbx` → `STFImported/landmark/Shed01`. `Cover01`, `Desk01`, `Kiosk01`, `Node1`–`Node3`, `Practice01`도 `landmark`입니다.
+- `stage_1_02_model.fbx` → `STFImported/decor/stage_1`. `stage_8`까지 같습니다.
+- 대장 줄은 `AssetManifest.luau`에 이미 있습니다. 그 모델의 `assetId`에 숫자를 넣고 `status`를 `"verified"`로 바꾸면 됩니다.
+  승인한 팩은 게임의 제작 정보 화면에 자동으로 표시됩니다.
+
 모델이 없거나 승인이 빠지면 자동으로 원래 파트 모델을 씁니다. 변이 생산자는 색을 부위별로 바꿔야 해서 항상 파트 모델을 씁니다.
 
 ## 5. 상품 8개 만들기

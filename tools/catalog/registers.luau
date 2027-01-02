@@ -51,6 +51,23 @@ local BUILDERS = {
 	landmarks = "Models.landmark",
 	decor = "Models.decor",
 }
+-- Outside packs: where the unchanged originals are kept and when they were fetched.
+local PACKS = {
+	["Ultimate Modular Sci-Fi Pack"] = { folder = "art/source/quaternius_scifi", retrievedAt = "2027-01-02", report = "art/exports/mesh/kit/report_kit.csv" },
+}
+-- Scenery the map places again and again. Left out: what the design keeps original (crane, lever, rails),
+-- characters, and decorations players collect.
+local REPEATED = {
+	landmarks = { "Cover01", "Desk01", "Dock01", "Kiosk01", "Node1", "Node2", "Node3", "Practice01", "Rock01", "Shed01", "Statue01" },
+	decor = { "stage_1", "stage_2", "stage_3", "stage_4", "stage_5", "stage_6", "stage_7", "stage_8", "dock_classic", "seller_classic", "env_observatory", "season_light", "season_seller" },
+}
+local kits = {}
+for name, pack in PACKS do
+	kits[name] = {}
+	for _, row in rows(pack.report) do
+		kits[name][row.id] = row
+	end
+end
 local out = { "id,file,source,author,license,archiveHash,retrievedAt,modifications,owner,assetId,status,fallback,triangles" }
 local total, outside = 0, 0
 for _, group in { "landmarks", "producers", "bodies", "products", "weapons", "decor" } do
@@ -63,18 +80,25 @@ for _, group in { "landmarks", "producers", "bodies", "products", "weapons", "de
 		local entry, seen = Manifest.Models[key], report[model.id]
 		assert(seen, "no mesh report for " .. key)
 		total += 1
-		outside += if entry and entry.source ~= "internal" then 1 else 0
+		local pack = if entry and entry.source ~= "internal" then assert(PACKS[entry.source], "unknown pack " .. entry.source) else nil
+		local file, how = `art/exports/mesh/{group}/{seen.file_prefix}_model.fbx`, "made from src/assets by tools/blender/build_meshes.py"
+		if pack then
+			outside += 1
+			seen = assert(kits[entry.source][model.id], "not in the kit report: " .. key)
+			file, how = entry.file, `{seen.modules}: resized, project colours, fewer triangles, joined with project parts by tools/blender/build_kit.py`
+			assert(seen.checks == "ok" and file == `art/exports/mesh/kit/{seen.file_prefix}_model.fbx`, "wrong file for " .. key)
+		end
 		table.insert(
 			out,
 			line({
 				key,
-				`art/exports/mesh/{group}/{seen.file_prefix}_model.fbx`,
+				file,
 				if entry then entry.source else "internal",
 				if entry then entry.author else "project",
 				if entry then entry.license else "original",
-				"",
-				"",
-				"made from src/assets by tools/blender/build_meshes.py",
+				if pack then sha(pack.folder .. "/SHA256SUMS") else "",
+				if pack then pack.retrievedAt else "",
+				how,
 				"",
 				if entry then entry.assetId else 0,
 				if entry then entry.status else "pending",
@@ -104,4 +128,14 @@ for _, sku in Catalogs.Skus do
 	table.insert(products, line({ sku.key, if sku.kind == "pass" then "pass" else "developer product", sku.suggested, sku.nameKo, sku.nameEn, sku.detailKo, sku.detailEn, 0, 0, 0 }))
 end
 fs.writeFile("docs/PRODUCTS.csv", table.concat(products, "\n") .. "\n")
+local repeated, prepared, used = 0, 0, 0
+for group, ids in REPEATED do
+	for _, id in ids do
+		local entry = Manifest.Models[NAMES[group] .. "/" .. id]
+		repeated += 1
+		prepared += if entry and entry.source ~= "internal" then 1 else 0
+		used += if entry and entry.source ~= "internal" and Manifest.usable(entry) then 1 else 0
+	end
+end
 print(`{total} assets registered, {outside} from outside packs; {#products - 1} products`)
+print(string.format("repeated scenery from CC0 packs: %d of %d prepared (%.0f%%), %d approved and loaded", prepared, repeated, prepared / repeated * 100, used))

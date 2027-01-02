@@ -1,8 +1,12 @@
 -- The real start scripts once more: the map itself, input devices, missing outside files, and a crowded server.
+local fs = require("@lune/fs")
 local roblox = require("@lune/roblox")
 local Play = require("../harness/Play")
 local Scenes = require("../harness/Scenes")
 local Vector2, Vector3, Enum, CFrame = roblox.Vector2, roblox.Vector3, roblox.Enum, roblox.CFrame
+
+-- Read before any virtual thread runs.
+local KIT = fs.readFile("art/exports/mesh/kit/report_kit.csv")
 
 local function start(device)
 	local play = Play.new(table.clone(Scenes.Devices[device or "phone"]))
@@ -327,6 +331,95 @@ return function(t)
 		-- A mutation needs every small part, so it stays procedural.
 		t.ok(#adapters.build("producer", "F58", { mutation = "gold" }, place).parts > joints * 3 + 1, "mutation")
 		t.eq(adapters.Report.imported, 1, "not imported for a mutation")
+	end)
+
+	t.test("T25 the prepared CC0 models fit their joints, and the map uses them once they are approved", function()
+		local play, me = start()
+		local storage = play.engine:service("ReplicatedStorage")
+		local function module(side, name)
+			for _, item in storage:GetDescendants() do
+				if item.Name == name then
+					return play:require(side, item)
+				end
+			end
+			error("no module " .. name)
+		end
+		local Manifest, adapters, kit = module("server", "AssetManifest"), module("server", "AssetAdapters"), module("server", "Kit")
+		local function make(class, name, parent)
+			local item = play.engine:globals().Instance.new(class)
+			item.Name = name
+			item.Parent = parent
+			return item
+		end
+		local imported = make("Folder", "STFImported", storage)
+		local groups = { landmark = make("Folder", "landmark", imported), decor = make("Folder", "decor", imported) }
+		local seen = 0
+		for _, row in string.split(KIT, "\n") do
+			local cells = string.split(row, ",")
+			local id, group = cells[1], if cells[2] == "landmarks" then "landmark" else "decor"
+			if #cells < 10 or id == "id" then
+				continue
+			end
+			seen += 1
+			local entry = Manifest.Models[group .. "/" .. id]
+			t.ok(entry and entry.license == "CC0-1.0" and entry.source ~= "internal", id .. " is registered")
+			t.eq(entry.file, "art/exports/mesh/kit/" .. cells[3] .. "_model.fbx", id)
+			t.ok(not Manifest.usable(entry), id .. " waits for approval")
+			local blueprint = adapters.blueprint(group, id)
+			local rest, jointOf = kit.pose(blueprint, 0, 0, 1), {}
+			for index, joint in blueprint.joints do
+				jointOf[adapters.meshName(joint.name)] = index
+			end
+			local model = make("Model", id, groups[group])
+			for _, name in string.split(cells[9], " ") do
+				local joint = jointOf[string.split(name, "__")[1]]
+				t.ok(joint, id .. " has no joint for " .. name)
+				make("MeshPart", name, model).CFrame = rest[joint]
+			end
+			entry.assetId, entry.status = 1, "verified"
+			local rig = adapters.build(group, id, nil, CFrame.new())
+			t.eq(#rig.parts, #string.split(cells[9], " "), id .. " uses every mesh")
+		end
+		t.eq(seen, 16, "models in the kit")
+		t.eq(#adapters.Report.missing, 0, "missing")
+
+		local spare = make("Folder", "Spare", play.engine:service("Workspace"))
+		local root = module("server", "WorldBuilder").build(spare)
+		local plot = root:FindFirstChild("Plots"):FindFirstChild("Plot1")
+		local shed, tones = plot:FindFirstChild("Shed"), {}
+		for _, part in shed:GetChildren() do
+			t.eq(part.ClassName, "MeshPart", "imported shed")
+			t.no(string.find(part.Name, "__L", 1, true), "only the near meshes stay")
+			t.no(part.CanCollide, "the invisible block does the blocking")
+			tones[part.Name] = part:GetAttribute("Tone") or "none"
+		end
+		for name, tone in { root = "none", root__a = "a", root__b = "b", root__neon = "none" } do
+			t.eq(tones[name], tone, name .. " theme mark")
+		end
+		t.ok(plot:FindFirstChild("ShedBlock").CanCollide, "shed block")
+		for _, name in { "Desk", "Kiosk" } do
+			t.ok(plot:FindFirstChild(name):FindFirstChildWhichIsA("MeshPart"), name)
+		end
+		local covers = root:FindFirstChild("Covers")
+		t.ok(covers:FindFirstChild("CoverModel1"):FindFirstChildWhichIsA("MeshPart"), "cover")
+		t.ok(covers:FindFirstChild("Cover1").CanCollide, "cover block")
+
+		-- The credits name a pack once, and only when the game really loads something from it.
+		local function credited()
+			play.app.screens:open("credits")
+			play:run(0.5)
+			local found = count(me:FindFirstChild("PlayerGui"), function(item)
+				return item:IsA("TextLabel") and item.Text == "Quaternius · CC0-1.0"
+			end)
+			play.app.screens:close()
+			return found
+		end
+		play.app.tutorial:close("skip")
+		t.eq(credited(), 0, "nothing loaded yet")
+		for _, entry in play:shared("AssetManifest").Models do
+			entry.assetId, entry.status = 1, "verified"
+		end
+		t.eq(credited(), 1, "the pack is named")
 	end)
 
 	t.test("T25 without any outside file every model is the procedural one, and a lost approved file falls back", function()
