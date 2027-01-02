@@ -1,0 +1,3 @@
+# Kept byte for byte, so that the recorded checksums stay true on every system.
+art/source/** -text
+art/licenses/*.txt -text
